@@ -303,8 +303,12 @@ class RunBatch:
 
         # Either catch and silence exception, or raise _BreakLoop to stop the loop
         # over the instances
+        get_call_paths = True
         try:
-            result = self._run_instance(instance)
+            if get_call_paths:
+                result = self._run_instance_call_path(instance)
+            else:
+                result = self._run_instance(instance)
         except KeyboardInterrupt:
             raise _BreakLoop
         except (SystemExit, ModelConfigurationError, TotalCostLimitExceededError) as e:
@@ -319,12 +323,88 @@ class RunBatch:
             if self._raise_exceptions:
                 raise
         else:
-            self._progress_manager.on_instance_end(
-                instance.problem_statement.id, exit_status=result.info.get("exit_status", "unknown_exit")
-            )
+            if get_call_paths:
+                self._progress_manager.on_instance_end(
+                    instance.problem_statement.id, exit_status=None
+                )
+            else:
+                self._progress_manager.on_instance_end(
+                    instance.problem_statement.id, exit_status=result.info.get("exit_status", "unknown_exit")
+                )                
         finally:
             self._progress_manager.update_exit_status_table()
             self._remove_instance_log_file_handlers(instance.problem_statement.id)
+
+    def _run_instance_call_path(self, instance: BatchInstance) -> AgentRunResult:
+        """
+        Custom function to extract call paths from instances.
+        """
+        output_dir = Path(self.output_dir) / instance.problem_statement.id
+        output_dir.mkdir(parents=True, exist_ok=True)
+        self.agent_config.name = f"{instance.problem_statement.id}"
+        agent = get_agent_from_config(self.agent_config)
+        single_run_replay_config = RunSingleConfig(
+            agent=self.agent_config,
+            problem_statement=instance.problem_statement,
+            env=instance.env,
+        )
+        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
+            yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
+        )
+        agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
+        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
+        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
+        instance.env.name = f"{instance.problem_statement.id}"
+        env = SWEEnv.from_config(instance.env)
+        env.add_hook(
+            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        env.deployment.add_hook(
+            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        try:
+            env.start()
+            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
+            
+            ### Changes
+            import os
+            # Files to run
+            for filename in ["trace_calls.py", "parse_patch.py", "generate.py"]:
+                with open(f"swe-bench-paths/{filename}", "r") as f:
+                    content = f.read()
+                    env.write_file(f"{filename}", content=content)
+            # Bug patch and reproduction
+            with open(f"swe-bench-paths/ground_truth/patch/{instance.problem_statement.id}.patch", "r") as f:
+                content = f.read()
+                env.write_file(f"bug.patch", content=content)
+            with open(f"swe-bench-paths/ground_truth/reproduce/{instance.problem_statement.id}.py", "r") as f:
+                content = f.read()
+                env.write_file(f"reproduce.py", content=content)
+            # Ensure that the reproduction script has been written here
+            if content.strip() != "":
+                env.communicate(f"python generate.py --f bug.patch --id {instance.problem_statement.id}", timeout=500)
+                if not os.path.isdir(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}"):
+                    os.mkdir(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}")
+                with open(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}/reproduce.py", "w") as f:
+                    reproduce_code = env.read_file("reproduce.py")
+                    f.write(reproduce_code)
+                with open(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}/ground_truth.json", "w") as f:
+                    output = json.loads(env.read_file("ground_truth.json"))
+                    json.dump(output, f)
+                with open(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}/results.jsonl", "w") as f:
+                    results_output = env.read_file("results.jsonl")
+                    f.write(results_output)
+            else:
+                self.logger.info("\tSkipping...")
+                pass
+            ### Changes
+        except Exception:
+            # The actual handling is happening in `run_instance`, but we need to make sure that
+            # we log it to the agent specific logger as well
+            agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
+            raise
+        finally:
+            env.close()
 
     def _run_instance(self, instance: BatchInstance) -> AgentRunResult:
         output_dir = Path(self.output_dir) / instance.problem_statement.id
