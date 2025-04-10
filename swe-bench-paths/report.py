@@ -17,24 +17,12 @@ def main():
     success_no_path = []
     success_path = []
     for i, name in enumerate(subfolders):
-        file_path = os.path.join(directory, name, "ground_truth.jsonl")
+        file_path = os.path.join(directory, name, "results.jsonl")
         if not os.path.exists(file_path):
             failures.append(name)
         else:
-            # with open(file_path, "r") as f:
-            #     results = f.readlines()
-            #     if len(results) > 0:
-            #         indirect_ground_truth = json.loads(results[1])
-            #         indirect_files = indirect_ground_truth["data"]
-            #         for file in list(indirect_files.keys()):
-            #             if len(indirect_files[file]) == 0:
-            #                 indirect_files.pop(file)
-            # if len(results) > 0:
-            #     with open(file_path, "w") as f:
-            #         indirect_ground_truth["data"] = indirect_files
-            #         results[1] = json.dumps(indirect_ground_truth)
-            #         f.writelines(results)
-                 
+            with open(file_path, "r") as f:
+                results = f.readlines()
             success = 0
             for i, res in enumerate(results):
                 if res.strip() == "" or json.loads(res).get("paths") is None:

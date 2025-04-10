@@ -2,7 +2,6 @@ import argparse
 import ast
 import json
 import logging
-import os
 import subprocess
 
 from parse_patch import get_patch_functions
@@ -11,7 +10,7 @@ def prog_get_fn_lineno(file_name, fn_line):
     with open(file_name, "r") as f:
         lines = f.readlines()
     last_line = len(lines)
-    # Ensure that we have the first line
+    # Ensure that we have the first line of the function
     if not "@" in lines[fn_line-1] and not "def " in lines[fn_line-1] :
         for i in range(fn_line, 1, -1):
             if "def " in lines[i-1]:
@@ -19,27 +18,26 @@ def prog_get_fn_lineno(file_name, fn_line):
                 break
     else:
         first_line = fn_line
-    # Find last line
-    disable_indent = False
+    # Find last line of the function
+    triple_quote = False
     for i in range(first_line-1, len(lines)):
         line = lines[i]
-        
-        # Skip blank lines or commented lines or triple quote sections
         triple_quote_ct = line.count('"""') + line.count("'''")
-        if triple_quote_ct == 1:
-            disable_indent = not disable_indent
-        if line.strip() == "" or line.startswith("#") or disable_indent or (triple_quote_ct == 1 and not disable_indent):
-            # We check for 1) blank line 2) comment 3) in middle of triple quote 4) triple quote just ending
-            continue
+        triple_quote = not triple_quote if triple_quote_ct == 1 else triple_quote
         if i == first_line-1:
             # If its the start of the function, then save the indentation
             start_indentation_level = len(line) - len(line.lstrip())
         elif start_indentation_level >= len(line) - len(line.lstrip()):
-            # Exit once at indentation matching start of function
-            # We add one to account for mismatch between index and 
-            # line number
-            last_line = i + 1
-            break
+            # Do not consider indentation of blank lines, commented lines, or triple quotes
+            if line.strip() == "" or line.startswith("#") \
+                or triple_quote or (triple_quote_ct == 1 and not triple_quote):
+                continue
+            else:
+                # Exit once at indentation matching start of function
+                # We add one to account for mismatch between index and 
+                # line number
+                last_line = i + 1
+                break
     return first_line, last_line
 
 def ast_get_fn_lineno(file_name, fn_line):
@@ -62,12 +60,13 @@ def get_file_set(fn_call_collection):
         file, lineno, _ = fn_call.split("::")
         if file not in output:
             output[file] = set()
+        # Try to get file set
         try:
             first_line, last_line = ast_get_fn_lineno(file, int(lineno))
             print("Used AST to to create file set")
         except AttributeError:
             first_line, last_line = prog_get_fn_lineno(file, int(lineno))
-            print("Used custom file parser to create file set")
+            print("Used custom function to create file set")
         except Exception as e:
             raise(e)
         if first_line is None or last_line is None:
@@ -76,6 +75,38 @@ def get_file_set(fn_call_collection):
         output[file].add((first_line, last_line))
     return output
 
+def remove_file_set_overlap(set1, set2):
+    """
+    Removes overlapping line ranges from set2 in place.
+    """
+    files_to_remove = []
+    for file in set1:
+        if file in set2:
+            for line_range in set1[file]:
+                if line_range in set2[file]:
+                    set2[file].remove(line_range)
+                    if len(set2[file]) == 0:
+                        files_to_remove.append(file)
+    for file in files_to_remove:
+        set2.pop(file)
+
+def indent_code_block(code, indent):
+    """
+    Add indent to each line of code, where the code is a list with each
+    element representing one line.
+    """
+    updated_code = []
+    disable_indent = False
+    for line in code:
+        if not disable_indent:
+            line = indent + line
+        # If there is one triple quote, then its either
+        # starting or ending so flip the state.
+        if line.count('"""') + line.count("'''") == 1:
+            disable_indent = not disable_indent
+        updated_code.append(line)
+    return updated_code
+
 if __name__ == "__main__":
     logging.basicConfig(format='%(asctime)s %(levelname)s:%(message)s', datefmt='%m/%d/%Y %H:%M:%S', level=logging.INFO)
     parser = argparse.ArgumentParser()
@@ -83,7 +114,7 @@ if __name__ == "__main__":
     parser.add_argument('-id', '--id')
     args = parser.parse_args()
     
-    # Get all 
+    # Get all functions in the ground truth patch (all functions with bugs)
     end_func_pairs = get_patch_functions(args.file)
     end_functions = set()
     for cls_name, func_name in end_func_pairs:
@@ -131,22 +162,15 @@ if __name__ == "__main__":
                 append_code = ["    pytest.main(['reproduce.py', '-v', '--junitxml=report.xml'])\n"] + append_code
             elif args.id in ["pytest-dev__pytest-5221"]:
                 append_code = ["    pytest.main(['reproduce.py', '--fixtures'])\n"] + append_code
-        # Change so that if the reproduction code writes code
-        # in triple quotes on multiple lines, this will not mess up the indentation
-        # inside the code text. Does this by disabling indents when a triple quote is identified.
-        updated_lines = []
-        disable_indent = False
-        for line in lines:
-            if not disable_indent:
-                line = "    " + line
-            triple_quote_ct = line.count('"""') + line.count("'''")
-            if triple_quote_ct == 1:
-                disable_indent = not disable_indent
-            updated_lines.append(line)
 
+        # Add new code to original reproduction script.
+        # Disable indents when a triple quote is identified so that no reproduction
+        # code string is corrupted.
+        updated_lines = indent_code_block(code=lines, indent="    ")
         updated_lines = prepend_code + updated_lines + append_code
         with open("reproduce.py", "w") as f:
             f.writelines(updated_lines)
+        # This will save call paths into results.jsonl
         subprocess.run(["python", "reproduce.py"])
 
     # Join all relevant functions
@@ -164,18 +188,10 @@ if __name__ == "__main__":
     with open("reproduce.py", "w") as f:
         f.writelines(lines)
 
-
     # Get files and accessed line numbers
     ground_truth = get_file_set(all_fns)
     indirect_ground_truth = get_file_set(indirect_fns)
-    for file in ground_truth:
-        if file in indirect_ground_truth:
-            for line_range in ground_truth[file]:
-                if line_range in indirect_ground_truth[file]:
-                    indirect_ground_truth[file].remove(line_range)
-    for file in list(indirect_ground_truth.keys()):
-        if len(indirect_ground_truth[file]) == 0:
-            indirect_ground_truth.pop(file)
+    remove_file_set_overlap(ground_truth, indirect_ground_truth)
 
     # Save ground truth
     with open("ground_truth.jsonl", "w") as f:

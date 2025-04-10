@@ -156,13 +156,13 @@ def main() -> None:
 
         # Get summary statistics across all relevant files for this instance
         try:
-            direct_recall = sum([r["recall"] for r in instance_results_direct.values()]) / len([r for r in instance_results_direct.values()])
+            direct_recall = sum([r["lines_seen"] for r in instance_results_direct.values()]) / sum([r["total_lines"] for r in instance_results_direct.values()])
         except ZeroDivisionError:
             print(instance_results)
             print(instance_id)
             direct_recall = -1
         try:
-            indirect_recall = sum([r["recall"] for r in instance_results_indirect.values()]) / len([r for r in instance_results_indirect.values()])
+            indirect_recall = sum([r["lines_seen"] for r in instance_results_indirect.values()]) /  sum([r["total_lines"] for r in instance_results_indirect.values()])
         except ZeroDivisionError:
             print(instance_results)
             print(instance_id)
