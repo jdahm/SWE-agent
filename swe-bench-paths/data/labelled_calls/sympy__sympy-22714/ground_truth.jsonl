@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/core/sympify.py": [[97, 480]], "/testbed/sympy/geometry/point.py": [[912, 916], [109, 179]], "/testbed/sympy/parsing/sympy_parser.py": [[907, 915], [918, 1100]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/numbers.py": [[2293, 2294], [2094, 2118], [2124, 2125]], "/testbed/sympy/core/basic.py": [[120, 126]], "/testbed/sympy/core/cache.py": [[43, 83]]}}

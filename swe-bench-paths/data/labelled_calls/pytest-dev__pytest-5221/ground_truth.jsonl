@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/src/_pytest/python.py": [[124, 130], [1297, 1300], [1303, 1355]], "/testbed/src/_pytest/config/__init__.py": [[48, 86]], "/testbed/src/_pytest/main.py": [[198, 242]]}}
+{"status": "indirect", "data": {"/testbed/src/_pytest/terminal.py": [[556, 582], [584, 587], [321, 325]], "/testbed/src/_pytest/compat.py": [[169, 172]], "/testbed/src/_pytest/logging.py": [[593, 601]]}}

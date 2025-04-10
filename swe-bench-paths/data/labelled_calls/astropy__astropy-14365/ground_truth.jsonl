@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/astropy/table/connect.py": [[57, 80]], "/testbed/astropy/io/registry/core.py": [[161, 234]], "/testbed/astropy/io/ascii/connect.py": [[13, 19]], "/testbed/astropy/io/ascii/qdp.py": [[20, 85], [385, 422], [88, 132], [630, 636], [237, 342]], "/testbed/astropy/io/ascii/ui.py": [[282, 443]]}}
+{"status": "indirect", "data": {"/testbed/astropy/utils/console.py": [[204, 249], [269, 301], [304, 359]], "/testbed/astropy/logger.py": [[560, 585], [202, 237]], "/testbed/astropy/io/ascii/qdp.py": [[135, 146]]}}

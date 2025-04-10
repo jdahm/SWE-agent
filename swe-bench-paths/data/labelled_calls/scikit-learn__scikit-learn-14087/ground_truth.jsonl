@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sklearn/linear_model/logistic.py": [[1936, 2214]]}}
+{"status": "indirect", "data": {"/testbed/sklearn/linear_model/perceptron.py": [[140, 152]], "/testbed/sklearn/linear_model/ransac.py": [[474, 494]], "/testbed/sklearn/linear_model/logistic.py": [[1913, 1936]], "/testbed/sklearn/linear_model/theil_sen.py": [[346, 401]], "/testbed/sklearn/linear_model/passive_aggressive.py": [[429, 456]]}}

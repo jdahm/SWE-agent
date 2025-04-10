@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sklearn/pipeline.py": [[424, 463], [350, 386], [904, 920]], "/testbed/sklearn/compose/_column_transformer.py": [[705, 760], [824, 875]], "/testbed/sklearn/utils/_set_output.py": [[137, 152]]}}
+{"status": "indirect", "data": {"/testbed/sklearn/compose/_column_transformer.py": [[624, 644], [347, 408], [907, 922]]}}

@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/lib/matplotlib/figure.py": [[3015, 3033]], "/testbed/reproduce.py": [[24, 31], [15, 24]]}}
+{"status": "indirect", "data": {"/testbed/lib/matplotlib/backend_bases.py": [[3515, 3519]], "/testbed/lib/matplotlib/pyplot.py": [[350, 359], [706, 843]], "/testbed/lib/matplotlib/figure.py": [[3035, 3059], [2576, 2577]], "/testbed/lib/matplotlib/artist.py": [[290, 300]], "/testbed/lib/matplotlib/_api/deprecation.py": [[416, 461]]}}

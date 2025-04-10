@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/printing/latex.py": [[1825, 1826], [1837, 1840], [2167, 2300], [1855, 1867], [187, 198]], "/testbed/sympy/printing/printer.py": [[234, 236], [238, 278]]}}
+{"status": "indirect", "data": {"/testbed/sympy/printing/latex.py": [[1361, 1377], [2138, 2165], [1351, 1356], [140, 178]], "/testbed/sympy/printing/printer.py": [[199, 218]], "/testbed/sympy/polys/polytools.py": [[476, 478]], "/testbed/sympy/printing/pretty/pretty.py": [[2292, 2307], [61, 62]], "/testbed/sympy/printing/pretty/pretty_symbology.py": [[49, 72]]}}

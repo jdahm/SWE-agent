@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/xarray/core/groupby.py": [[438, 443]]}}
+{"status": "indirect", "data": {"/testbed/xarray/core/indexing.py": [[1431, 1432]], "/testbed/xarray/core/common.py": [[645, 706]], "/testbed/xarray/core/variable.py": [[345, 346], [2524, 2531]], "/testbed/xarray/core/utils.py": [[573, 575], [569, 570]], "/testbed/xarray/core/groupby.py": [[267, 405]], "/testbed/xarray/core/formatting.py": [[168, 216]]}}

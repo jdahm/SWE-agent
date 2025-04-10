@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sklearn/decomposition/kernel_pca.py": [[181, 225], [236, 263], [263, 285]]}}
+{"status": "indirect", "data": {"/testbed/sklearn/externals/joblib/parallel.py": [[694, 698], [866, 947]], "/testbed/sklearn/metrics/pairwise.py": [[1052, 1071], [1501, 1586]], "/testbed/sklearn/decomposition/kernel_pca.py": [[170, 181]]}}

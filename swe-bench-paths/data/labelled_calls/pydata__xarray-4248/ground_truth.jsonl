@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/xarray/core/dataset.py": [[1661, 1662]], "/testbed/xarray/core/formatting.py": [[386, 390], [256, 268], [495, 515], [308, 309], [312, 324], [365, 373], [271, 291]]}}
+{"status": "indirect", "data": {"/testbed/xarray/core/variable.py": [[326, 327], [495, 498]], "/testbed/xarray/core/formatting.py": [[27, 31], [18, 24]], "/testbed/xarray/core/indexing.py": [[1388, 1389]]}}

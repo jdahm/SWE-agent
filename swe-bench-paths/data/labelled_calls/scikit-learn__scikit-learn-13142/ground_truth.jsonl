@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sklearn/mixture/base.py": [[194, 278]]}}
+{"status": "indirect", "data": {"/testbed/sklearn/mixture/base.py": [[530, 536], [71, 85], [445, 458], [358, 376]], "/testbed/sklearn/mixture/gaussian_mixture.py": [[743, 755], [588, 604], [683, 686]], "/testbed/sklearn/mixture/bayesian_mixture.py": [[757, 785]]}}
