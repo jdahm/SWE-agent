@@ -94,6 +94,17 @@ class RunBatchConfig(BaseSettings, cli_implicit_flags=False):
     """Whether to show a progress bar. Progress bar is never shown for human models.
     Progress bar is always shown for multi-worker runs.
     """
+    ### Changes
+    keep_id: str = ""
+    skip_id: str = ""
+    """
+    Comma separated strings of instance ids/subids to keep or skip
+    """
+    get_call_paths: bool = False
+    """
+    Get call paths of each instance
+    """
+    ### Changes
 
     # pydantic config
     model_config = SettingsConfigDict(extra="forbid", env_prefix="SWE_AGENT_")
@@ -145,6 +156,11 @@ class RunBatch:
         num_workers: int = 1,
         progress_bar: bool = True,
         random_delay_multiplier: float = 0.3,
+        ### Changes
+        keep_id: str = "",
+        skip_id: str = "",
+        get_call_paths: bool = False
+        ### Changes
     ):
         """Note: When initializing this class, make sure to add the hooks that are required by your actions.
         See `from_config` for an example.
@@ -182,6 +198,11 @@ class RunBatch:
         )
         self._show_progress_bar = progress_bar
         self._random_delay_multiplier = random_delay_multiplier
+        ### Changes
+        self._keep_id = keep_id.split(",")
+        self._skip_id = skip_id.split(",")
+        self._get_call_paths = get_call_paths
+        ### Changes
 
     @property
     def _model_id(self) -> str:
@@ -217,6 +238,11 @@ class RunBatch:
             num_workers=config.num_workers,
             progress_bar=config.progress_bar,
             random_delay_multiplier=config.random_delay_multiplier,
+            ### Changes
+            keep_id=config.keep_id,
+            skip_id=config.skip_id,
+            get_call_paths=config.get_call_paths
+            ### Changes
         )
         if isinstance(config.instances, SWEBenchInstances) and config.instances.evaluate:
             from sweagent.run.hooks.swe_bench_evaluate import SweBenchEvaluate
@@ -303,12 +329,16 @@ class RunBatch:
 
         # Either catch and silence exception, or raise _BreakLoop to stop the loop
         # over the instances
-        get_call_paths = True
+        run_on_this = (self._skip_id[0] == "" or not any(id in instance.problem_statement.id for id in self._skip_id)) and \
+                (self._keep_id[0] == "" or any(id in instance.problem_statement.id for id in self._keep_id))
         try:
-            if get_call_paths:
-                result = self._run_instance_call_path(instance)
-            else:
-                result = self._run_instance(instance)
+            ### Changes
+            if run_on_this:
+                if self._get_call_paths:
+                    result = self._run_instance_call_path(instance)
+                else:
+                    result = self._run_instance(instance)
+            ### Changes
         except KeyboardInterrupt:
             raise _BreakLoop
         except (SystemExit, ModelConfigurationError, TotalCostLimitExceededError) as e:
@@ -323,14 +353,15 @@ class RunBatch:
             if self._raise_exceptions:
                 raise
         else:
-            if get_call_paths:
+            if self._get_call_paths or not run_on_this:
                 self._progress_manager.on_instance_end(
                     instance.problem_statement.id, exit_status=None
                 )
             else:
                 self._progress_manager.on_instance_end(
                     instance.problem_statement.id, exit_status=result.info.get("exit_status", "unknown_exit")
-                )                
+                )        
+      
         finally:
             self._progress_manager.update_exit_status_table()
             self._remove_instance_log_file_handlers(instance.problem_statement.id)
@@ -370,28 +401,28 @@ class RunBatch:
             import os
             # Files to run
             for filename in ["trace_calls.py", "parse_patch.py", "generate.py"]:
-                with open(f"swe-bench-paths/{filename}", "r") as f:
+                with open(f"swe-bench-paths/baseline/{filename}", "r") as f:
                     content = f.read()
                     env.write_file(f"{filename}", content=content)
             # Bug patch and reproduction
-            with open(f"swe-bench-paths/ground_truth/patch/{instance.problem_statement.id}.patch", "r") as f:
+            with open(f"swe-bench-paths/data/patch/{instance.problem_statement.id}.patch", "r") as f:
                 content = f.read()
                 env.write_file(f"bug.patch", content=content)
-            with open(f"swe-bench-paths/ground_truth/reproduce/{instance.problem_statement.id}.py", "r") as f:
+            with open(f"swe-bench-paths/data/reproduce/{instance.problem_statement.id}.py", "r") as f:
                 content = f.read()
                 env.write_file(f"reproduce.py", content=content)
             # Ensure that the reproduction script has been written here
             if content.strip() != "":
-                env.communicate(f"python generate.py --f bug.patch --id {instance.problem_statement.id}", timeout=500)
-                if not os.path.isdir(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}"):
-                    os.mkdir(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}")
-                with open(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}/reproduce.py", "w") as f:
+                env.communicate(f"python generate.py --f bug.patch --id {instance.problem_statement.id}", timeout=1200)
+                if not os.path.isdir(f"{self.output_dir}/{instance.problem_statement.id}"):
+                    os.mkdir(f"{self.output_dir}/{instance.problem_statement.id}")
+                with open(f"{self.output_dir}/{instance.problem_statement.id}/reproduce.py", "w") as f:
                     reproduce_code = env.read_file("reproduce.py")
                     f.write(reproduce_code)
-                with open(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}/ground_truth.json", "w") as f:
-                    output = json.loads(env.read_file("ground_truth.json"))
-                    json.dump(output, f)
-                with open(f"swe-bench-paths/ground_truth/extracted_calls/{instance.problem_statement.id}/results.jsonl", "w") as f:
+                with open(f"{self.output_dir}/{instance.problem_statement.id}/ground_truth.jsonl", "w") as f:
+                    output = env.read_file("ground_truth.jsonl")
+                    f.write(output)
+                with open(f"{self.output_dir}/{instance.problem_statement.id}/results.jsonl", "w") as f:
                     results_output = env.read_file("results.jsonl")
                     f.write(results_output)
             else:
