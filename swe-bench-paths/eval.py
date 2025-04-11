@@ -6,6 +6,7 @@ Also retrieves ground truth data from SWE-bench_Lite for the instance.
 
 import argparse
 import json
+import statistics
 import os
 from typing import Dict, Any, List
 
@@ -185,9 +186,10 @@ def main() -> None:
         indirect_ground_truth = json.loads(pred_content[1])["data"]
 
         # Get recall for every file that is directly and indirectly relevant
+        from copy import deepcopy
         for ground_truth, relevance in [(direct_ground_truth, "direct"), (indirect_ground_truth, "indirect")]:
             if relevance == "direct":
-                other_fn_truth, target_fn_truth = split_ground_truth(ground_truth, target_fns)
+                other_fn_truth, target_fn_truth = split_ground_truth(deepcopy(ground_truth), target_fns)
                 other_fn_results = local_stats(other_fn_truth, pred)
                 target_fn_results = local_stats(target_fn_truth, pred)
             else:
@@ -197,16 +199,17 @@ def main() -> None:
         try:
             other_fn_recall = sum([r["lines_seen"] for r in other_fn_results.values()]) / sum([r["total_lines"] for r in other_fn_results.values()])
         except ZeroDivisionError:
+            print(f"{instance_id}: all {len(target_fns)} directly relevant functions are target functions")
             other_fn_recall = 1
         try:
             target_fn_recall = sum([r["lines_seen"] for r in target_fn_results.values()]) / sum([r["total_lines"] for r in target_fn_results.values()])
         except ZeroDivisionError:
-            print(f"Failed on {instance_id}")
+            print(f"{instance_id}: failure")
             continue
         indirect_recall = sum([r["lines_seen"] for r in indirect_fn_results.values()]) /  sum([r["total_lines"] for r in indirect_fn_results.values()])
 
         # Save results
-        score = 0.75*(0.75*target_fn_recall + 0.25*other_fn_recall) + 0.25*indirect_recall
+        score = 0.5*target_fn_recall + 0.2*other_fn_recall + 0.3*indirect_recall
         output_dict = {"instance_id": instance_id,
                         "solved": instance_id in sb_report["resolved_ids"],
                         "score": score,
@@ -219,10 +222,16 @@ def main() -> None:
         eval_file.write(json.dumps(output_dict) + "\n")
         outputs.append(output_dict)
     eval_file.close()
+
+    # Summary statistics
     score_solved = [i["score"] for i in outputs if i["solved"]]
-    score_not_solved = [i["score"] for i in outputs if not i["solved"]]
-    print("Solved task exploration scores:", sum(score_solved) / len(score_solved))
-    print("Unsolved task exploration scores:", sum(score_not_solved) / len(score_not_solved))
+    score_unsolved = [i["score"] for i in outputs if not i["solved"]]
+    print("Solved:")
+    print("\tMean Exploration Score:", sum(score_solved) / len(score_solved))
+    print("\tMedian Exploration Score:", statistics.median(score_solved))
+    print("Unsolved:")
+    print("\tMean Exploration Score:", sum(score_unsolved) / len(score_unsolved))
+    print("\tMedian Exploration Score:", statistics.median(score_unsolved))
 
 if __name__ == "__main__":
     main()
