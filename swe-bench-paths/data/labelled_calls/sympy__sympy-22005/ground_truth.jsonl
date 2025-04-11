@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/solvers/polysys.py": [[17, 63], [135, 292]]}}
-{"status": "indirect", "data": {"/testbed/sympy/polys/polytools.py": [[4343, 4435], [4337, 4340]], "/testbed/sympy/polys/polyoptions.py": [[218, 222], [65, 74]]}}

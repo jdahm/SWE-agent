@@ -2,15 +2,19 @@ import sys
 from parse_patch import find_enclosing_function_and_class
 
 class CallPathFinder:
-    def __init__(self, target_end, white_list, exclusions = {'<', 'site-packages', 'miniconda3'}, n_indirect_calls = 5):
+    def __init__(self, target_end, white_list, exclusions = {'<', 'site-packages', 'miniconda3'}, n_indirect_calls = 3):
         self.target_end = target_end
         self.call_stack = []
         self.paths = []
         self.white_list = white_list
         self.exclusions = exclusions
-        self.returned_call_stack = [] # returned call stack
-        self.saved_indirect_calls = [] # for each found call path, have a list of indirect calls
         self.n_indirect_calls = n_indirect_calls
+
+        # TODO: Have some sort of correlation between file level and success. But right now
+        # since we do not know what that looks like, let's combine all level's relevant files.
+        self.calls_by_level = {1: []}
+        self.level = 1
+        self.saved_indirect_calls = []
 
     def trace_function(self, frame, event, arg):
         """
@@ -41,15 +45,23 @@ class CallPathFinder:
                         _, class_name = find_enclosing_function_and_class(frame.f_code.co_filename, frame.f_lineno)
                         if f"{class_name}.{frame.f_code.co_name}" == self.target_end:
                             self.paths.append(self.call_stack[:])
-                            # Store indirect potentially relevant calls
-                            self.saved_indirect_calls.append(self.returned_call_stack[-self.n_indirect_calls:])
+                            self.update_indirect_calls()
                 else:
                     if self.target_end in func_name:
                         self.paths.append(self.call_stack[:])
-                        self.saved_indirect_calls.append(self.returned_call_stack[-self.n_indirect_calls:])
+                        self.update_indirect_calls()
                 # txt = '{: <40} # {}, {}'.format(
                 #         func_name, frame.f_code.co_filename, frame.f_lineno)
                 # print(txt)
+
+                # Add call to current level's stack
+                self.calls_by_level[self.level].append(func_name)
+                self.level += 1
+                if self.level not in self.calls_by_level:
+                    self.calls_by_level[self.level] = []
+                else:
+                    # New level should be empty since its a new context
+                    assert len(self.calls_by_level[self.level]) == 0
 
         # On returns, pop last from call stack. This means in call tree, 
         # if we find a call path in branch 1, it is still possible to find
@@ -60,5 +72,13 @@ class CallPathFinder:
             not any(x in func_name for x in self.exclusions):
                 if len(self.call_stack) > 0:
                     self.call_stack.pop()
-                self.returned_call_stack.append(func_name)
+                # When leaving a context, clear out the level call stack
+                self.calls_by_level[self.level] = []
+                self.level -= 1
         return self.trace_function
+
+    def update_indirect_calls(self):
+        snapshot = set()
+        for level in self.calls_by_level:
+            snapshot.update(self.calls_by_level[level][-(1 + self.n_indirect_calls):-1])
+        self.saved_indirect_calls.append(list(snapshot))

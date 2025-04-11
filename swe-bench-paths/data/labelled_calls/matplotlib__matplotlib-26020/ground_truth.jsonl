@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/mpl_toolkits/axes_grid1/axes_grid.py": [[247, 294], [312, 408], [51, 163], [13, 17]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/figure.py": [[529, 644], [774, 785]], "/testbed/lib/matplotlib/artist.py": [[320, 330]], "/testbed/lib/matplotlib/__init__.py": [[1285, 1294]], "/testbed/lib/matplotlib/pyplot.py": [[930, 948]]}}

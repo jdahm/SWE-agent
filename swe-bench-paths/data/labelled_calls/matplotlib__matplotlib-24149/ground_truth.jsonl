@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/axes/_axes.py": [[2152, 2153], [2204, 2205]], "/testbed/lib/matplotlib/__init__.py": [[1349, 1453]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/artist.py": [[241, 251], [266, 268]], "/testbed/lib/matplotlib/units.py": [[56, 69]], "/testbed/lib/matplotlib/axes/_base.py": [[2546, 2605]], "/testbed/lib/matplotlib/axis.py": [[1657, 1672]]}}

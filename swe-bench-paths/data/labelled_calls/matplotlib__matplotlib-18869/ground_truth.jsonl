@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/rcsetup.py": [[150, 159]], "/testbed/lib/matplotlib/__init__.py": [[133, 151], [154, 169], [724, 799], [586, 614]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/_api/deprecation.py": [[537, 540]], "/testbed/lib/matplotlib/rcsetup.py": [[129, 135], [192, 218], [806, 811]], "/testbed/lib/matplotlib/__init__.py": [[1146, 1155], [616, 635]]}}

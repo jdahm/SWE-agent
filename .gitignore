@@ -203,3 +203,6 @@ website/frontend/build
 # Disasm / Decomp output
 *.decomp.json
 *.disas.json
+
+# custom
+swe-bench-paths/data

@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sklearn/model_selection/_search.py": [[1119, 1124], [583, 728], [650, 687]], "/testbed/sklearn/pipeline.py": [[320, 353], [258, 320], [710, 733]], "/testbed/sklearn/model_selection/_validation.py": [[383, 568]], "/testbed/sklearn/base.py": [[531, 561]], "/testbed/sklearn/neighbors/nca.py": [[262, 370], [170, 238]]}}
-{"status": "indirect", "data": {"/testbed/sklearn/utils/validation.py": [[157, 190]], "/testbed/sklearn/utils/__init__.py": [[643, 669]], "/testbed/sklearn/pipeline.py": [[162, 190], [247, 256], [190, 207]]}}

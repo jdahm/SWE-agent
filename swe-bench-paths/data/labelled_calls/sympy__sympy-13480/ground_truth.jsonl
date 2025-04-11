@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/core/basic.py": [[923, 924], [725, 921], [924, 1033]], "/testbed/sympy/core/function.py": [[235, 236], [416, 417]], "/testbed/sympy/functions/elementary/hyperbolic.py": [[556, 557]], "/testbed/sympy/core/cache.py": [[65, 112]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/sympify.py": [[74, 367]], "/testbed/sympy/core/basic.py": [[119, 126]], "/testbed/sympy/sets/sets.py": [[578, 582]], "/testbed/sympy/logic/boolalg.py": [[313, 314]]}}

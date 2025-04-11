@@ -6,7 +6,7 @@ sweagent run-batch \
     --instances.subset lite \
     --instances.split test  \
     --instances.shuffle=False \
-    --output_dir="swe-bench-paths/data/extracted_call_fixed" \
+    --output_dir="swe-bench-paths/data/labelled_calls_fixed" \
     --get_call_paths True \
     --skip_id "pylint,django"
     # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"

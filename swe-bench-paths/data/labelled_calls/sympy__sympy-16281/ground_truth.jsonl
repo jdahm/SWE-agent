@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/printing/pretty/pretty.py": [[2483, 2532], [2465, 2480], [473, 526], [64, 65]], "/testbed/sympy/printing/printer.py": [[251, 291]]}}
-{"status": "indirect", "data": {"/testbed/sympy/concrete/expr_with_limits.py": [[131, 149]], "/testbed/sympy/printing/pretty/pretty.py": [[48, 55]], "/testbed/sympy/concrete/products.py": [[190, 192]], "/testbed/sympy/printing/pretty/pretty_symbology.py": [[50, 73]], "/testbed/sympy/printing/printer.py": [[211, 231]]}}

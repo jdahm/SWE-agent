@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/geometry/util.py": [[528, 587]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/operations.py": [[29, 52]], "/testbed/sympy/core/expr.py": [[140, 141]], "/testbed/sympy/core/basic.py": [[121, 128], [96, 102]], "/testbed/sympy/core/function.py": [[863, 864], [482, 507], [806, 809]], "/testbed/sympy/core/relational.py": [[63, 95], [309, 389]], "/testbed/sympy/core/assumptions.py": [[239, 251]], "/testbed/sympy/core/cache.py": [[66, 113]], "/testbed/sympy/core/decorators.py": [[67, 95], [98, 134]]}}

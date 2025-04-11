@@ -1,2 +1,0 @@
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "MatrixProperties._eval_is_upper_hessenberg"}
-{"paths": [["/testbed/sympy/matrices/matrices.py::1071::MutableDenseMatrix.is_upper"]], "indirect_fns": [["/testbed/sympy/printing/printer.py::257::StrPrinter._print", "/testbed/sympy/printing/printer.py::233::StrPrinter.doprint", "/testbed/sympy/printing/str.py::772::sstr", "/testbed/sympy/core/basic.py::398::Zero.__repr__", "/testbed/sympy/matrices/matrices.py::2136::MutableDenseMatrix.__str__"]], "error": "None", "fn": "MatrixProperties.is_upper"}

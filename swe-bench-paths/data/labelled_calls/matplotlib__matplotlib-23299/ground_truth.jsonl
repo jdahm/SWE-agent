@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/__init__.py": [[1057, 1058], [1058, 1098]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/pyplot.py": [[91, 105], [195, 206], [341, 350], [697, 834]], "/testbed/lib/matplotlib/_docstring.py": [[86, 92]], "/testbed/lib/matplotlib/_api/deprecation.py": [[416, 461]], "/testbed/lib/matplotlib/backend_bases.py": [[3454, 3458]]}}

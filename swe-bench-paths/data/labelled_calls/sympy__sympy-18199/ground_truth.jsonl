@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/reproduce.py": [[3, 21]], "/testbed/sympy/ntheory/residue_ntheory.py": [[746, 807], [700, 743]]}}
-{"status": "indirect", "data": {"/testbed/reproduce.py": [[3, 24]], "/testbed/sympy/core/compatibility.py": [[377, 436]], "/testbed/sympy/deprecated/class_registry.py": [[17, 19]], "/testbed/sympy/ntheory/residue_ntheory.py": [[620, 647], [479, 581], [216, 265], [302, 359]], "/testbed/sympy/ntheory/primetest.py": [[476, 638]], "/testbed/sympy/core/numbers.py": [[448, 488]]}}

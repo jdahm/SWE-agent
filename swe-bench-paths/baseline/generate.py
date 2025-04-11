@@ -11,15 +11,21 @@ def prog_get_fn_lineno(file_name, fn_line):
         lines = f.readlines()
     last_line = len(lines)
     # Ensure that we have the first line of the function
-    if not "@" in lines[fn_line-1] and not "def " in lines[fn_line-1] :
+    first_line = None
+    if not "@" in lines[fn_line-1] and not "def " in lines[fn_line-1]:
         for i in range(fn_line, 1, -1):
+            print(i-1, lines[i-1])
             if "def " in lines[i-1]:
                 first_line = i
                 break
     else:
         first_line = fn_line
+    # Means did not find any start to the function (usually because use default __init__ of class)
+    if first_line is None:
+        return None,  None
     # Find last line of the function
-    triple_quote = False
+    triple_quote = False # flag for triple quote sections
+    started_body = False # flag for whether have entered body of fn
     for i in range(first_line-1, len(lines)):
         line = lines[i]
         triple_quote_ct = line.count('"""') + line.count("'''")
@@ -27,10 +33,13 @@ def prog_get_fn_lineno(file_name, fn_line):
         if i == first_line-1:
             # If its the start of the function, then save the indentation
             start_indentation_level = len(line) - len(line.lstrip())
+        elif start_indentation_level < len(line) - len(line.lstrip()):
+            started_body = True
         elif start_indentation_level >= len(line) - len(line.lstrip()):
             # Do not consider indentation of blank lines, commented lines, or triple quotes
-            if line.strip() == "" or line.startswith("#") \
-                or triple_quote or (triple_quote_ct == 1 and not triple_quote):
+            # Do not consider if have not seen at least one indented block (started function)
+            if line.strip() == "" or line.startswith("#") or \
+                triple_quote or (triple_quote_ct == 1 and not triple_quote) or not started_body :
                 continue
             else:
                 # Exit once at indentation matching start of function
@@ -58,6 +67,7 @@ def get_file_set(fn_call_collection):
     output = {}
     for fn_call in fn_call_collection:
         file, lineno, _ = fn_call.split("::")
+        print(file, lineno, _)
         if file not in output:
             output[file] = set()
         # Try to get file set
@@ -72,7 +82,9 @@ def get_file_set(fn_call_collection):
         if first_line is None or last_line is None:
             first_line, last_line = prog_get_fn_lineno(file, int(lineno))
             print("Used custom file parser to create file set")  
-        output[file].add((first_line, last_line))
+        # Will fail if prog_get_fn_lineno also fails to produce non-None line ranges
+        if not first_line is None and not last_line is None:
+            output[file].add((first_line, last_line))
     return output
 
 def remove_file_set_overlap(set1, set2):

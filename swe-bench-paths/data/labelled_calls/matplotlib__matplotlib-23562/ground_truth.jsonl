@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/_api/__init__.py": [[230, 282]], "/testbed/lib/mpl_toolkits/mplot3d/art3d.py": [[869, 870]]}}
-{"status": "indirect", "data": {"/testbed/lib/mpl_toolkits/mplot3d/axes3d.py": [[574, 586], [1220, 1238], [588, 648], [1296, 1495]], "/testbed/lib/matplotlib/_api/deprecation.py": [[416, 461]]}}

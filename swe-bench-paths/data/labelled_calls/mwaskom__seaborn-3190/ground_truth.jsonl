@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/seaborn/_core/scales.py": [[322, 392]], "/testbed/seaborn/_core/plot.py": [[823, 857], [1171, 1293]]}}
-{"status": "indirect", "data": {"/testbed/seaborn/_core/plot.py": [[330, 342], [1134, 1147], [1149, 1169]], "/testbed/seaborn/_core/properties.py": [[62, 76], [98, 104]], "/testbed/seaborn/external/version.py": [[401, 461], [389, 398], [218, 244], [143, 147], [350, 383]], "/testbed/seaborn/_core/rules.py": [[33, 35]], "/testbed/seaborn/_core/scales.py": [[844, 846], [83, 95], [65, 69]]}}

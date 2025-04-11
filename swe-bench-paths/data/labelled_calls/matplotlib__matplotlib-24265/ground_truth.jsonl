@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/style/core.py": [[233, 244], [213, 218], [254, 258]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/__init__.py": [[865, 898], [788, 862], [646, 674]], "/testbed/lib/matplotlib/rcsetup.py": [[174, 200]], "/testbed/lib/matplotlib/style/core.py": [[221, 230]]}}

@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/matrices/matrices.py": [[1071, 1072]]}}
-{"status": "indirect", "data": {"/testbed/sympy/printing/printer.py": [[231, 233], [235, 261]], "/testbed/sympy/printing/str.py": [[754, 772]], "/testbed/sympy/matrices/matrices.py": [[2133, 2136]], "/testbed/sympy/core/basic.py": [[393, 398]]}}

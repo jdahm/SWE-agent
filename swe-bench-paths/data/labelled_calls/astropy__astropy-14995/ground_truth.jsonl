@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/astropy/nddata/mixins/ndarithmetic.py": [[485, 527], [653, 654], [166, 352], [615, 616]]}}
-{"status": "indirect", "data": {"/testbed/astropy/nddata/mixins/ndarithmetic.py": [[399, 482]], "/testbed/astropy/nddata/nddata.py": [[371, 380], [363, 364]]}}
