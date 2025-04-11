@@ -204,12 +204,12 @@ def main() -> None:
         try:
             target_fn_recall = sum([r["lines_seen"] for r in target_fn_results.values()]) / sum([r["total_lines"] for r in target_fn_results.values()])
         except ZeroDivisionError:
-            print(f"{instance_id}: failure")
+            print(f"{instance_id}: failure because target functions not found in any paths")
             continue
         indirect_recall = sum([r["lines_seen"] for r in indirect_fn_results.values()]) /  sum([r["total_lines"] for r in indirect_fn_results.values()])
 
         # Save results
-        score = 0.5*target_fn_recall + 0.2*other_fn_recall + 0.3*indirect_recall
+        score = 1*target_fn_recall + 0*other_fn_recall + 0*indirect_recall
         output_dict = {"instance_id": instance_id,
                         "solved": instance_id in sb_report["resolved_ids"],
                         "score": score,

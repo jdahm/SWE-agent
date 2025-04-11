@@ -5,7 +5,7 @@ sweagent run-batch \
     --instances.subset lite \
     --instances.split test  \
     --instances.shuffle=False \
-    --output_dir="swe-bench-paths/data/anthropic_call_paths" \
+    --output_dir="trajectories/ethans/test_relevant_files" \
     --get_call_paths False \
     --skip_id "pylint,django"
     # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
