@@ -1,0 +1,2 @@
+{"paths": [["/testbed/sympy/matrices/matrices.py::1071::MutableDenseMatrix.is_upper"]], "indirect_fns": [["/testbed/sympy/deprecated/class_registry.py::5::ClassRegistry", "/testbed/sympy/matrices/dense.py::1422::zeros", "/testbed/sympy/deprecated/class_registry.py::17::ClassRegistry.__setattr__"]], "error": "None", "fn": "MatrixProperties.is_upper"}
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "MatrixProperties._eval_is_upper_hessenberg"}

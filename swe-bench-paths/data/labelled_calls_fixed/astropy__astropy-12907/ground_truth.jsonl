@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/astropy/modeling/separable.py": [[219, 247], [66, 102], [290, 311]]}}
+{"status": "indirect", "data": {"/testbed/astropy/modeling/projections.py": [[168, 179], [163, 166]], "/testbed/astropy/modeling/core.py": [[355, 436], [808, 815], [3371, 3376], [2902, 3020]]}}

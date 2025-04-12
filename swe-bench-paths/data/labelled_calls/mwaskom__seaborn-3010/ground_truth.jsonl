@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/seaborn/_core/plot.py": [[1073, 1125], [816, 850], [809, 814]], "/testbed/seaborn/_stats/regression.py": [[39, 41]]}}
+{"status": "indirect", "data": {"/testbed/seaborn/_core/groupby.py": [[27, 45]], "/testbed/seaborn/_core/plot.py": [[1164, 1282]], "/testbed/seaborn/_marks/base.py": [[192, 206]], "/testbed/seaborn/_core/properties.py": [[98, 104]], "/testbed/seaborn/_core/scales.py": [[102, 117]]}}

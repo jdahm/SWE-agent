@@ -1,0 +1,2 @@
+{"paths": [["/testbed/sklearn/mixture/base.py::172::GaussianMixture.fit"]], "indirect_fns": [["/testbed/sklearn/cluster/k_means_.py::904::KMeans.__init__", "/testbed/sklearn/cluster/k_means_.py::962::KMeans.fit_predict", "/testbed/sklearn/cluster/k_means_.py::932::KMeans.fit"]], "error": "None", "fn": "BaseMixture.fit"}
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "BaseMixture.fit_predict"}

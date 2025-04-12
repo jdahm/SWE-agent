@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sphinx/util/typing.py": [[315, 364], [284, 312]]}}
+{"status": "indirect", "data": {"/testbed/sphinx/util/logging.py": [[60, 79]], "/testbed/sphinx/util/__init__.py": [[709, 715], [664, 685], [492, 493], [429, 433], [573, 577]], "/testbed/sphinx/util/inspect.py": [[209, 216], [398, 417], [887, 889]]}}

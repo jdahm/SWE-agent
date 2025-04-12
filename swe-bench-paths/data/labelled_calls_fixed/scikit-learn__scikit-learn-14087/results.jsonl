@@ -1,0 +1,1 @@
+{"paths": [["/testbed/sklearn/linear_model/logistic.py::1936::LogisticRegressionCV.fit"]], "indirect_fns": [["/testbed/sklearn/linear_model/theil_sen.py::196::TheilSenRegressor", "/testbed/sklearn/linear_model/ransac.py::56::RANSACRegressor", "/testbed/sklearn/linear_model/perceptron.py::7::Perceptron"]], "error": "None", "fn": "LogisticRegressionCV.fit"}

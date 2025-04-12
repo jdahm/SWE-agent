@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/parsing/mathematica.py": [[533, 537], [622, 667], [31, 82]]}}
+{"status": "indirect", "data": {"/testbed/sympy/parsing/mathematica.py": [[104, 106], [18, 28], [251, 273]], "/testbed/sympy/core/expr.py": [[384, 394]]}}

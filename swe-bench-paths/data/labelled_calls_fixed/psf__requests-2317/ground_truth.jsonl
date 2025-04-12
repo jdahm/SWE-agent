@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/requests/sessions.py": [[378, 459]], "/testbed/reproduce.py": [[11, 41]]}}
+{"status": "indirect", "data": {"/testbed/requests/sessions.py": [[279, 330], [222, 260], [72, 88]], "/testbed/requests/adapters.py": [[48, 52]]}}

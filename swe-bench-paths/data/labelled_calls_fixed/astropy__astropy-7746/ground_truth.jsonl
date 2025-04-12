@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/astropy/wcs/wcs.py": [[1208, 1278], [1214, 1233], [1349, 1418]]}}
+{"status": "indirect", "data": {"/testbed/astropy/wcs/wcs.py": [[358, 511]], "/testbed/astropy/wcs/utils.py": [[103, 144], [157, 162]]}}

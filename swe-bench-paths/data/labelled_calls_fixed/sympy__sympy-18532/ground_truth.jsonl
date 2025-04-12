@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/core/basic.py": [[434, 512]]}}
+{"status": "indirect", "data": {"/testbed/reproduce.py": [[15, 19]], "/testbed/sympy/core/basic.py": [[2052, 2053], [403, 409]], "/testbed/sympy/core/expr.py": [[108, 115]]}}

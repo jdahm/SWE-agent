@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/utilities/iterables.py": [[1696, 1847]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/compatibility.py": [[319, 383]], "/testbed/sympy/__init__.py": [[664, 667], [678, 683]]}}

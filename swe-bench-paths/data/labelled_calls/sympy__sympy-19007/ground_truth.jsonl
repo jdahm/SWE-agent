@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/matrices/expressions/blockmatrix.py": [[235, 247]], "/testbed/sympy/matrices/expressions/matexpr.py": [[285, 318]]}}
+{"status": "indirect", "data": {"/testbed/sympy/matrices/expressions/matexpr.py": [[277, 283]], "/testbed/sympy/core/basic.py": [[344, 353], [298, 342]], "/testbed/sympy/core/sympify.py": [[414, 440], [92, 411]]}}

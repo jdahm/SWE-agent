@@ -1,0 +1,1 @@
+{"paths": [["/testbed/lib/matplotlib/colors.py::683::ListedColormap.__call__"]], "indirect_fns": [["/testbed/lib/matplotlib/pyplot.py::93::_copy_docstring_and_deprecators"]], "error": "None", "fn": "Colormap.__call__"}

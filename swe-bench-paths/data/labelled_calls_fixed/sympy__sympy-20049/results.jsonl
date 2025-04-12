@@ -1,0 +1,2 @@
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "Point.v2pt_theory"}
+{"paths": [["/testbed/sympy/physics/vector/point.py::499::Point.vel"]], "indirect_fns": [["/testbed/sympy/core/decorators.py::239::Mul._func", "/testbed/sympy/physics/vector/vector.py::58::Vector.__add__", "/testbed/sympy/physics/vector/vector.py::141::Vector.__mul__"]], "error": "None", "fn": "Point.vel"}

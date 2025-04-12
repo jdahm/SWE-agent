@@ -1,0 +1,9 @@
+import matplotlib.pyplot as plt
+import numpy as np
+import matplotlib as mpl
+
+fig, ax = plt.subplots()
+norm = mpl.colors.BoundaryNorm(np.linspace(-4, 4, 5), 256)
+X = np.random.randn(10, 10)
+pc = ax.imshow(X, cmap='RdBu_r', norm=norm)
+plt.show()

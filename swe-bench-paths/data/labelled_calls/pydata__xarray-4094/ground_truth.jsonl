@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/xarray/core/dataarray.py": [[1901, 1967]]}}
+{"status": "indirect", "data": {"/testbed/xarray/core/dataarray.py": [[691, 693], [530, 532]], "/testbed/xarray/core/variable.py": [[787, 792]], "/testbed/xarray/core/common.py": [[134, 135]], "/testbed/xarray/core/formatting.py": [[469, 492]]}}

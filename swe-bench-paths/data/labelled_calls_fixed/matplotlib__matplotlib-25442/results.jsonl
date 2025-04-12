@@ -1,0 +1,4 @@
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "DraggableBase.on_release"}
+{"paths": [], "indirect_fns": [], "error": "list index out of range", "fn": "DraggableBase.__init__"}
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "DraggableBase.on_pick"}
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "DraggableBase.disconnect"}

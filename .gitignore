@@ -205,4 +205,3 @@ website/frontend/build
 *.disas.json
 
 # custom
-swe-bench-paths/data/*call*

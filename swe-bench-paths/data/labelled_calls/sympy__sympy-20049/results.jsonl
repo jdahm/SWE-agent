@@ -1,0 +1,2 @@
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "Point.v2pt_theory"}
+{"paths": [["/testbed/sympy/physics/vector/point.py::499::Point.vel"]], "indirect_fns": [["/testbed/sympy/core/basic.py::367::ImmutableDenseMatrix.__ne__", "/testbed/sympy/physics/vector/vector.py::51::Vector.__init__", "/testbed/sympy/physics/vector/vector.py::166::Vector.__mul__", "/testbed/sympy/physics/vector/vector.py::172::Vector.__neg__", "/testbed/sympy/physics/vector/point.py::368::Point.set_pos"]], "error": "None", "fn": "Point.vel"}

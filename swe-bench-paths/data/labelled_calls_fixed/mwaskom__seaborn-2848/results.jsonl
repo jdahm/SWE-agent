@@ -1,0 +1,1 @@
+{"paths": [], "indirect_fns": [], "error": "\"No such keys(s): 'mode.use_inf_as_null'\"", "fn": "HueMapping._lookup_single"}

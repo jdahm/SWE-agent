@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/geometry/util.py": [[528, 587]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/cache.py": [[66, 113]], "/testbed/sympy/core/decorators.py": [[67, 95]]}}

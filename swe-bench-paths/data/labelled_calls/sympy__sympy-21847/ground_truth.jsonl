@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/polys/monomials.py": [[15, 152], [14, 15]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/expr.py": [[134, 141], [125, 132]], "/testbed/sympy/polys/orderings.py": [[200, 241]], "/testbed/sympy/core/numbers.py": [[2281, 2282]], "/testbed/sympy/core/symbol.py": [[552, 761], [274, 296], [261, 272]], "/testbed/sympy/core/cache.py": [[43, 85]]}}

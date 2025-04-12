@@ -1,0 +1,1 @@
+{"paths": [["/testbed/lib/matplotlib/cm.py::638::QuadMesh.autoscale", "/testbed/lib/matplotlib/colors.py::1363::LogNorm.autoscale"]], "indirect_fns": [["/testbed/lib/matplotlib/colors.py::1668::LogNorm.__init__", "/testbed/lib/matplotlib/pyplot.py::558::pause", "/testbed/lib/matplotlib/cm.py::593::QuadMesh.norm"]], "error": "Invalid vmin or vmax", "fn": "Normalize.autoscale"}

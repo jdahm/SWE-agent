@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/simplify/trigsimp.py": [[1066, 1107], [428, 513], [1110, 1167]], "/testbed/sympy/simplify/simplify.py": [[385, 644], [1079, 1100]], "/testbed/sympy/core/expr.py": [[3174, 3179]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/basic.py": [[130, 138], [657, 686], [297, 341]], "/testbed/sympy/core/numbers.py": [[2121, 2130]], "/testbed/sympy/core/decorators.py": [[67, 95]]}}

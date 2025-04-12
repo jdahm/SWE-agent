@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/requests/api.py": [[58, 69], [17, 55]], "/testbed/requests/adapters.py": [[324, 435]], "/testbed/requests/sessions.py": [[539, 607], [386, 467]], "/testbed/reproduce.py": [[11, 43], [45, 75]]}}
+{"status": "indirect", "data": {"/testbed/requests/sessions.py": [[609, 631], [286, 338], [229, 267], [346, 384], [75, 91]], "/testbed/requests/adapters.py": [[50, 54]], "/testbed/requests/packages/urllib3/_collections.py": [[49, 54]], "/testbed/requests/models.py": [[209, 231]]}}

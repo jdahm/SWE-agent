@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/lib/matplotlib/legend.py": [[1173, 1205], [54, 74]], "/testbed/lib/matplotlib/offsetbox.py": [[1503, 1514], [1585, 1587]]}}
+{"status": "indirect", "data": {"/testbed/lib/matplotlib/figure.py": [[631, 760]], "/testbed/lib/matplotlib/axes/_axes.py": [[1443, 1697], [197, 322]], "/testbed/lib/matplotlib/_api/__init__.py": [[101, 131]]}}

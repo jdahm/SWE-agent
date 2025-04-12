@@ -1,0 +1,2 @@
+{"paths": [["/testbed/astropy/wcs/wcs.py::1349::WCS.wcs_pix2world", "/testbed/astropy/wcs/wcs.py::1208::WCS._array_converter", "/testbed/astropy/wcs/wcs.py::1214::WCS._return_list_of_arrays"]], "indirect_fns": [["/testbed/astropy/wcs/utils.py::165::custom_frame_to_wcs_mappings", "/testbed/astropy/wcs/wcs.py::358::WCS.__init__", "/testbed/astropy/wcs/utils.py::148::custom_wcs_to_frame_mappings"]], "error": "None", "fn": "WCS._return_list_of_arrays"}
+{"paths": [], "indirect_fns": [], "error": "None", "fn": "WCS._return_single_array"}

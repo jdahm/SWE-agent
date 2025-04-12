@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/printing/pretty/pretty.py": [[61, 62], [2318, 2333], [2336, 2371], [821, 835]], "/testbed/sympy/printing/printer.py": [[238, 278]]}}
+{"status": "indirect", "data": {"/testbed/sympy/matrices/expressions/matexpr.py": [[17, 30], [660, 663]], "/testbed/sympy/printing/pretty/pretty_symbology.py": [[49, 72]], "/testbed/sympy/printing/pretty/pretty.py": [[50, 52]]}}

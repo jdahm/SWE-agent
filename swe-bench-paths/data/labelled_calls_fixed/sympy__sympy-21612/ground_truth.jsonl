@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/core/_print_helpers.py": [[27, 29]], "/testbed/sympy/printing/printer.py": [[372, 373], [289, 291], [293, 333]], "/testbed/sympy/printing/str.py": [[249, 363], [950, 973]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/expr.py": [[237, 252]], "/testbed/sympy/printing/printer.py": [[257, 273]], "/testbed/sympy/core/basic.py": [[1673, 1676]], "/testbed/sympy/logic/boolalg.py": [[334, 335]], "/testbed/sympy/core/numbers.py": [[2254, 2261], [2029, 2031]], "/testbed/sympy/core/decorators.py": [[232, 268]]}}

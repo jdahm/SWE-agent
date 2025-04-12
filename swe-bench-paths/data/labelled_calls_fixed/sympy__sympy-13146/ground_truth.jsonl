@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/core/evalf.py": [[1340, 1419]], "/testbed/sympy/core/operations.py": [[296, 350]], "/testbed/sympy/core/mul.py": [[653, 667]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/numbers.py": [[2069, 2078]], "/testbed/sympy/core/decorators.py": [[67, 95]], "/testbed/sympy/core/expr.py": [[1505, 1691]], "/testbed/sympy/core/evalf.py": [[1284, 1332]], "/testbed/sympy/core/basic.py": [[631, 663]]}}

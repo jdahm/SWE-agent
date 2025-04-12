@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/lib/matplotlib/style/core.py": [[233, 244], [213, 218], [254, 258]]}}
+{"status": "indirect", "data": {"/testbed/lib/matplotlib/_api/deprecation.py": [[99, 220]], "/testbed/lib/matplotlib/style/core.py": [[221, 230]]}}

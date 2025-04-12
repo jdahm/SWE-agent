@@ -1,0 +1,2 @@
+{"status": "direct", "data": {"/testbed/sympy/solvers/polysys.py": [[17, 63], [135, 292]]}}
+{"status": "indirect", "data": {"/testbed/sympy/core/symbol.py": [[548, 757]], "/testbed/sympy/polys/polytools.py": [[4336, 4343]], "/testbed/sympy/core/decorators.py": [[232, 268]], "/testbed/sympy/core/evalf.py": [[1273, 1328]], "/testbed/sympy/polys/polyoptions.py": [[65, 74]]}}
