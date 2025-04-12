@@ -6,7 +6,7 @@ import json
 import logging
 import time
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, Optional
 
 import yaml
 from jinja2 import Template
@@ -499,6 +499,7 @@ class DefaultAgent(AbstractAgent):
         """Return the history of the agent for this attempt since the last reset,
         processed through all history processors.
         """
+        # Explanation: self.messages retrives from the history
         filtered_history = [entry for entry in self.history if entry["agent"] == self.name]  # type: ignore
 
         # Chain the history processors
@@ -521,12 +522,14 @@ class DefaultAgent(AbstractAgent):
         env: SWEEnv,
         problem_statement: ProblemStatement | ProblemStatementConfig,
         output_dir: Path = Path("."),
+        relevant_fns: Optional[dict] = None
     ) -> None:
         """Setup the agent for a new instance. This includes
         formatting the system message and adding demonstrations to the history.
 
         This method is called by `self.run`.
         """
+        # Explanation: This is called at start and adds the system message to history.
         output_dir.mkdir(parents=True, exist_ok=True)
         self._problem_statement = problem_statement
         self._env = env
@@ -550,11 +553,24 @@ class DefaultAgent(AbstractAgent):
         self._env.set_env_variables({"PROBLEM_STATEMENT": self._problem_statement.get_problem_statement()})
         self.add_system_message_to_history()
         self.add_demonstrations_to_history()
-        self.add_instance_template_to_history(state=self.tools.get_state(self._env))
+        # Explanation: What happens is on self.tools.install() all the specified tools are installed
+        # and as part of it, it creates a /root/state.json and adds select env variables to that file.
+        # Then, get_state() fetches those environment variables.
+        # Explanation: Looking in yaml, each template is defined. next step template is reporting action
+        # outputs. instance template is first observation. system template is self explanatory.
+        ### Changes
+        env_state = self.tools.get_state(self._env)
+        if relevant_fns:
+            env_state["relevant_fns"] = relevant_fns
+        ### Changes
+        self.add_instance_template_to_history(state=env_state) # TODO: Can pass in another kwarg here?
         self._chook.on_setup_done()
 
     def add_system_message_to_history(self) -> None:
         """Add system message to history"""
+        # Explanation: This is only the system prompt. It does not deal with problem statement
+        # or package directory. The start is first the system message and then from an observation role
+        # the problem.
         assert self._problem_statement is not None
         system_msg = Template(self.templates.system_template).render(**self._get_format_dict())
         self.logger.info(f"SYSTEM ({self.name})\n{system_msg}")
@@ -632,6 +648,9 @@ class DefaultAgent(AbstractAgent):
             **kwargs: keyword arguments to be passed to the templates (in addition to the
                 ones in `self._get_format_dict`)
         """
+        # Explanation: Takes input templates and keys to fill and fills them. This works for rendering
+        # because model action will be cd or view and then output is from "user" role, which renders
+        # the observations (can see that this is the objective of the fn).
         messages = []
 
         format_dict = self._get_format_dict(**kwargs)
@@ -661,6 +680,10 @@ class DefaultAgent(AbstractAgent):
 
     def add_step_to_history(self, step: StepOutput) -> None:
         """Adds a step (command that was run and output) to the model history"""
+        # Explanation: Takes step output and calls self._add_templated_messages_to_history
+        # with observation as a kwarg. Thus, Template render is called with observation as input.
+        # If adding one step, like here, then the templates list is just a list of one element.
+        # This is called every in self.step() for every step.
         self._append_history(
             {
                 "role": "assistant",
@@ -674,6 +697,8 @@ class DefaultAgent(AbstractAgent):
         )
 
         elided_chars = 0
+        # Explanation: During actual steps, dont use instance or system template
+        # but rather the three step templates.
         if step.observation.strip() == "":
             # Show no output template if observation content was empty
             templates = [self.templates.next_step_no_output_template]
@@ -1195,6 +1220,7 @@ class DefaultAgent(AbstractAgent):
         env: SWEEnv,
         problem_statement: ProblemStatement | ProblemStatementConfig,
         output_dir: Path = Path("."),
+        relevant_fns: Optional[dict] = None
     ) -> AgentRunResult:
         """Run the agent on a problem instance. This method contains the
         main loop that repeatedly calls `self._step` until the problem is solved.
@@ -1204,7 +1230,9 @@ class DefaultAgent(AbstractAgent):
             env: The environment to run the agent on.
             traj_dir: Directory to save the trajectory to
         """
-        self.setup(env=env, problem_statement=problem_statement, output_dir=output_dir)
+        ### Changes
+        self.setup(env=env, problem_statement=problem_statement, output_dir=output_dir, relevant_fns=relevant_fns)
+        ### Changes
 
         # Run action/observation loop
         self._chook.on_run_start()

@@ -32,6 +32,7 @@ With [green]filter[/green], you can select specific instances, e.g., [green]--in
 import getpass
 import json
 import logging
+import os
 import random
 import sys
 import time
@@ -100,6 +101,10 @@ class RunBatchConfig(BaseSettings, cli_implicit_flags=False):
     """
     Comma separated strings of instance ids/subids to keep or skip
     """
+    relevant_fn_dir: str = ""
+    """
+    Directory containing extracted call paths for each instance in instance_id/ground_truth.jsonl
+    """
     get_call_paths: bool = False
     """
     Get call paths of each instance
@@ -159,6 +164,7 @@ class RunBatch:
         ### Changes
         keep_id: str = "",
         skip_id: str = "",
+        relevant_fn_dir: str = "",
         get_call_paths: bool = False
         ### Changes
     ):
@@ -201,6 +207,7 @@ class RunBatch:
         ### Changes
         self._keep_id = keep_id.split(",")
         self._skip_id = skip_id.split(",")
+        self._relevant_fn_dir = relevant_fn_dir
         self._get_call_paths = get_call_paths
         ### Changes
 
@@ -241,6 +248,7 @@ class RunBatch:
             ### Changes
             keep_id=config.keep_id,
             skip_id=config.skip_id,
+            relevant_fn_dir=config.relevant_fn_dir,
             get_call_paths=config.get_call_paths
             ### Changes
         )
@@ -366,6 +374,9 @@ class RunBatch:
             self._progress_manager.update_exit_status_table()
             self._remove_instance_log_file_handlers(instance.problem_statement.id)
 
+    ### Changes
+    # We write a separate method for call paths because we need to download files from
+    # the docker instance
     def _run_instance_call_path(self, instance: BatchInstance) -> AgentRunResult:
         """
         Custom function to extract call paths from instances.
@@ -436,6 +447,19 @@ class RunBatch:
             raise
         finally:
             env.close()
+    ### Changes
+
+    ### Changes
+    # Process ground truth files into a promptable format
+    def _create_relevant_fn_hint(self, relevant_fns):
+        hint = ""
+        for filename in relevant_fns:
+            sorted_lines = sorted(relevant_fns[filename], key=lambda lr: lr[0])
+            hint += f"{filename}:\n"
+            for linerange in sorted_lines:
+                hint += f"- Lines {linerange[0]}-{linerange[1]}\n"
+        return hint.strip()
+    ### Changes
 
     def _run_instance(self, instance: BatchInstance) -> AgentRunResult:
         output_dir = Path(self.output_dir) / instance.problem_statement.id
@@ -464,11 +488,36 @@ class RunBatch:
         try:
             env.start()
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
-            result = agent.run(
-                problem_statement=instance.problem_statement,
-                env=env,
-                output_dir=output_dir,
-            )
+            ### Changes
+            # Added conditionals to include relevant fns or not, and some handling logic
+            if not self._relevant_fns_dir:
+                result = agent.run(
+                    problem_statement=instance.problem_statement,
+                    env=env,
+                    output_dir=output_dir,
+                )
+            else:
+                fileset_path = os.path.join(self._relevant_fns_dir, instance.problem_statement.id, "ground_truth.jsonl")
+                if os.path.isfile(fileset_path):
+                    with open(os.path.join(self._relevant_fns_dir, instance.problem_statement.id, "ground_truth.jsonl"), "r") as f:
+                        relevant_fns = json.loads(f.readlines()[0])
+                if os.path.isfile(fileset_path) and len(relevant_fns["data"]) > 0:
+                    relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns)
+                    result = agent.run(
+                        problem_statement=instance.problem_statement,
+                        env=env,
+                        output_dir=output_dir,
+                        relevant_fns=relevant_fn_hint
+                    )
+                else:
+                    # By not passing in a relevant function string, the <relevant_fn> tag is empty
+                    # so the prompt is still a little different than vanilla.
+                    result = agent.run(
+                        problem_statement=instance.problem_statement,
+                        env=env,
+                        output_dir=output_dir,
+                    )
+            ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that
             # we log it to the agent specific logger as well
