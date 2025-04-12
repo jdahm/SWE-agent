@@ -455,6 +455,8 @@ class RunBatch:
         hint = ""
         for filename in relevant_fns:
             sorted_lines = sorted(relevant_fns[filename], key=lambda lr: lr[0])
+            if filename.startswith("/testbed/"):
+                filename = filename[len("/testbed/"):]
             hint += f"{filename}:\n"
             for linerange in sorted_lines:
                 hint += f"- Lines {linerange[0]}-{linerange[1]}\n"
