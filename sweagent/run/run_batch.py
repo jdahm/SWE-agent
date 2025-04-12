@@ -502,7 +502,7 @@ class RunBatch:
                     with open(os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl"), "r") as f:
                         relevant_fns = json.loads(f.readlines()[0])
                 if os.path.isfile(fileset_path) and len(relevant_fns["data"]) > 0:
-                    relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns)
+                    relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns["data"])
                     result = agent.run(
                         problem_statement=instance.problem_statement,
                         env=env,
