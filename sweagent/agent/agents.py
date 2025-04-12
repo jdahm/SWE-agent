@@ -561,7 +561,7 @@ class DefaultAgent(AbstractAgent):
         ### Changes
         env_state = self.tools.get_state(self._env)
         if relevant_fns:
-            env_state["relevant_fns"] = relevant_fns
+            env_state["relevant_functions"] = relevant_fns
         ### Changes
         self.add_instance_template_to_history(state=env_state) # TODO: Can pass in another kwarg here?
         self._chook.on_setup_done()
