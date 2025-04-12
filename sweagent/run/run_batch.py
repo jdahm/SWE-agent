@@ -490,16 +490,16 @@ class RunBatch:
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
             ### Changes
             # Added conditionals to include relevant fns or not, and some handling logic
-            if not self._relevant_fns_dir:
+            if not self._relevant_fn_dir:
                 result = agent.run(
                     problem_statement=instance.problem_statement,
                     env=env,
                     output_dir=output_dir,
                 )
             else:
-                fileset_path = os.path.join(self._relevant_fns_dir, instance.problem_statement.id, "ground_truth.jsonl")
+                fileset_path = os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl")
                 if os.path.isfile(fileset_path):
-                    with open(os.path.join(self._relevant_fns_dir, instance.problem_statement.id, "ground_truth.jsonl"), "r") as f:
+                    with open(os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl"), "r") as f:
                         relevant_fns = json.loads(f.readlines()[0])
                 if os.path.isfile(fileset_path) and len(relevant_fns["data"]) > 0:
                     relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns)
