@@ -1,0 +1,15 @@
+#!/bin/bash
+
+echo $1
+
+sweagent run-batch \
+    --config config/250225_anthropic_relevant.yaml \
+    --num_workers 32 \
+    --instances.type swe_bench \
+    --instances.subset lite \
+    --instances.split test  \
+    --instances.shuffle=False \
+    --output_dir="trajectories/ethans/$1" \
+    --relevant_fn_dir="swe-bench-paths/data/labelled_calls_fixed" \
+    --get_call_paths False
+    # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
