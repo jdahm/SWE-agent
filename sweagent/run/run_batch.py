@@ -500,11 +500,13 @@ class RunBatch:
                 )
             else:
                 fileset_path = os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl")
+                relevant_fns = None
                 if os.path.isfile(fileset_path):
                     with open(os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl"), "r") as f:
-                        relevant_fns = json.loads(f.readlines()[0])
-                if os.path.isfile(fileset_path) and len(relevant_fns["data"]) > 0:
-                    relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns["data"])
+                        if len(f.readlines()) > 0 and len(json.loads(f.readlines()[0]))["data"] > 0:
+                            relevant_fns = json.loads(f.readlines()[0])["data"]
+                if relevant_fns is not None:
+                    relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns)
                     result = agent.run(
                         problem_statement=instance.problem_statement,
                         env=env,
