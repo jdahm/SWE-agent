@@ -14,7 +14,7 @@ server_process = subprocess.Popen([
 ])
 
 # Wait a few seconds to ensure server is ready
-time.sleep(10)
+time.sleep(120)
 
 try:
     # Create OpenAI-compatible client
