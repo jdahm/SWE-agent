@@ -504,7 +504,7 @@ class RunBatch:
                 if os.path.isfile(fileset_path):
                     with open(os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl"), "r") as f:
                         lines = f.readlines()
-                        if len(lines) > 0 and len(json.loads(lines[0]))["data"] > 0:
+                        if len(lines) > 0 and len(json.loads(lines[0])["data"]) > 0:
                             relevant_fns = json.loads(lines[0])["data"]
                 if relevant_fns is not None:
                     relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns)
