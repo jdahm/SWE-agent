@@ -1,6 +1,6 @@
 import subprocess
 import time
-from openai import OpenAI
+from openai import OpenAI, APIConnectionError
 
 # Path to your model folder
 model_path = "../llm-weights/Qwen2.5-7B-Instruct"
@@ -15,6 +15,7 @@ server_process = subprocess.Popen([
 
 # Wait a few seconds to ensure server is ready
 # time.sleep(120)
+retries = 10
 while True:
     try:
         # Create OpenAI-compatible client
@@ -33,9 +34,16 @@ while True:
 
         print("Response:", completion.choices[0].message.content)
         break
-    except ConnectionError:
+    except APIConnectionError as e:
+        if retries == 0:
+            raise(e)
         print("Sleeping for 20 seconds...")
         time.sleep(20)
+        retries -= 1
+        print(f"Retries left: {retries}")
+    except Exception as e:
+        server_process.terminate()
+        server_process.wait() 
 
 # Cleanly shut down the vLLM server when done
 server_process.terminate()
