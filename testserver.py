@@ -4,7 +4,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-  model="llm-weights/Meta-Llama-3-8B-Instruct",
+  model="llm-weights/Qwen2.5-7B-Instruct",
   messages=[
     {"role": "user", "content": "Hello!"}
   ]
