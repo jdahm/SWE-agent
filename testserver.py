@@ -25,7 +25,7 @@ try:
 
     # Make a request
     completion = client.chat.completions.create(
-        model="Qwen2.5-7B-Instruct",
+        model=model_path,
         messages=[
             {"role": "user", "content": "Hello!"}
         ]
