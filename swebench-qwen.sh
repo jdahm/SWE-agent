@@ -4,7 +4,7 @@ echo $1
 
 sweagent run-batch \
     --config config/250225_qwen_filemap_simple_review.yaml \
-    --num_workers 1 \
+    --num_workers 2 \
     --instances.type swe_bench \
     --instances.subset lite \
     --instances.split test  \
