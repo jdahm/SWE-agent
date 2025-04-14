@@ -59,6 +59,7 @@ from sweagent.run.common import BasicCLI, ConfigHelper, save_predictions
 from sweagent.run.hooks.abstract import CombinedRunHooks, RunHook
 from sweagent.run.hooks.apply_patch import SaveApplyPatchHook
 from sweagent.run.merge_predictions import merge_predictions
+from sweagent.run.server import start_server, close_server
 from sweagent.run.run_single import RunSingleConfig
 from sweagent.types import AgentRunResult
 from sweagent.utils.config import load_environment_variables
@@ -579,7 +580,6 @@ class RunBatch:
 
 def run_from_config(config: RunBatchConfig):
     RunBatch.from_config(config).main()
-
 
 def run_from_cli(args: list[str] | None = None):
     if args is None:
