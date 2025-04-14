@@ -584,6 +584,7 @@ def run_from_config(config: RunBatchConfig):
     server_process = None
     retries = 20
     try:
+        print(config.agent.model.name)
         if config.agent.model.name.startswith("local"):
             logging.info("Starting server...")
             server_process = start_server(config.agent.model.name, 12193)
