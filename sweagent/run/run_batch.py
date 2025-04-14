@@ -582,23 +582,12 @@ class RunBatch:
 def run_from_config(config: RunBatchConfig):
     ### Changes
     server_process = None
-    retries = 20
-    try:
-        print(config.agent.model.name)
-        if config.agent.model.name.startswith("local"):
-            logging.info("Starting server...")
-            server_process = start_server(config.agent.model.name, 12193)
-        RunBatch.from_config(config).main()
-    except APIConnectionError as e:
-        if retries == 0:
-            raise(e)
-        print("Sleeping for 20 seconds...")
-        time.sleep(10)
-        retries -= 1
-        print(f"Retries left: {retries}")
-    finally:
-        if server_process is not None:
-            close_server(server_process=server_process)
+    if config.agent.model.name.startswith("local"):
+        logging.info("Starting server...")
+        server_process = start_server(config.agent.model.name, 12193)
+    RunBatch.from_config(config).main()
+    if server_process is not None:
+        close_server(server_process=server_process)
     ### Changes
 
 def run_from_cli(args: list[str] | None = None):

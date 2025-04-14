@@ -9,6 +9,32 @@ def start_server(model_path, port):
         "--model", "/".join(model_path.split("/")[1:]),
         "--port", str(port)
     ])
+    while True:
+        retries = 20
+        try:
+            # Create OpenAI-compatible client
+            client = OpenAI(
+                base_url=f"http://localhost:{port}/v1",
+                api_key="not-needed"
+            )
+            # Make a request
+            completion = client.chat.completions.create(
+                model=model_path,
+                messages=[
+                    {"role": "user", "content": "Hello!"}
+                ]
+            )
+            print("Response:", completion.choices[0].message.content)
+            break
+        except APIConnectionError as e:
+            if retries == 0:
+                raise(e)
+            print("Sleeping for 10 seconds...")
+            time.sleep(10)
+            retries -= 1
+            print(f"Retries left: {retries}")
+        except Exception as e:
+            close_server()
     return server_process
 
 def close_server(server_process):
