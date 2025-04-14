@@ -68,6 +68,7 @@ agent:
   model:
     name: openai/Qwen2.5-7B-Instruct
     api_base: http://ceres-cs-aus-443.reviz.ai2.in:12193
+    api_key: not-needed
     per_instance_cost_limit: 0
     per_instance_call_limit: 150
     total_cost_limit: 0
