@@ -584,7 +584,7 @@ def run_from_config(config: RunBatchConfig):
     server_process = None
     retries = 20
     try:
-        if not config.agent.model.name.startswith("local"):
+        if config.agent.model.name.startswith("local"):
             server_process = start_server(config.agent.model.name, 12193)
         RunBatch.from_config(config).main()
     except APIConnectionError as e:
