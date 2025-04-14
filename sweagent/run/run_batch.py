@@ -45,6 +45,7 @@ from typing import Self
 import yaml
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from openai import APIConnectionError
 from rich.live import Live
 from swerex.deployment.hooks.status import SetStatusDeploymentHook
 
@@ -579,7 +580,24 @@ class RunBatch:
 
 
 def run_from_config(config: RunBatchConfig):
-    RunBatch.from_config(config).main()
+    ### Changes
+    server_process = None
+    retries = 20
+    try:
+        if not config.agent.model.startswith("local"):
+            server_process = start_server(config.agent.model, 12193)
+        RunBatch.from_config(config).main()
+    except APIConnectionError as e:
+        if retries == 0:
+            raise(e)
+        print("Sleeping for 20 seconds...")
+        time.sleep(10)
+        retries -= 1
+        print(f"Retries left: {retries}")
+    finally:
+        if server_process is not None:
+            close_server(server_process=server_process)
+    ### Changes
 
 def run_from_cli(args: list[str] | None = None):
     if args is None:
