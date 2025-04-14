@@ -581,13 +581,13 @@ class RunBatch:
 
 def run_from_config(config: RunBatchConfig):
     ### Changes
-    server_process = None
-    if config.agent.model.name.startswith("local"):
-        logging.info("Starting server...")
-        server_process = start_server(config.agent.model.name, 12193)
+    # server_process = None
+    # if config.agent.model.name.startswith("local"):
+    #     logging.info("Starting server...")
+    #     server_process = start_server(config.agent.model.name, 12193)
     RunBatch.from_config(config).main()
-    if server_process is not None:
-        close_server(server_process=server_process)
+    # if server_process is not None:
+    #     close_server(server_process=server_process)
     ### Changes
 
 def run_from_cli(args: list[str] | None = None):
