@@ -6,7 +6,7 @@ def start_server(model_path, port):
     # Start vLLM server as a subprocess
     server_process = subprocess.Popen([
         "python", "-m", "vllm.entrypoints.openai.api_server",
-        "--model", model_path,
+        "--model", "/".join(model_path.split("/")[1:]),
         "--port", str(port)
     ])
     return server_process
