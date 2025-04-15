@@ -15,7 +15,7 @@ if [[ -n "$API_BASE" && -n "$MODEL_NAME" ]]; then
     echo "  Override Model: $MODEL_NAME"
     sweagent run-batch \
         --config config/250225_qwen_filemap_simple_review.yaml \
-        --num_workers 8 \
+        --num_workers 4 \
         --instances.type swe_bench \
         --instances.subset lite \
         --instances.split test \
