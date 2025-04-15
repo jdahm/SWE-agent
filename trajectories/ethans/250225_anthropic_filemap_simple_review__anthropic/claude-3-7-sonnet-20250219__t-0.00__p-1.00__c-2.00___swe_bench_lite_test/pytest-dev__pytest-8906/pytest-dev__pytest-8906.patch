@@ -1,0 +1,15 @@
+diff --git a/sphinx/ext/napoleon/docstring.py b/sphinx/ext/napoleon/docstring.py
+index 11409e6f6..2570c9143 100644
+--- a/sphinx/ext/napoleon/docstring.py
++++ b/sphinx/ext/napoleon/docstring.py
+@@ -318,8 +318,8 @@ class GoogleDocstring:
+             return [line[min_indent:] for line in lines]
+ 
+     def _escape_args_and_kwargs(self, name: str) -> str:
+-        if name.endswith('_'):
+-            name = name[:-1] + r'\_'
++        # Don't escape trailing underscores, as they're valid in attribute names
++        # and don't need special handling in reST
+ 
+         if name[:2] == '**':
+             return r'\*\*' + name[2:]

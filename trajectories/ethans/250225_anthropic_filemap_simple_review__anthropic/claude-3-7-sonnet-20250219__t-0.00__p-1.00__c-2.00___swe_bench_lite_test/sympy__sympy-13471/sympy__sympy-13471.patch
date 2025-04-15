@@ -1,0 +1,48 @@
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index fc72bd206f..dfbddf5489 100644
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -593,7 +593,42 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        # For separate=True, we need to return a sorted list of values
++        # First, get all the terms from the dictionary
++        terms = []
++        for degree, term in poly_dict.items():
++            if term.is_Add:
++                # If the term is a sum, add each part separately
++                terms.extend(term.args)
++            else:
++                terms.append(term)
++        
++        # Sort the terms by total degree and then by string representation
++        def get_total_degree(term):
++            """Get the total degree of a term."""
++            if term.is_number:
++                return 0
++            elif term.is_Symbol:
++                return 1
++            elif term.is_Pow and term.args[0].is_Symbol:
++                return term.args[1]
++            elif term.is_Mul:
++                # For products, sum the degrees of the factors
++                total = 0
++                for factor in term.args:
++                    if factor.is_number:
++                        continue
++                    elif factor.is_Symbol:
++                        total += 1
++                    elif factor.is_Pow and factor.args[0].is_Symbol:
++                        total += factor.args[1]
++                return total
++            # Default case
++            return 0
++        
++        # Sort by total degree, then by string representation for consistent ordering
++        terms.sort(key=lambda term: (get_total_degree(term), str(term)))
++        return terms
+     return poly_dict
+ 
+ 

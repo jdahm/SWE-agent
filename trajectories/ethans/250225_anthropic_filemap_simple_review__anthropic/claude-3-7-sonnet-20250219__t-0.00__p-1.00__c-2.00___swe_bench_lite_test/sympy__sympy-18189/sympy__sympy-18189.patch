@@ -1,0 +1,21 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index 2d3072da04..3b9e1470d7 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -727,6 +727,16 @@ class Colormap:
+                 xa = xa.astype(int)
+         # Set the over-range indices before the under-range;
+         # otherwise the under-range values get converted to over-range.
++        # Handle uint8 and other integer dtypes that might overflow
++        if np.issubdtype(xa.dtype, np.integer) and (xa.dtype.itemsize == 1 or 
++                                                   np.any(xa > self.N - 1) or 
++                                                   np.any(xa < 0) or 
++                                                   np.any(mask_bad)):
++            # For integer dtypes that might overflow (like uint8) or arrays with values
++            # that would cause overflow, convert to int32 first to avoid overflow
++            xa = xa.astype(np.int32)
++            
++        # Now apply the masks
+         xa[xa > self.N - 1] = self._i_over
+         xa[xa < 0] = self._i_under
+         xa[mask_bad] = self._i_bad

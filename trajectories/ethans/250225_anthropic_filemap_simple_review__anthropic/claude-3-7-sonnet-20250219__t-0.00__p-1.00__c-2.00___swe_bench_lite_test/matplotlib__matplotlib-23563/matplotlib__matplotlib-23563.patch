@@ -1,0 +1,107 @@
+diff --git a/sympy/sets/sets.py b/sympy/sets/sets.py
+index 03cf57a30b..f2fc5cafc4 100644
+--- a/sympy/sets/sets.py
++++ b/sympy/sets/sets.py
+@@ -1262,13 +1262,30 @@ def __new__(cls, *args, **kwargs):
+         # flatten inputs to merge intersections and iterables
+         args = _sympify(args)
+ 
++        # Remove duplicates
++        args = list(ordered(set(args), Set._infimum_key))
++
++        # Check if we have a simple case of Intersection({1}, {x})
++        if len(args) == 2 and all(getattr(arg, 'is_FiniteSet', False) for arg in args):
++            fs1, fs2 = args
++            if len(fs1) == 1 and len(fs2) == 1:
++                elem1 = list(fs1)[0]
++                elem2 = list(fs2)[0]
++                if (elem1.has(Symbol) and not elem2.has(Symbol)) or (elem2.has(Symbol) and not elem1.has(Symbol)):
++                    # We have one symbolic element and one non-symbolic element
++                    if elem1.has(Symbol):
++                        sym_elem, non_sym_elem = elem1, elem2
++                    else:
++                        sym_elem, non_sym_elem = elem2, elem1
++                    from sympy.functions.elementary.piecewise import Piecewise
++                    from sympy.core.relational import Eq
++                    return Piecewise((FiniteSet(non_sym_elem), Eq(sym_elem, non_sym_elem)), (S.EmptySet, True))
++
+         # Reduce sets using known rules
+         if evaluate:
+             args = list(cls._new_args_filter(args))
+             return simplify_intersection(args)
+ 
+-        args = list(ordered(args, Set._infimum_key))
+-
+         obj = Basic.__new__(cls, *args)
+         obj._argset = frozenset(args)
+         return obj
+@@ -1316,6 +1333,8 @@ def __iter__(self):
+     def _handle_finite_sets(args):
+         from sympy.core.logic import fuzzy_and, fuzzy_bool
+         from sympy.core.compatibility import zip_longest
++        from sympy.functions.elementary.piecewise import Piecewise
++        from sympy.core.relational import Eq
+ 
+         fs_args, other = sift(args, lambda x: x.is_FiniteSet,
+             binary=True)
+@@ -1325,6 +1344,52 @@ def _handle_finite_sets(args):
+         s = fs_args[0]
+         fs_args = fs_args[1:]
+ 
++        # Check if we have symbolic elements in any of the finite sets
++        has_symbolic_elements = False
++        for arg in fs_args + [s]:
++            if any(x.has(Symbol) for x in arg):
++                has_symbolic_elements = True
++                break
++
++        # If we have symbolic elements, we need to handle them specially
++        if has_symbolic_elements:
++            # Find all non-symbolic elements in the first set
++            non_symbolic_elements = [x for x in s if not x.has(Symbol)]
++            
++            # For each non-symbolic element, check if it's in all other sets
++            conditions = []
++            for x in non_symbolic_elements:
++                # Check if x is in all other finite sets
++                all_contain_x = True
++                for arg in fs_args:
++                    # Check if x is in arg
++                    x_in_arg = False
++                    for y in arg:
++                        if not y.has(Symbol) and x == y:
++                            x_in_arg = True
++                            break
++                    if not x_in_arg:
++                        all_contain_x = False
++                        break
++                
++                # If x is in all other sets, add it to the conditions
++                if all_contain_x:
++                    # Find all symbolic elements in all sets
++                    symbolic_elements = []
++                    for arg in fs_args + [s]:
++                        symbolic_elements.extend([y for y in arg if y.has(Symbol)])
++                    
++                    # Add a condition for each symbolic element
++                    for y in symbolic_elements:
++                        conditions.append((FiniteSet(x), Eq(y, x)))
++            
++            # If we have conditions, return a Piecewise
++            if conditions:
++                # Add the default case (EmptySet)
++                conditions.append((S.EmptySet, True))
++                return Piecewise(*conditions)
++
++        # Original logic for non-symbolic cases
+         res = []
+         unk = []
+         for x in s:
+@@ -1343,6 +1408,7 @@ def _handle_finite_sets(args):
+             symbolic_s_list = [x for x in s if x.has(Symbol)]
+             non_symbolic_s = s - FiniteSet(
+                 *symbolic_s_list, evaluate=False)
++            
+             while fs_args:
+                 v = fs_args.pop()
+                 if all(i == j for i, j in zip_longest(

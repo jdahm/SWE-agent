@@ -1,0 +1,33 @@
+diff --git a/src/_pytest/_code/code.py b/src/_pytest/_code/code.py
+index 7b17d7612..1ee869a00 100644
+--- a/src/_pytest/_code/code.py
++++ b/src/_pytest/_code/code.py
+@@ -1,4 +1,5 @@
+ import inspect
++import os
+ import re
+ import sys
+ import traceback
+@@ -1115,7 +1116,21 @@ class ReprFileLocation(TerminalRepr):
+         i = msg.find("\n")
+         if i != -1:
+             msg = msg[:i]
+-        tw.write(self.path, bold=True, red=True)
++            
++        # If the path is not absolute and we're in a subdirectory,
++        # we need to make sure the path is displayed relative to the original
++        # working directory, not the current working directory which might have
++        # been changed by a fixture
++        path = self.path
++        if not os.path.isabs(path) and path.startswith('..'):
++            # Get the original path from the current directory
++            orig_path = os.path.normpath(os.path.join(os.getcwd(), path))
++            # Get the basename of the file
++            basename = os.path.basename(orig_path)
++            # Use the basename as the path to display
++            path = basename
++            
++        tw.write(path, bold=True, red=True)
+         tw.line(":{}: {}".format(self.lineno, msg))
+ 
+ 

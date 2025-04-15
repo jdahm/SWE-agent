@@ -1,0 +1,584 @@
+diff --git a/pylint/lint/expand_modules.py b/pylint/lint/expand_modules.py
+index 5cacc0371..54ddbaab8 100644
+--- a/pylint/lint/expand_modules.py
++++ b/pylint/lint/expand_modules.py
+@@ -75,7 +75,9 @@ def expand_modules(
+ 
+     for something in files_or_modules:
+         basename = os.path.basename(something)
+-        if _is_ignored_file(
++        # Skip ignored files only if they are not directly specified on the command line
++        # This allows pylint to lint files that match ignore-paths when they are directly specified
++        if not os.path.isdir(something) and _is_ignored_file(
+             something, ignore_list, ignore_list_re, ignore_list_paths_re
+         ):
+             continue
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index e2bbf061e..35cdc2510 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -597,6 +597,7 @@ class PyLinter(
+                         # Skip subtree of already discovered package.
+                         continue
+ 
++                    # Check if the directory should be ignored
+                     if _is_ignored_file(
+                         root,
+                         self.config.ignore,
+@@ -610,11 +611,22 @@ class PyLinter(
+                         skip_subtrees.append(root)
+                         yield root
+                     else:
+-                        yield from (
+-                            os.path.join(root, file)
+-                            for file in files
+-                            if file.endswith(".py")
+-                        )
++                        # Check each Python file individually
++                        for file in files:
++                            if not file.endswith(".py"):
++                                continue
++                            
++                            file_path = os.path.join(root, file)
++                            # Check if the file should be ignored
++                            if _is_ignored_file(
++                                file_path,
++                                self.config.ignore,
++                                self.config.ignore_patterns,
++                                self.config.ignore_paths,
++                            ):
++                                continue
++                            
++                            yield file_path
+             else:
+                 yield something
+ 
+@@ -775,7 +787,7 @@ class PyLinter(
+             modules,
+             self.config.ignore,
+             self.config.ignore_patterns,
+-            self._ignore_paths,
++            self.config.ignore_paths,
+         )
+         for error in errors:
+             message = modname = error["mod"]
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 000000000..e4c8ffa9b
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,118 @@
++#!/usr/bin/env python3
++
++import os
++import sys
++import subprocess
++import shutil
++from pathlib import Path
++
++# Create a test directory structure
++def setup_test_environment():
++    # Remove existing test directory if it exists
++    if os.path.exists("test_project"):
++        shutil.rmtree("test_project")
++    
++    # Create a test directory with a structure similar to the one in the PR description
++    os.makedirs("test_project/src/gen", exist_ok=True)
++    os.makedirs("test_project/src/regular", exist_ok=True)
++    
++    # Create a pyproject.toml file with the ignore-paths configuration
++    with open("test_project/pyproject.toml", "w") as f:
++        f.write("""
++[tool.pylint.MASTER]
++ignore-paths = [
++  # Auto generated
++  "^src/gen/.*$",
++]
++""")
++    
++    # Create some Python files
++    with open("test_project/src/gen/about.py", "w") as f:
++        f.write("""
++# 
++
++# 
++
++class Ui_AboutAutoSplitWidget(object):
++    def setupUi(self, AboutAutoSplitWidget):
++        # This is a generated file that should be ignored
++        self.ok_button = 1
++        self.created_by_label = 2
++        self.version_label = 3
++        self.donate_text_label = 4
++        self.donate_button_label = 5
++        self.icon_label = 6
++        
++    def retranslateUi(self, AboutAutoSplitWidget):
++        pass
++""")
++    
++    with open("test_project/src/gen/__init__.py", "w") as f:
++        f.write("# Generated package\n")
++    
++    with open("test_project/src/regular/__init__.py", "w") as f:
++        f.write("# Regular package\n")
++    
++    with open("test_project/src/regular/regular.py", "w") as f:
++        f.write("""
++# This is a regular file that should be checked
++def good_function():
++    return "Hello, world!"
++""")
++    
++    with open("test_project/src/region_selection.py", "w") as f:
++        f.write("""
++# This is a regular file that should be checked
++def complex_function():
++    a = 1
++    b = 2
++    c = 3
++    d = 4
++    e = 5
++    f = 6
++    g = 7
++    h = 8
++    i = 9
++    j = 10
++    k = 11
++    l = 12
++    m = 13
++    n = 14
++    o = 15
++    p = 16
++    q = 17  # Too many local variables
++    return a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q
++""")
++
++def run_pylint_tests():
++    # Change to the test directory
++    os.chdir("test_project")
++    
++    # Run pylint without recursive option
++    print("Running pylint without recursive option:")
++    result1 = subprocess.run(["pylint", "src/"], capture_output=True, text=True)
++    print(result1.stdout)
++    
++    # Check if the gen directory is being linted
++    if "src/gen/about.py" in result1.stdout:
++        print("ERROR: gen directory is being linted without recursive option!")
++    else:
++        print("SUCCESS: gen directory is not being linted without recursive option.")
++    
++    # Run pylint with recursive option
++    print("\nRunning pylint with recursive option:")
++    result2 = subprocess.run(["pylint", "--recursive=y", "src/"], capture_output=True, text=True)
++    print(result2.stdout)
++    
++    # Check if the gen directory is being linted
++    if "src/gen/about.py" in result2.stdout:
++        print("ERROR: gen directory is being linted with recursive option!")
++    else:
++        print("SUCCESS: gen directory is not being linted with recursive option.")
++
++if __name__ == "__main__":
++    # Setup the test environment
++    setup_test_environment()
++    
++    # Run the tests
++    run_pylint_tests()
+\ No newline at end of file
+diff --git a/test_direct_file.py b/test_direct_file.py
+new file mode 100644
+index 000000000..ece84c505
+--- /dev/null
++++ b/test_direct_file.py
+@@ -0,0 +1,104 @@
++#!/usr/bin/env python3
++
++import os
++import sys
++import subprocess
++import shutil
++from pathlib import Path
++
++# Create a test directory structure
++def setup_test_environment():
++    # Remove existing test directory if it exists
++    if os.path.exists("test_project"):
++        shutil.rmtree("test_project")
++    
++    # Create a test directory with a structure similar to the one in the PR description
++    os.makedirs("test_project/src/gen", exist_ok=True)
++    
++    # Create a pyproject.toml file with the ignore-paths configuration
++    with open("test_project/pyproject.toml", "w") as f:
++        f.write("""
++[tool.pylint.MASTER]
++ignore-paths = [
++  # Auto generated
++  "^src/gen/.*$",
++]
++""")
++    
++    # Create some Python files
++    with open("test_project/src/gen/about.py", "w") as f:
++        f.write("""
++# 
++
++# 
++
++class Ui_AboutAutoSplitWidget(object):
++    def setupUi(self, AboutAutoSplitWidget):
++        # This is a generated file that should be ignored
++        self.ok_button = 1
++        self.created_by_label = 2
++        self.version_label = 3
++        self.donate_text_label = 4
++        self.donate_button_label = 5
++        self.icon_label = 6
++        
++    def retranslateUi(self, AboutAutoSplitWidget):
++        pass
++""")
++    
++    with open("test_project/src/region_selection.py", "w") as f:
++        f.write("""
++# This is a regular file that should be checked
++def complex_function():
++    a = 1
++    b = 2
++    c = 3
++    d = 4
++    e = 5
++    f = 6
++    g = 7
++    h = 8
++    i = 9
++    j = 10
++    k = 11
++    l = 12
++    m = 13
++    n = 14
++    o = 15
++    p = 16
++    q = 17  # Too many local variables
++    return a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q
++""")
++
++def run_pylint_tests():
++    # Change to the test directory
++    os.chdir("test_project")
++    
++    # Run pylint on a specific file
++    print("Running pylint on a specific file:")
++    result = subprocess.run(["pylint", "src/region_selection.py"], capture_output=True, text=True)
++    print(result.stdout)
++    
++    # Check if the file is being linted
++    if "src/region_selection.py" in result.stdout:
++        print("SUCCESS: Specific file is being linted.")
++    else:
++        print("ERROR: Specific file is not being linted!")
++    
++    # Try to run pylint on an ignored file
++    print("\nRunning pylint on an ignored file:")
++    result = subprocess.run(["pylint", "src/gen/about.py"], capture_output=True, text=True)
++    print(result.stdout)
++    
++    # Check if the ignored file is being linted
++    if "src/gen/about.py" in result.stdout:
++        print("SUCCESS: Ignored file is being linted when directly specified.")
++    else:
++        print("ERROR: Ignored file is not being linted when directly specified!")
++
++if __name__ == "__main__":
++    # Setup the test environment
++    setup_test_environment()
++    
++    # Run the tests
++    run_pylint_tests()
+\ No newline at end of file
+diff --git a/test_fix.py b/test_fix.py
+new file mode 100644
+index 000000000..853cea976
+--- /dev/null
++++ b/test_fix.py
+@@ -0,0 +1,93 @@
++#!/usr/bin/env python3
++
++import os
++import sys
++import subprocess
++import shutil
++from pathlib import Path
++
++# Create a test directory structure
++def setup_test_environment():
++    # Remove existing test directory if it exists
++    if os.path.exists("test_project"):
++        shutil.rmtree("test_project")
++    
++    # Create a test directory with a structure similar to the one in the PR description
++    os.makedirs("test_project/src/gen", exist_ok=True)
++    
++    # Create a pyproject.toml file with the ignore-paths configuration
++    with open("test_project/pyproject.toml", "w") as f:
++        f.write("""
++[tool.pylint.MASTER]
++ignore-paths = [
++  # Auto generated
++  "^src/gen/.*$",
++]
++""")
++    
++    # Create some Python files
++    with open("test_project/src/gen/about.py", "w") as f:
++        f.write("""
++# 
++
++# 
++
++class Ui_AboutAutoSplitWidget(object):
++    def setupUi(self, AboutAutoSplitWidget):
++        # This is a generated file that should be ignored
++        self.ok_button = 1
++        self.created_by_label = 2
++        self.version_label = 3
++        self.donate_text_label = 4
++        self.donate_button_label = 5
++        self.icon_label = 6
++        
++    def retranslateUi(self, AboutAutoSplitWidget):
++        pass
++""")
++    
++    with open("test_project/src/region_selection.py", "w") as f:
++        f.write("""
++# This is a regular file that should be checked
++def complex_function():
++    a = 1
++    b = 2
++    c = 3
++    d = 4
++    e = 5
++    f = 6
++    g = 7
++    h = 8
++    i = 9
++    j = 10
++    k = 11
++    l = 12
++    m = 13
++    n = 14
++    o = 15
++    p = 16
++    q = 17  # Too many local variables
++    return a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q
++""")
++
++def run_pylint_tests():
++    # Change to the test directory
++    os.chdir("test_project")
++    
++    # Run pylint with recursive option
++    print("Running pylint with recursive option:")
++    result = subprocess.run(["pylint", "--recursive=y", "src/"], capture_output=True, text=True)
++    print(result.stdout)
++    
++    # Check if the gen directory is being linted
++    if "src/gen/about.py" in result.stdout:
++        print("ERROR: gen directory is being linted with recursive option!")
++    else:
++        print("SUCCESS: gen directory is not being linted with recursive option.")
++
++if __name__ == "__main__":
++    # Setup the test environment
++    setup_test_environment()
++    
++    # Run the tests
++    run_pylint_tests()
+\ No newline at end of file
+diff --git a/test_package_fix.py b/test_package_fix.py
+new file mode 100644
+index 000000000..556f53cb7
+--- /dev/null
++++ b/test_package_fix.py
+@@ -0,0 +1,115 @@
++#!/usr/bin/env python3
++
++import os
++import sys
++import subprocess
++import shutil
++from pathlib import Path
++
++# Create a test directory structure
++def setup_test_environment():
++    # Remove existing test directory if it exists
++    if os.path.exists("test_project"):
++        shutil.rmtree("test_project")
++    
++    # Create a test directory with a structure similar to the one in the PR description
++    os.makedirs("test_project/src/gen", exist_ok=True)
++    os.makedirs("test_project/src/regular", exist_ok=True)
++    
++    # Create a pyproject.toml file with the ignore-paths configuration
++    with open("test_project/pyproject.toml", "w") as f:
++        f.write("""
++[tool.pylint.MASTER]
++ignore-paths = [
++  # Auto generated
++  "^src/gen/.*$",
++]
++""")
++    
++    # Create some Python files
++    with open("test_project/src/gen/__init__.py", "w") as f:
++        f.write("# Generated package\n")
++    
++    with open("test_project/src/gen/about.py", "w") as f:
++        f.write("""
++# 
++
++# 
++
++class Ui_AboutAutoSplitWidget(object):
++    def setupUi(self, AboutAutoSplitWidget):
++        # This is a generated file that should be ignored
++        self.ok_button = 1
++        self.created_by_label = 2
++        self.version_label = 3
++        self.donate_text_label = 4
++        self.donate_button_label = 5
++        self.icon_label = 6
++        
++    def retranslateUi(self, AboutAutoSplitWidget):
++        pass
++""")
++    
++    with open("test_project/src/regular/__init__.py", "w") as f:
++        f.write("# Regular package\n")
++    
++    with open("test_project/src/regular/regular.py", "w") as f:
++        f.write("""
++# This is a regular file that should be checked
++def good_function():
++    return "Hello, world!"
++""")
++    
++    with open("test_project/src/region_selection.py", "w") as f:
++        f.write("""
++# This is a regular file that should be checked
++def complex_function():
++    a = 1
++    b = 2
++    c = 3
++    d = 4
++    e = 5
++    f = 6
++    g = 7
++    h = 8
++    i = 9
++    j = 10
++    k = 11
++    l = 12
++    m = 13
++    n = 14
++    o = 15
++    p = 16
++    q = 17  # Too many local variables
++    return a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q
++""")
++
++def run_pylint_tests():
++    # Change to the test directory
++    os.chdir("test_project")
++    
++    # Run pylint with recursive option
++    print("Running pylint with recursive option:")
++    result = subprocess.run(["pylint", "--recursive=y", "src/", "-v"], capture_output=True, text=True)
++    print(result.stdout)
++    print("\nSTDERR:")
++    print(result.stderr)
++    
++    # Check if the gen directory is being linted
++    if "src/gen/about.py" in result.stdout:
++        print("ERROR: gen directory is being linted with recursive option!")
++    else:
++        print("SUCCESS: gen directory is not being linted with recursive option.")
++    
++    # Check if the regular directory is being linted
++    if "src/regular/regular.py" in result.stdout:
++        print("SUCCESS: regular directory is being linted with recursive option.")
++    else:
++        print("ERROR: regular directory is not being linted with recursive option!")
++
++if __name__ == "__main__":
++    # Setup the test environment
++    setup_test_environment()
++    
++    # Run the tests
++    run_pylint_tests()
+\ No newline at end of file
+diff --git a/test_project/pyproject.toml b/test_project/pyproject.toml
+new file mode 100644
+index 000000000..294cb7bd7
+--- /dev/null
++++ b/test_project/pyproject.toml
+@@ -0,0 +1,6 @@
++
++[tool.pylint.MASTER]
++ignore-paths = [
++  # Auto generated
++  "^src/gen/.*$",
++]
+diff --git a/test_project/src/gen/about.py b/test_project/src/gen/about.py
+new file mode 100644
+index 000000000..048bb6034
+--- /dev/null
++++ b/test_project/src/gen/about.py
+@@ -0,0 +1,17 @@
++
++# 
++
++# 
++
++class Ui_AboutAutoSplitWidget(object):
++    def setupUi(self, AboutAutoSplitWidget):
++        # This is a generated file that should be ignored
++        self.ok_button = 1
++        self.created_by_label = 2
++        self.version_label = 3
++        self.donate_text_label = 4
++        self.donate_button_label = 5
++        self.icon_label = 6
++        
++    def retranslateUi(self, AboutAutoSplitWidget):
++        pass
+diff --git a/test_project/src/region_selection.py b/test_project/src/region_selection.py
+new file mode 100644
+index 000000000..cb96e47c3
+--- /dev/null
++++ b/test_project/src/region_selection.py
+@@ -0,0 +1,21 @@
++
++# This is a regular file that should be checked
++def complex_function():
++    a = 1
++    b = 2
++    c = 3
++    d = 4
++    e = 5
++    f = 6
++    g = 7
++    h = 8
++    i = 9
++    j = 10
++    k = 11
++    l = 12
++    m = 13
++    n = 14
++    o = 15
++    p = 16
++    q = 17  # Too many local variables
++    return a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q

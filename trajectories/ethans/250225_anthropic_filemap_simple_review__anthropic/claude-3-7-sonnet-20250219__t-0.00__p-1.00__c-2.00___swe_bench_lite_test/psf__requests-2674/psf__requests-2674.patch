@@ -1,0 +1,31 @@
+diff --git a/xarray/core/variable.py b/xarray/core/variable.py
+index 64c1895d..32a6cbbd 100644
+--- a/xarray/core/variable.py
++++ b/xarray/core/variable.py
+@@ -115,9 +115,9 @@ def as_variable(obj, name=None) -> "Union[Variable, IndexVariable]":
+     # TODO: consider extending this method to automatically handle Iris and
+     if isinstance(obj, DataArray):
+         # extract the primary Variable from DataArrays
+-        obj = obj.variable
+-
+-    if isinstance(obj, Variable):
++        # Use .copy(deep=False) to avoid computing dask arrays
++        obj = obj.variable.copy(deep=False)
++    elif isinstance(obj, Variable):
+         obj = obj.copy(deep=False)
+     elif isinstance(obj, tuple):
+         try:
+@@ -327,7 +327,12 @@ class Variable(
+             Well-behaved code to serialize a Variable should ignore
+             unrecognized encoding items.
+         """
+-        self._data = as_compatible_data(data, fastpath=fastpath)
++        # Special handling for DataArray to preserve dask arrays
++        from .dataarray import DataArray
++        if isinstance(data, DataArray):
++            self._data = data.variable.data
++        else:
++            self._data = as_compatible_data(data, fastpath=fastpath)
+         self._dims = self._parse_dimensions(dims)
+         self._attrs = None
+         self._encoding = None

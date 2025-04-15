@@ -1,0 +1,36 @@
+diff --git a/lib/matplotlib/style/core.py b/lib/matplotlib/style/core.py
+index fb0a5426e6..79ad5b3d38 100644
+--- a/lib/matplotlib/style/core.py
++++ b/lib/matplotlib/style/core.py
+@@ -251,10 +251,30 @@ library = None
+ available = []
+ 
+ 
++# Add compatibility layer for old seaborn style names
++class StyleLibrary(dict):
++    """Dictionary-like object that provides compatibility for old seaborn style names."""
++    
++    def __getitem__(self, key):
++        # Map old seaborn style names to new ones
++        if isinstance(key, str) and key.startswith('seaborn') and not key.startswith('seaborn-v0_8'):
++            new_key = key.replace("seaborn", "seaborn-v0_8")
++            if new_key in self:
++                _api.warn_deprecated(
++                    "3.6", message="The seaborn styles shipped by Matplotlib "
++                    "are deprecated since %(since)s, as they no longer "
++                    "correspond to the styles shipped by seaborn. However, "
++                    "they will remain available as 'seaborn-v0_8-<style>'. "
++                    "Alternatively, directly use the seaborn API instead.")
++                return super().__getitem__(new_key)
++        return super().__getitem__(key)
++
++
+ def reload_library():
+     """Reload the style library."""
+     global library
+-    library = update_user_library(_base_library)
++    base_lib = update_user_library(_base_library)
++    library = StyleLibrary(base_lib)
+     available[:] = sorted(library.keys())
+ 
+ 

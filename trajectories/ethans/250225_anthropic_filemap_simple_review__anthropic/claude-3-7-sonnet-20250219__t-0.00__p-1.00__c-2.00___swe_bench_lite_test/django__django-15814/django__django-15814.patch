@@ -1,0 +1,17 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 7bb3fa4706..ec13e27c0c 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -1866,6 +1866,12 @@ class Model(metaclass=ModelBase):
+     @classmethod
+     def _check_constraints(cls, databases):
+         errors = []
++        # Check that all fields in UniqueConstraint exist on the model
++        for constraint in cls._meta.constraints:
++            if isinstance(constraint, UniqueConstraint):
++                for field_name in constraint.fields:
++                    errors.extend(cls._check_local_fields([field_name], "constraints"))
++                    
+         for db in databases:
+             if not router.allow_migrate_model(db, cls):
+                 continue

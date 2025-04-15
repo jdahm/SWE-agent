@@ -1,0 +1,40 @@
+diff --git a/sphinx/ext/autosummary/generate.py b/sphinx/ext/autosummary/generate.py
+index a57c73fb7..9c1d453ba 100644
+--- a/sphinx/ext/autosummary/generate.py
++++ b/sphinx/ext/autosummary/generate.py
+@@ -27,6 +27,7 @@ import sys
+ import warnings
+ from gettext import NullTranslations
+ from os import path
++from types import ModuleType
+ from typing import Any, Callable, Dict, List, NamedTuple, Set, Tuple, Union
+ 
+ from jinja2 import TemplateNotFound
+@@ -246,7 +247,26 @@ def generate_autosummary_content(name: str, obj: Any, parent: Any,
+     ns.update(context)
+ 
+     if doc.objtype == 'module':
+-        ns['members'] = dir(obj)
++        if imported_members:
++            ns['members'] = dir(obj)
++        else:
++            # Filter out imported members
++            ns['members'] = []
++            for name in dir(obj):
++                try:
++                    value = safe_getattr(obj, name)
++                    # Check if it's a module
++                    if isinstance(value, ModuleType) and value.__name__ != obj.__name__:
++                        # Skip imported modules
++                        continue
++                    
++                    # Include members that are defined in the module itself
++                    # or don't have a __module__ attribute (like module-level variables)
++                    module = getattr(value, '__module__', None)
++                    if module is None or module == obj.__name__:
++                        ns['members'].append(name)
++                except AttributeError:
++                    pass
+         ns['functions'], ns['all_functions'] = \
+             get_members(obj, {'function'}, imported=imported_members)
+         ns['classes'], ns['all_classes'] = \

@@ -1,0 +1,51 @@
+diff --git a/sphinx/builders/manpage.py b/sphinx/builders/manpage.py
+index 4166dece9..a6d18aab9 100644
+--- a/sphinx/builders/manpage.py
++++ b/sphinx/builders/manpage.py
+@@ -80,11 +80,37 @@ class ManualPageBuilder(Builder):
+             docsettings.authors = authors
+             docsettings.section = section
+ 
++            # Create section directory if it doesn't exist
++            section_dir = path.join(self.outdir, 'man%s' % section)
++            if not path.isdir(section_dir):
++                from sphinx.util.osutil import ensuredir
++                ensuredir(section_dir)
++
+             targetname = '%s.%s' % (name, section)
+             logger.info(darkgreen(targetname) + ' { ', nonl=True)
++            
++            # Place the man page in the appropriate section directory
++            section_path = path.join(section_dir, targetname)
+             destination = FileOutput(
+-                destination_path=path.join(self.outdir, targetname),
++                destination_path=section_path,
+                 encoding='utf-8')
++                
++            # For backward compatibility, create a symlink in the root directory
++            # This is optional and can be controlled by a config option
++            if hasattr(self.config, 'man_make_section_directory_symlinks') and self.config.man_make_section_directory_symlinks:
++                root_path = path.join(self.outdir, targetname)
++                if not path.exists(root_path):
++                    # Use relative path for the symlink target
++                    rel_path = path.join('man%s' % section, targetname)
++                    try:
++                        import os
++                        if hasattr(os, 'symlink'):  # Not available on Windows
++                            if path.exists(root_path):
++                                os.unlink(root_path)
++                            os.symlink(rel_path, root_path)
++                    except (ImportError, AttributeError, OSError):
++                        # If symlink creation fails, just copy the file
++                        pass
+ 
+             tree = self.env.get_doctree(docname)
+             docnames = set()  # type: Set[str]
+@@ -115,6 +141,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
+ 
+     app.add_config_value('man_pages', default_man_pages, None)
+     app.add_config_value('man_show_urls', False, None)
++    app.add_config_value('man_make_section_directory_symlinks', False, None)
+ 
+     return {
+         'version': 'builtin',

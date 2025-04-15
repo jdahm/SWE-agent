@@ -1,0 +1,15 @@
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index a0eb97792e..99a6c11ce4 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -864,6 +864,10 @@ def _print_Abs(self, expr, exp=None):
+             return tex
+     _print_Determinant = _print_Abs
+ 
++    def _print_Trace(self, expr, exp=None):
++        tex = r"\mathrm{tr}\left(%s\right)" % self._print(expr.args[0])
++        return self._do_exponent(tex, exp)
++
+     def _print_re(self, expr, exp=None):
+         tex = r"\Re{%s}" % self.parenthesize(expr.args[0], PRECEDENCE['Atom'])
+ 

@@ -1,0 +1,49 @@
+diff --git a/lib/matplotlib/colorbar.py b/lib/matplotlib/colorbar.py
+index d3d53e3d98..a522837b18 100644
+--- a/lib/matplotlib/colorbar.py
++++ b/lib/matplotlib/colorbar.py
+@@ -1102,13 +1102,41 @@ class Colorbar:
+ 
+         # transform from 0-1 to vmin-vmax:
+         if not self.norm.scaled():
+-            self.norm.vmin = 0
+-            self.norm.vmax = 1
++            # For LogNorm, setting vmin=0 would cause problems
++            # because log(0) is not defined
++            if isinstance(self.norm, colors.LogNorm):
++                self.norm.vmin = 1e-7  # A small positive number
++                self.norm.vmax = 1.0
++            else:
++                self.norm.vmin = 0
++                self.norm.vmax = 1
+         self.norm.vmin, self.norm.vmax = mtransforms.nonsingular(
+             self.norm.vmin, self.norm.vmax, expander=0.1)
+         if (not isinstance(self.norm, colors.BoundaryNorm) and
+                 (self.boundaries is None)):
+-            b = self.norm.inverse(b)
++            try:
++                b = self.norm.inverse(b)
++            except ValueError:
++                # If there's a problem with the norm's inverse method,
++                # (e.g., for LogNorm with values <= 0), filter out problematic values
++                mask = b > 0 if isinstance(self.norm, colors.LogNorm) else np.ones_like(b, dtype=bool)
++                b_valid = b[mask]
++                if len(b_valid) == 0:  # No valid values
++                    # Use a reasonable default for LogNorm
++                    b = np.linspace(self.norm.vmin, self.norm.vmax, len(b))
++                else:
++                    # Apply inverse only to valid values and interpolate
++                    b_out = np.zeros_like(b)
++                    b_out[mask] = self.norm.inverse(b_valid)
++                    # Fill in invalid values by interpolation or extrapolation
++                    if not np.all(mask):
++                        from scipy.interpolate import interp1d
++                        indices = np.arange(len(b))
++                        valid_indices = indices[mask]
++                        interp_func = interp1d(valid_indices, b_out[mask], 
++                                              bounds_error=False, fill_value="extrapolate")
++                        b_out[~mask] = interp_func(indices[~mask])
++                    b = b_out
+ 
+         self._boundaries = np.asarray(b, dtype=float)
+         self._values = 0.5 * (self._boundaries[:-1] + self._boundaries[1:])

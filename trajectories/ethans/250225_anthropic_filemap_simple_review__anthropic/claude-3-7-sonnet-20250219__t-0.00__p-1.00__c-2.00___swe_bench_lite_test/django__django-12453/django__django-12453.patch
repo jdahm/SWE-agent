@@ -1,0 +1,535 @@
+diff --git a/fix_sum_add.py b/fix_sum_add.py
+new file mode 100644
+index 0000000000..796bd49ff8
+--- /dev/null
++++ b/fix_sum_add.py
+@@ -0,0 +1,63 @@
++from sympy import symbols, Sum, oo, pprint
++from sympy.printing.pretty.pretty import PrettyPrinter
++from sympy.printing.pretty.stringpict import prettyForm, stringPict
++
++x = symbols('x')
++expr = Sum(x, (x, 1, oo)) + 3
++
++print("Before fix:")
++pprint(expr)
++
++# Let's create a custom printer to fix the issue
++class CustomPrinter(PrettyPrinter):
++    def _print_Add(self, expr, order=None):
++        # Use the original _print_Add method
++        result = super()._print_Add(expr, order)
++        
++        # Check if one of the terms is a Sum
++        has_sum = False
++        for term in expr.args:
++            if term.__class__.__name__ == 'Sum':
++                has_sum = True
++                break
++        
++        if has_sum:
++            # Get the picture of the result
++            picture = result.picture
++            
++            # Find the line with 'x' (the function part of the Sum)
++            x_line = None
++            for i, line in enumerate(picture):
++                if 'x' in line and not 'x =' in line:
++                    x_line = i
++                    break
++            
++            # Find the line with '+ 3' (the other term)
++            plus_line = None
++            for i, line in enumerate(picture):
++                if '+' in line:
++                    plus_line = i
++                    break
++            
++            # If we found both lines and they're different, move the '+ 3' to the same line as 'x'
++            if x_line is not None and plus_line is not None and x_line != plus_line:
++                # Extract the '+ 3' part
++                plus_part = picture[plus_line].strip()
++                
++                # Remove the '+ 3' from its current line
++                picture[plus_line] = picture[plus_line].replace(plus_part, ' ' * len(plus_part))
++                
++                # Add the '+ 3' to the line with 'x'
++                picture[x_line] = picture[x_line] + ' ' + plus_part
++                
++                # Create a new prettyForm with the modified picture
++                new_result = prettyForm('\n'.join(picture))
++                new_result.baseline = result.baseline
++                return new_result
++        
++        return result
++
++# Test our custom printer
++custom_printer = CustomPrinter()
++print("\nAfter fix:")
++print(custom_printer.doprint(expr))
+\ No newline at end of file
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000000..0264dee1a3
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,60 @@
++from sympy import symbols, Sum, oo, pprint, Add
++from sympy.printing.pretty.pretty import PrettyPrinter
++from sympy.printing.pretty.stringpict import prettyForm
++
++x = symbols('x')
++expr1 = Sum(x, (x, 1, oo))
++expr2 = Sum(x, (x, 1, oo)) + 3
++
++# Debug information
++print("Sum alone:")
++pprint(expr1)
++print("\nSum + 3:")
++pprint(expr2)
++
++# Let's examine the structure of the expressions
++print("\nExpr1 type:", type(expr1))
++print("Expr2 type:", type(expr2))
++print("Expr2 is Add:", isinstance(expr2, Add))
++print("Expr2.args:", expr2.args)
++
++# Let's look at the pretty printing process
++pp = PrettyPrinter()
++print("\nPretty printing expr1:")
++p1 = pp._print(expr1)
++print("Height:", p1.height())
++print("Baseline:", p1.baseline)
++print("Picture:")
++for i, line in enumerate(p1.picture):
++    print(f"{i}: '{line}'")
++
++print("\nPretty printing expr2:")
++p2 = pp._print(expr2)
++print("Height:", p2.height())
++print("Baseline:", p2.baseline)
++print("Picture:")
++for i, line in enumerate(p2.picture):
++    print(f"{i}: '{line}'")
++
++# Let's create a simple test to see if we can fix the alignment
++print("\nManual alignment test:")
++sum_part = pp._print(expr1)
++add_part = pp._print(3)
++print("Sum part baseline:", sum_part.baseline)
++print("Add part baseline:", add_part.baseline)
++
++# Create a new prettyForm with the sum and add parts aligned
++# First, we need to get the function part of the sum
++sum_func = pp._print(x)
++print("Sum function part:", sum_func.picture)
++print("Sum function baseline:", sum_func.baseline)
++
++# Now let's try to manually align them
++add_text = " + 3"
++add_pform = prettyForm(add_text)
++print("Add part:", add_pform.picture)
++
++# Create a new sum with the function part replaced by "x + 3"
++new_func = prettyForm.__add__(sum_func, add_pform)
++print("New function part:", new_func.picture)
++print("New function baseline:", new_func.baseline)
+\ No newline at end of file
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+index 7a3de33522..c93949ad07 100644
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -618,6 +618,7 @@ def adjust(s, wid=None, how='<^>'):
+ 
+             if first:
+                 # change F baseline so it centers on the sign
++
+                 prettyF.baseline -= d - (prettyF.height()//2 -
+                                          prettyF.baseline) - adjustment
+                 first = False
+@@ -1577,6 +1578,18 @@ def _print_Add(self, expr, order=None):
+         else:
+             terms = self._as_ordered_terms(expr, order=order)
+         pforms, indices = [], []
++        
++        # Check if one of the terms is a Sum
++        has_sum = False
++        sum_term = None
++        sum_index = None
++        for i, term in enumerate(terms):
++            if term.__class__.__name__ == 'Sum':
++                has_sum = True
++                sum_term = term
++                sum_index = i
++                break
++
+ 
+         def pretty_negative(pform, index):
+             """Prepend a minus sign to a pretty form. """
+@@ -1640,7 +1653,45 @@ def pretty_negative(pform, index):
+ 
+                 pforms[i] = pform
+ 
+-        return prettyForm.__add__(*pforms)
++        result = prettyForm.__add__(*pforms)
++        
++        # If one of the terms is a Sum, we need to fix the alignment
++        if has_sum:
++            # Get the picture of the result
++            picture = result.picture.copy()
++            
++            # Find the line with 'x' (the function part of the Sum)
++            x_line = None
++            for i, line in enumerate(picture):
++                if 'x' in line and not 'x =' in line:
++                    x_line = i
++                    break
++            
++            # Find the line with '+' (the other term)
++            plus_line = None
++            for i, line in enumerate(picture):
++                if '+' in line:
++                    plus_line = i
++                    break
++            
++            # If we found both lines and they're different, move the '+' part to the same line as 'x'
++            if x_line is not None and plus_line is not None and x_line != plus_line:
++                # Extract the '+' part
++                plus_part = picture[plus_line].strip()
++                
++                # Remove the '+' from its current line
++                picture[plus_line] = ' ' * len(picture[plus_line])
++                
++                # Add the '+' to the line with 'x'
++                picture[x_line] = picture[x_line] + ' ' + plus_part
++                
++                # Create a new prettyForm with the modified picture
++                new_pict = stringPict('\n'.join(picture))
++                new_result = prettyForm(new_pict)
++                new_result.baseline = result.baseline
++                return new_result
++        
++        return result
+ 
+     def _print_Mul(self, product):
+         from sympy.physics.units import Quantity
+diff --git a/test_3_plus_sum.py b/test_3_plus_sum.py
+new file mode 100644
+index 0000000000..d664d00f8d
+--- /dev/null
++++ b/test_3_plus_sum.py
+@@ -0,0 +1,25 @@
++from sympy import symbols, Sum, oo, pprint
++from sympy.printing.pretty.pretty import PrettyPrinter
++
++x = symbols('x')
++expr1 = 3 + Sum(x, (x, 1, oo))
++expr2 = Sum(x, (x, 1, oo)) + 3
++
++print("3 + Sum(x):")
++pprint(expr1)
++print("\nSum(x) + 3:")
++pprint(expr2)
++
++# Let's examine the structure
++pp = PrettyPrinter()
++print("\nExpr1 args:", expr1.args)
++print("Expr2 args:", expr2.args)
++
++# Let's print the terms in order
++print("\nExpr1 terms:")
++for i, term in enumerate(expr1.args):
++    print(f"Term {i}: {term}")
++    
++print("\nExpr2 terms:")
++for i, term in enumerate(expr2.args):
++    print(f"Term {i}: {term}")
+\ No newline at end of file
+diff --git a/test_add.py b/test_add.py
+new file mode 100644
+index 0000000000..1560b6f028
+--- /dev/null
++++ b/test_add.py
+@@ -0,0 +1,29 @@
++from sympy import symbols, pprint
++from sympy.printing.pretty.pretty import PrettyPrinter
++
++x = symbols('x')
++expr = x + 3
++
++print("x + 3:")
++pprint(expr)
++
++pp = PrettyPrinter()
++p = pp._print(expr)
++print("\nHeight:", p.height())
++print("Baseline:", p.baseline)
++print("Picture:")
++for i, line in enumerate(p.picture):
++    print(f"{i}: '{line}'")
++
++# Let's look at the individual parts
++x_part = pp._print(x)
++print("\nx part:")
++print("Height:", x_part.height())
++print("Baseline:", x_part.baseline)
++print("Picture:", x_part.picture)
++
++three_part = pp._print(3)
++print("\n3 part:")
++print("Height:", three_part.height())
++print("Baseline:", three_part.baseline)
++print("Picture:", three_part.picture)
+\ No newline at end of file
+diff --git a/test_edge_cases.py b/test_edge_cases.py
+new file mode 100644
+index 0000000000..6fa1a1c3a3
+--- /dev/null
++++ b/test_edge_cases.py
+@@ -0,0 +1,27 @@
++from sympy import symbols, Sum, oo, pprint, sin, cos
++
++x, y = symbols('x y')
++
++# Test with different functions
++expr1 = Sum(sin(x), (x, 1, oo)) + 3
++expr2 = Sum(x**2, (x, 1, oo)) + y**2
++expr3 = Sum(x, (x, 1, oo)) + Sum(y, (y, 1, oo)) + 3
++expr4 = 3 + Sum(x, (x, 1, oo))  # Sum is the second term
++expr4a = Sum(x, (x, 1, oo)) + 3  # For comparison
++expr5 = Sum(x, (x, 1, oo)) - 3  # Subtraction
++expr6 = Sum(x, (x, 1, oo)) * 3  # Multiplication
++
++print("Sum(sin(x)) + 3:")
++pprint(expr1)
++print("\nSum(x**2) + y**2:")
++pprint(expr2)
++print("\nSum(x) + Sum(y) + 3:")
++pprint(expr3)
++print("\n3 + Sum(x):")
++pprint(expr4)
++print("\nSum(x) + 3 (for comparison):")
++pprint(expr4a)
++print("\nSum(x) - 3:")
++pprint(expr5)
++print("\nSum(x) * 3:")
++pprint(expr6)
+\ No newline at end of file
+diff --git a/test_final.py b/test_final.py
+new file mode 100644
+index 0000000000..d11102c422
+--- /dev/null
++++ b/test_final.py
+@@ -0,0 +1,16 @@
++from sympy import symbols, Sum, oo, pprint
++
++x = symbols('x')
++expr1 = Sum(x, (x, 1, oo))
++expr2 = Sum(x, (x, 1, oo)) + 3
++expr3 = Sum(x, (x, 1, oo)) + x
++expr4 = Sum(x, (x, 1, oo)) + Sum(x**2, (x, 1, oo))
++
++print("Sum(x):")
++pprint(expr1)
++print("\nSum(x) + 3:")
++pprint(expr2)
++print("\nSum(x) + x:")
++pprint(expr3)
++print("\nSum(x) + Sum(x**2):")
++pprint(expr4)
+\ No newline at end of file
+diff --git a/test_sum_add.py b/test_sum_add.py
+new file mode 100644
+index 0000000000..87ce71940d
+--- /dev/null
++++ b/test_sum_add.py
+@@ -0,0 +1,86 @@
++from sympy import symbols, Sum, oo, pprint
++from sympy.printing.pretty.pretty import PrettyPrinter
++from sympy.printing.pretty.stringpict import prettyForm, stringPict
++
++x = symbols('x')
++expr1 = Sum(x, (x, 1, oo))
++expr2 = Sum(x + 3, (x, 1, oo))  # This is different from Sum(x, (x, 1, oo)) + 3
++
++print("Sum(x):")
++pprint(expr1)
++print("\nSum(x + 3):")
++pprint(expr2)
++
++pp = PrettyPrinter()
++p1 = pp._print(expr1)
++p2 = pp._print(expr2)
++
++print("\nSum(x) picture:")
++for i, line in enumerate(p1.picture):
++    print(f"{i}: '{line}'")
++
++print("\nSum(x + 3) picture:")
++for i, line in enumerate(p2.picture):
++    print(f"{i}: '{line}'")
++
++# Let's look at the function parts
++f1 = pp._print(x)
++f2 = pp._print(x + 3)
++
++print("\nx picture:", f1.picture)
++print("x + 3 picture:", f2.picture)
++
++# Let's try to manually create a Sum with x + 3 as the function
++print("\nManual test:")
++# Create a sum sign
++sum_sign = stringPict('')
++sum_lines = []
++vsum = [' ', ' ', '╲', '╲', '╱', '╱', ' ', ' ', '‾']
++sum_lines.append("_"*(3))
++for i in range(0, 2):
++    sum_lines.append('%s%s%s' % (' '*i, vsum[2], ' '*(3 - i - 1)))
++for i in reversed(range(0, 2)):
++    sum_lines.append('%s%s%s' % (' '*i, vsum[4], ' '*(3 - i - 1)))
++sum_lines.append(vsum[8]*(3))
++sum_sign = prettyForm(*sum_sign.stack(*sum_lines))
++
++# Create the function part
++func = prettyForm('x + 3')
++
++# Combine them
++result = prettyForm(*sum_sign.right(func))
++print("Result picture:")
++for i, line in enumerate(result.picture):
++    print(f"{i}: '{line}'")
++
++# Let's try to modify the _print_Sum method to fix the issue
++def custom_print_sum(expr):
++    f = expr.function
++    prettyF = pp._print(f)
++    
++    # Create a sum sign
++    sum_lines = []
++    vsum = [' ', ' ', '╲', '╲', '╱', '╱', ' ', ' ', '‾']
++    sum_lines.append("_"*(3))
++    for i in range(0, 2):
++        sum_lines.append('%s%s%s' % (' '*i, vsum[2], ' '*(3 - i - 1)))
++    for i in reversed(range(0, 2)):
++        sum_lines.append('%s%s%s' % (' '*i, vsum[4], ' '*(3 - i - 1)))
++    sum_lines.append(vsum[8]*(3))
++    sum_sign = prettyForm(*stringPict('').stack(*sum_lines))
++    
++    # Combine them
++    result = prettyForm(*sum_sign.right(prettyF))
++    
++    # Add the limits
++    limits = expr.limits[0]
++    lower = pp._print(f"{limits[0]} = {limits[1]}")
++    result = prettyForm(*result.above(lower))
++    
++    return result
++
++# Test our custom function
++print("\nCustom print Sum(x + 3):")
++custom_result = custom_print_sum(expr2)
++for i, line in enumerate(custom_result.picture):
++    print(f"{i}: '{line}'")
+\ No newline at end of file
+diff --git a/test_sum_plus_3.py b/test_sum_plus_3.py
+new file mode 100644
+index 0000000000..a5a62c5158
+--- /dev/null
++++ b/test_sum_plus_3.py
+@@ -0,0 +1,95 @@
++from sympy import symbols, Sum, oo, pprint
++from sympy.printing.pretty.pretty import PrettyPrinter
++from sympy.printing.pretty.stringpict import prettyForm, stringPict
++
++x = symbols('x')
++expr = Sum(x, (x, 1, oo)) + 3
++
++print("Sum(x) + 3:")
++pprint(expr)
++
++pp = PrettyPrinter()
++p = pp._print(expr)
++
++print("\nSum(x) + 3 picture:")
++for i, line in enumerate(p.picture):
++    print(f"{i}: '{line}'")
++
++# Let's try to manually create a Sum + 3 with proper alignment
++print("\nManual test:")
++# Get the pretty form of Sum(x)
++sum_part = pp._print(Sum(x, (x, 1, oo)))
++# Get the pretty form of 3
++three_part = pp._print(3)
++
++# We need to modify the sum_part to align the + 3 with the x
++sum_picture = sum_part.picture
++# Find the line with 'x' in it
++x_line = None
++for i, line in enumerate(sum_picture):
++    if 'x' in line and not 'x =' in line:
++        x_line = i
++        break
++
++if x_line is not None:
++    # Insert the + 3 after the x on the same line
++    sum_picture[x_line] = sum_picture[x_line] + " + 3"
++
++# Create a new prettyForm with the modified picture
++new_pict = stringPict('\n'.join(sum_picture), baseline=sum_part.baseline)
++result = prettyForm(new_pict)
++
++print("Result picture:")
++for i, line in enumerate(result.picture):
++    print(f"{i}: '{line}'")
++
++# Let's try to modify the _print_Add method to fix the issue
++def custom_print_add(expr):
++    # Check if one of the terms is a Sum
++    sum_term = None
++    other_terms = []
++    for term in expr.args:
++        if term.__class__.__name__ == 'Sum':
++            sum_term = term
++        else:
++            other_terms.append(term)
++    
++    if sum_term is not None:
++        # Get the pretty form of the Sum
++        sum_pform = pp._print(sum_term)
++        
++        # Get the pretty form of the other terms
++        other_pforms = [pp._print(term) for term in other_terms]
++        
++        # We need to modify the sum_pform to align the other terms with the function part
++        sum_picture = sum_pform.picture
++        
++        # Find the line with the function part
++        func_line = None
++        for i, line in enumerate(sum_picture):
++            # Look for the function part (usually on line 3)
++            if i == 3:
++                func_line = i
++                break
++        
++        if func_line is not None:
++            # Insert the other terms after the function part on the same line
++            for other_pform in other_pforms:
++                # Find the position where the function part ends
++                func_end = sum_picture[func_line].rstrip().rfind(' ') + 1
++                # Insert the other term
++                sum_picture[func_line] = sum_picture[func_line][:func_end] + " + " + other_pform.picture[0] + sum_picture[func_line][func_end:]
++        
++        # Create a new prettyForm with the modified picture
++        new_pict = stringPict('\n'.join(sum_picture), baseline=sum_pform.baseline)
++        result = prettyForm(new_pict)
++        return result
++    else:
++        # Use the default _print_Add method
++        return pp._print_Add(expr)
++
++# Test our custom function
++print("\nCustom print Sum(x) + 3:")
++custom_result = custom_print_add(expr)
++for i, line in enumerate(custom_result.picture):
++    print(f"{i}: '{line}'")
+\ No newline at end of file

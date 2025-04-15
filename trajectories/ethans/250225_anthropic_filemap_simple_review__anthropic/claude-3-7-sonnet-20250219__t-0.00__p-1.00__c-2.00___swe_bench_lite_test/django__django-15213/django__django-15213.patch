@@ -1,0 +1,28 @@
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 69df976b8b..ec7baa2f95 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -1231,6 +1231,23 @@ class Derivative(Expr):
+ 
+     is_Derivative = True
+ 
++    @property
++    def kind(self):
++        """Return the kind of the derivative.
++        
++        The kind of a derivative is the same as the kind of the expression being differentiated.
++        
++        Examples
++        ========
++        
++        >>> from sympy import Derivative, MatrixSymbol
++        >>> from sympy.abc import x
++        >>> A = MatrixSymbol('A', 2, 2)
++        >>> Derivative(A, x).kind
++        MatrixKind(NumberKind)
++        """
++        return self.expr.kind
++        
+     @property
+     def _diff_wrt(self):
+         """An expression may be differentiated wrt a Derivative if

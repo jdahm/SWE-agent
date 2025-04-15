@@ -1,0 +1,22 @@
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 73c20334d0..6fda157495 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -152,10 +152,15 @@ def __new__(cls, *args, **kwargs):
+                         'warn' or 'ignore'.'''))
+         if any(coords[dim:]):
+             raise ValueError('Nonzero coordinates cannot be removed.')
+-        if any(a.is_number and im(a) for a in coords):
+-            raise ValueError('Imaginary coordinates are not permitted.')
++        
++        # Check for valid SymPy expressions first
+         if not all(isinstance(a, Expr) for a in coords):
+             raise TypeError('Coordinates must be valid SymPy expressions.')
++            
++        # Only check for imaginary coordinates if evaluate is True
++        # This is the key fix for the issue in the PR description
++        if evaluate and any(a.is_number and im(a) for a in coords):
++            raise ValueError('Imaginary coordinates are not permitted.')
+ 
+         # pad with zeros appropriately
+         coords = coords[:dim] + (S.Zero,)*(dim - len(coords))

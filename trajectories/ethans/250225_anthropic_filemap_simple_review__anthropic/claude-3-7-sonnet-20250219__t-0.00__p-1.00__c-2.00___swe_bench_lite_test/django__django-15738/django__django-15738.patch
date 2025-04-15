@@ -1,0 +1,31 @@
+diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py
+index febaadbb5b..e923082256 100644
+--- a/django/db/models/fields/related.py
++++ b/django/db/models/fields/related.py
+@@ -1214,7 +1214,26 @@ class ManyToManyField(RelatedField):
+             *self._check_relationship_model(**kwargs),
+             *self._check_ignored_options(**kwargs),
+             *self._check_table_uniqueness(**kwargs),
++            *self._check_symmetrical_related_name(**kwargs),
+         ]
++        
++    def _check_symmetrical_related_name(self, **kwargs):
++        """
++        Check that related_name is not defined when symmetrical is True.
++        """
++        if self.remote_field.symmetrical and self.remote_field.related_name is not None:
++            # Skip the check if related_name is the auto-generated one for symmetrical relations
++            # which is set in contribute_to_class (e.g., "%s_rel_+" % name)
++            if not self.remote_field.related_name.endswith('_rel_+') and not self.remote_field.related_name.endswith('_+'):
++                return [
++                    checks.Error(
++                        'related_name has no effect on ManyToManyField with symmetrical=True.',
++                        obj=self,
++                        id='fields.E345',
++                        hint='Remove the related_name argument on the ManyToManyField as it has no effect.',
++                    )
++                ]
++        return []
+ 
+     def _check_unique(self, **kwargs):
+         if self.unique:

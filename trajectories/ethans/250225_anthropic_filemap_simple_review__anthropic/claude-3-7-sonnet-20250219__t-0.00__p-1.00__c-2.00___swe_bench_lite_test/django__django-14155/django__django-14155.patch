@@ -1,0 +1,55 @@
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+index b821c42845..5270af5cb9 100644
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -233,7 +233,16 @@ def transpose(self):
+         return self._eval_transpose()
+ 
+     def _entry(self, i, j, **kwargs):
+-        # Find row entry
++        # If i or j are symbolic, we can't determine which block they belong to
++        from sympy.core.symbol import Symbol
++        from sympy.core.expr import Expr
++        if isinstance(i, (Symbol, Expr)) and not i.is_number or isinstance(j, (Symbol, Expr)) and not j.is_number:
++            # For symbolic indices, we can't determine which block the element belongs to
++            # Return a generic entry expression without simplifying
++            from sympy.matrices.expressions.matexpr import MatrixElement
++            return MatrixElement(self, i, j)
++            
++        # Find row entry for numeric indices
+         for row_block, numrows in enumerate(self.rowblocksizes):
+             if (i < numrows) != False:
+                 break
+diff --git a/sympy/matrices/expressions/tests/test_blockmatrix.py b/sympy/matrices/expressions/tests/test_blockmatrix.py
+index da17b9dbb5..b252f792bb 100644
+--- a/sympy/matrices/expressions/tests/test_blockmatrix.py
++++ b/sympy/matrices/expressions/tests/test_blockmatrix.py
+@@ -232,3 +232,28 @@ def test_block_collapse_type():
+     assert block_collapse(Transpose(bm1)).__class__ == BlockDiagMatrix
+     assert bc_transpose(Transpose(bm1)).__class__ == BlockDiagMatrix
+     assert bc_inverse(Inverse(bm1)).__class__ == BlockDiagMatrix
++    
++def test_blockmatrix_symbolic_indexing():
++    # Test that symbolic indices don't get simplified to a specific block
++    n, i = symbols('n, i', integer=True)
++    A = MatrixSymbol('A', 1, 1)
++    B = MatrixSymbol('B', n, 1)
++    C = BlockMatrix([[A], [B]])
++    
++    # When using a symbolic index, we should get a generic MatrixElement
++    # rather than assuming it belongs to a specific block
++    from sympy.matrices.expressions.matexpr import MatrixElement
++    assert isinstance(C[i, 0], MatrixElement)
++    
++    # Numeric indices should still work correctly
++    A = MatrixSymbol('A', 2, 2)
++    B = MatrixSymbol('B', 2, 3)
++    C = MatrixSymbol('C', 3, 2)
++    D = MatrixSymbol('D', 3, 3)
++    X = BlockMatrix([[A, B], [C, D]])
++    
++    # These should be elements from the correct blocks
++    assert X[0, 0] == A[0, 0]
++    assert X[0, 2] == B[0, 0]
++    assert X[2, 0] == C[0, 0]
++    assert X[2, 2] == D[0, 0]

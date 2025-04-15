@@ -1,0 +1,15 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 07d6ffd4ca..1d1f9f23e2 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -920,6 +920,10 @@ class QuerySet:
+         """Return an empty QuerySet."""
+         clone = self._chain()
+         clone.query.set_empty()
++        # If this is a combined query, we need to set each combined query to empty as well
++        if hasattr(clone.query, 'combined_queries') and clone.query.combined_queries:
++            # Create new empty combined_queries
++            clone.query.combined_queries = ()
+         return clone
+ 
+     ##################################################################

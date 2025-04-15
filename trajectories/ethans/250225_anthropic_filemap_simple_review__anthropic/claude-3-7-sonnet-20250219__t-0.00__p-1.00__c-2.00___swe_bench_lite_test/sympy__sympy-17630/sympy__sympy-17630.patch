@@ -1,0 +1,111 @@
+diff --git a/sklearn/cluster/_affinity_propagation.py b/sklearn/cluster/_affinity_propagation.py
+index 4806afee9..55c37ca5d 100644
+--- a/sklearn/cluster/_affinity_propagation.py
++++ b/sklearn/cluster/_affinity_propagation.py
+@@ -124,12 +124,14 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+         # n_samples clusters, depending on preferences
+         warnings.warn("All samples have mutually equal similarities. "
+                       "Returning arbitrary cluster center(s).")
++        # Set converged to True since we're not actually running the algorithm
++        converged = True
+         if preference.flat[0] >= S.flat[n_samples - 1]:
+-            return ((np.arange(n_samples), np.arange(n_samples), 0)
++            return ((np.arange(n_samples), np.arange(n_samples), 0, converged)
+                     if return_n_iter
+                     else (np.arange(n_samples), np.arange(n_samples)))
+         else:
+-            return ((np.array([0]), np.array([0] * n_samples), 0)
++            return ((np.array([0]), np.array([0] * n_samples), 0, converged)
+                     if return_n_iter
+                     else (np.array([0]), np.array([0] * n_samples)))
+ 
+@@ -152,6 +154,9 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+ 
+     ind = np.arange(n_samples)
+ 
++    # Flag to track convergence
++    converged = False
++    
+     for it in range(max_iter):
+         # tmp = A + S; compute responsibilities
+         np.add(A, S, tmp)
+@@ -196,6 +201,7 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+             if (not unconverged and (K > 0)) or (it == max_iter):
+                 if verbose:
+                     print("Converged after %d iterations." % it)
++                converged = True
+                 break
+     else:
+         if verbose:
+@@ -203,8 +209,8 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+ 
+     I = np.flatnonzero(E)
+     K = I.size  # Identify exemplars
+-
+-    if K > 0:
++    
++    if K > 0 and converged:
+         c = np.argmax(S[:, I], axis=1)
+         c[I] = np.arange(K)  # Identify clusters
+         # Refine the final set of exemplars and clusters and return results
+@@ -220,13 +226,17 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+         cluster_centers_indices = np.unique(labels)
+         labels = np.searchsorted(cluster_centers_indices, labels)
+     else:
+-        warnings.warn("Affinity propagation did not converge, this model "
+-                      "will not have any cluster centers.", ConvergenceWarning)
++        if not converged:
++            warnings.warn("Affinity propagation did not converge, this model "
++                        "will not have any cluster centers.", ConvergenceWarning)
++        elif K == 0:
++            warnings.warn("Affinity propagation did not find any cluster centers, "
++                        "this model will not have any cluster centers.", ConvergenceWarning)
+         labels = np.array([-1] * n_samples)
+         cluster_centers_indices = []
+ 
+     if return_n_iter:
+-        return cluster_centers_indices, labels, it + 1
++        return cluster_centers_indices, labels, it + 1, converged
+     else:
+         return cluster_centers_indices, labels
+ 
+@@ -289,6 +299,9 @@ class AffinityPropagation(ClusterMixin, BaseEstimator):
+ 
+     n_iter_ : int
+         Number of iterations taken to converge.
++        
++    converged_ : bool
++        True if the algorithm converged, False otherwise.
+ 
+     Examples
+     --------
+@@ -382,7 +395,7 @@ class AffinityPropagation(ClusterMixin, BaseEstimator):
+                              "'euclidean'. Got %s instead"
+                              % str(self.affinity))
+ 
+-        self.cluster_centers_indices_, self.labels_, self.n_iter_ = \
++        self.cluster_centers_indices_, self.labels_, self.n_iter_, self.converged_ = \
+             affinity_propagation(
+                 self.affinity_matrix_, self.preference, max_iter=self.max_iter,
+                 convergence_iter=self.convergence_iter, damping=self.damping,
+@@ -412,12 +425,16 @@ class AffinityPropagation(ClusterMixin, BaseEstimator):
+             raise ValueError("Predict method is not supported when "
+                              "affinity='precomputed'.")
+ 
+-        if self.cluster_centers_.shape[0] > 0:
++        if self.converged_ and self.cluster_centers_.shape[0] > 0:
+             return pairwise_distances_argmin(X, self.cluster_centers_)
+         else:
+-            warnings.warn("This model does not have any cluster centers "
+-                          "because affinity propagation did not converge. "
+-                          "Labeling every sample as '-1'.", ConvergenceWarning)
++            if not self.converged_:
++                warnings.warn("This model does not have any cluster centers "
++                            "because affinity propagation did not converge. "
++                            "Labeling every sample as '-1'.", ConvergenceWarning)
++            else:
++                warnings.warn("This model does not have any cluster centers. "
++                            "Labeling every sample as '-1'.", ConvergenceWarning)
+             return np.array([-1] * X.shape[0])
+ 
+     def fit_predict(self, X, y=None):

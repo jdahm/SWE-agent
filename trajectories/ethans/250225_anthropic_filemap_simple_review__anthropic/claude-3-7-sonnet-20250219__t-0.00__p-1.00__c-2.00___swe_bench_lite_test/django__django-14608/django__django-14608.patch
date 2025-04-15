@@ -1,0 +1,74 @@
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index d610dc86f0..a37178678b 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -2,6 +2,7 @@ import collections.abc
+ import copy
+ import datetime
+ import decimal
++import enum
+ import operator
+ import uuid
+ import warnings
+@@ -149,6 +150,10 @@ class Field(RegisterLookupMixin):
+         self.unique_for_date = unique_for_date
+         self.unique_for_month = unique_for_month
+         self.unique_for_year = unique_for_year
++        
++        # Store the original enum class if choices come from TextChoices or IntegerChoices
++        self._enum_class = None
++        
+         if isinstance(choices, collections.abc.Iterator):
+             choices = list(choices)
+         self.choices = choices
+@@ -722,6 +727,24 @@ class Field(RegisterLookupMixin):
+         if hasattr(self, 'from_db_value'):
+             return [self.from_db_value]
+         return []
++        
++    def from_db_value(self, value, expression, connection):
++        """
++        Convert values from the database to Python objects.
++        For TextChoices and IntegerChoices, convert the database value back to the enum value.
++        """
++        if value is None:
++            return value
++            
++        # Find the original enum class if this field was created with TextChoices or IntegerChoices
++        if hasattr(self, '_enum_class') and self._enum_class is not None:
++            enum_class = self._enum_class
++            try:
++                return enum_class(value)
++            except (ValueError, TypeError):
++                pass
++                
++        return value
+ 
+     @property
+     def unique(self):
+@@ -765,6 +788,25 @@ class Field(RegisterLookupMixin):
+         if self.choices is not None:
+             setattr(cls, 'get_%s_display' % self.name,
+                     partialmethod(cls._get_FIELD_display, field=self))
++            
++            # Check if choices come from a TextChoices or IntegerChoices enum
++            # by looking at the module's globals
++            import sys
++            for module_name, module in sys.modules.items():
++                if not module:
++                    continue
++                for attr_name in dir(module):
++                    try:
++                        attr = getattr(module, attr_name)
++                        if (isinstance(attr, type) and 
++                            issubclass(attr, enum.Enum) and 
++                            hasattr(attr, 'choices')):
++                            # Check if this enum's choices match our field's choices
++                            if attr.choices == self.choices:
++                                self._enum_class = attr
++                                break
++                    except (TypeError, AttributeError):
++                        pass
+ 
+     def get_filter_kwargs_for_object(self, obj):
+         """

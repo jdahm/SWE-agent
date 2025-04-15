@@ -1,0 +1,66 @@
+diff --git a/src/_pytest/assertion/util.py b/src/_pytest/assertion/util.py
+index 762e5761d..a460d5bf8 100644
+--- a/src/_pytest/assertion/util.py
++++ b/src/_pytest/assertion/util.py
+@@ -82,13 +82,17 @@ def _format_lines(lines):
+ 
+ 
+ def issequence(x):
+-    return isinstance(x, Sequence) and not isinstance(x, str)
++    return isinstance(x, Sequence) and not isinstance(x, (str, bytes))
+ 
+ 
+ def istext(x):
+     return isinstance(x, str)
+ 
+ 
++def isbytes(x):
++    return isinstance(x, bytes)
++
++
+ def isdict(x):
+     return isinstance(x, dict)
+ 
+@@ -127,6 +131,8 @@ def assertrepr_compare(config, op, left, right):
+         if op == "==":
+             if istext(left) and istext(right):
+                 explanation = _diff_text(left, right, verbose)
++            elif isbytes(left) and isbytes(right):
++                explanation = _diff_text(left, right, verbose)
+             else:
+                 if issequence(left) and issequence(right):
+                     explanation = _compare_eq_sequence(left, right, verbose)
+@@ -181,11 +187,19 @@ def _diff_text(left, right, verbose=0):
+         This is done using repr() which then needs post-processing to fix the encompassing quotes and un-escape
+         newlines and carriage returns (#429).
+         """
+-        r = str(repr(binary_text)[1:-1])
++        # For byte strings, we want to show them with the b prefix
++        if isinstance(binary_text, bytes):
++            r = "b'" + str(repr(binary_text)[2:-1]) + "'"
++        else:
++            r = str(repr(binary_text)[1:-1])
++        
+         r = r.replace(r"\n", "\n")
+         r = r.replace(r"\r", "\r")
+         return r
+ 
++    # Keep track if inputs were bytes for later
++    is_bytes = isinstance(left, bytes) or isinstance(right, bytes)
++    
+     if isinstance(left, bytes):
+         left = escape_for_readable_diff(left)
+     if isinstance(right, bytes):
+@@ -219,10 +233,12 @@ def _diff_text(left, right, verbose=0):
+         left = repr(str(left))
+         right = repr(str(right))
+         explanation += ["Strings contain only whitespace, escaping them using repr()"]
++    
+     explanation += [
+         line.strip("\n")
+         for line in ndiff(left.splitlines(keepends), right.splitlines(keepends))
+     ]
++        
+     return explanation
+ 
+ 

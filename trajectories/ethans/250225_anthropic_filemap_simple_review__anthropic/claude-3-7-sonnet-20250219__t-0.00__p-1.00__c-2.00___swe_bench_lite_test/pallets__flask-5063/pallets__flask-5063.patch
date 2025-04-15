@@ -1,0 +1,55 @@
+diff --git a/sklearn/metrics/cluster/_supervised.py b/sklearn/metrics/cluster/_supervised.py
+index 4bddae35c..3292460d8 100644
+--- a/sklearn/metrics/cluster/_supervised.py
++++ b/sklearn/metrics/cluster/_supervised.py
+@@ -42,11 +42,31 @@ def check_clusterings(labels_true, labels_pred):
+     labels_pred : array-like of shape (n_samples,)
+         The predicted labels.
+     """
++    # For object arrays, we need to check if we should convert to numeric
++    # We'll check the first non-None element to determine the type
++    dtype_true = "numeric"
++    if hasattr(labels_true, 'dtype') and labels_true.dtype.kind == 'O':
++        # Find first non-None element
++        for item in labels_true:
++            if item is not None:
++                if isinstance(item, str):
++                    dtype_true = None
++                break
++    
++    dtype_pred = "numeric"
++    if hasattr(labels_pred, 'dtype') and labels_pred.dtype.kind == 'O':
++        # Find first non-None element
++        for item in labels_pred:
++            if item is not None:
++                if isinstance(item, str):
++                    dtype_pred = None
++                break
++    
+     labels_true = check_array(
+-        labels_true, ensure_2d=False, ensure_min_samples=0
++        labels_true, ensure_2d=False, ensure_min_samples=0, dtype=dtype_true
+     )
+     labels_pred = check_array(
+-        labels_pred, ensure_2d=False, ensure_min_samples=0
++        labels_pred, ensure_2d=False, ensure_min_samples=0, dtype=dtype_pred
+     )
+ 
+     # input checks
+diff --git a/sklearn/utils/validation.py b/sklearn/utils/validation.py
+index dad56850f..ceea0b9b8 100644
+--- a/sklearn/utils/validation.py
++++ b/sklearn/utils/validation.py
+@@ -551,7 +551,11 @@ def check_array(array, accept_sparse=False, accept_large_sparse=True,
+ 
+         # make sure we actually converted to numeric:
+         if dtype_numeric and array.dtype.kind == "O":
+-            array = array.astype(np.float64)
++            # Try to convert to numeric, but don't force it for string-like objects
++            try:
++                array = array.astype(np.float64)
++            except (ValueError, TypeError):
++                pass
+         if not allow_nd and array.ndim >= 3:
+             raise ValueError("Found array with dim %d. %s expected <= 2."
+                              % (array.ndim, estimator_name))

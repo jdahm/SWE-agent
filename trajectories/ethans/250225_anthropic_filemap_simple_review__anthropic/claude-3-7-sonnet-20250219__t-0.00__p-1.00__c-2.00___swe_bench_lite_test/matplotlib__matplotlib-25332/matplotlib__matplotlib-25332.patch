@@ -1,0 +1,79 @@
+diff --git a/seaborn/_oldcore.py b/seaborn/_oldcore.py
+index c9218c1f..dcf993e1 100644
+--- a/seaborn/_oldcore.py
++++ b/seaborn/_oldcore.py
+@@ -154,10 +154,13 @@ class HueMapping(SemanticMapping):
+             try:
+                 normed = self.norm(key)
+             except TypeError as err:
+-                if np.isnan(key):
++                # Check if key is a number and is NaN
++                if isinstance(key, (int, float)) and np.isnan(key):
+                     value = (0, 0, 0, 0)
+                 else:
+-                    raise err
++                    # For non-numeric keys not in the lookup table (like strings),
++                    # return a transparent color
++                    value = (0, 0, 0, 0)
+             else:
+                 if np.ma.is_masked(normed):
+                     normed = np.nan
+@@ -1093,13 +1096,14 @@ class VectorPlotter:
+                 parts = []
+                 grouped = self.plot_data[var].groupby(self.converters[var], sort=False)
+                 for converter, orig in grouped:
+-                    with pd.option_context('mode.use_inf_as_null', True):
+-                        orig = orig.dropna()
+-                        if var in self.var_levels:
+-                            # TODO this should happen in some centralized location
+-                            # it is similar to GH2419, but more complicated because
+-                            # supporting `order` in categorical plots is tricky
+-                            orig = orig[orig.isin(self.var_levels[var])]
++                    # Drop NaN and infinite values
++                    orig = orig.dropna()
++                    orig = orig[~np.isinf(orig)]
++                    if var in self.var_levels:
++                        # TODO this should happen in some centralized location
++                        # it is similar to GH2419, but more complicated because
++                        # supporting `order` in categorical plots is tricky
++                        orig = orig[orig.isin(self.var_levels[var])]
+                     comp = pd.to_numeric(converter.convert_units(orig))
+                     if converter.get_scale() == "log":
+                         comp = np.log10(comp)
+diff --git a/seaborn/axisgrid.py b/seaborn/axisgrid.py
+index 8526f44b..98bc6325 100644
+--- a/seaborn/axisgrid.py
++++ b/seaborn/axisgrid.py
+@@ -1479,7 +1479,14 @@ class PairGrid(Grid):
+         fixed_color = kwargs.pop("color", None)
+ 
+         for var, ax in zip(self.diag_vars, self.diag_axes):
+-            hue_grouped = self.data[var].groupby(self.hue_vals)
++            # Filter the data to only include hue values in hue_order
++            if self._hue_var is not None:
++                # Create a mask for rows where hue value is in hue_order
++                mask = self.hue_vals.isin(self._hue_order)
++                filtered_data = self.data[var][mask]
++                hue_grouped = filtered_data.groupby(self.hue_vals[mask])
++            else:
++                hue_grouped = self.data[var].groupby(self.hue_vals)
+ 
+             plot_kwargs = kwargs.copy()
+             if str(func.__module__).startswith("seaborn"):
+@@ -1586,7 +1593,15 @@ class PairGrid(Grid):
+         else:
+             axes_vars = [x_var, y_var]
+ 
+-        hue_grouped = self.data.groupby(self.hue_vals)
++        # Filter the data to only include hue values in hue_order
++        if self._hue_var is not None:
++            # Create a mask for rows where hue value is in hue_order
++            mask = self.hue_vals.isin(self._hue_order)
++            filtered_data = self.data[mask]
++            hue_grouped = filtered_data.groupby(self.hue_vals[mask])
++        else:
++            hue_grouped = self.data.groupby(self.hue_vals)
++            
+         for k, label_k in enumerate(self._hue_order):
+ 
+             kws = kwargs.copy()

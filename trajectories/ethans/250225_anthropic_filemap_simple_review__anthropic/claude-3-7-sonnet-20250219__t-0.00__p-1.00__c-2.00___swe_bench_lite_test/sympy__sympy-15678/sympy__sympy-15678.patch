@@ -1,0 +1,67 @@
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+index 7d226955d5..23c4d70da5 100644
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -90,13 +90,40 @@ class DeconstructableSerializer(BaseSerializer):
+ 
+     @staticmethod
+     def _serialize_path(path):
+-        module, name = path.rsplit(".", 1)
++        # Handle inner classes by checking if there are multiple dots after the module
++        parts = path.split(".")
++        module = ".".join(parts[:-1])
++        name = parts[-1]
++        
++        if "." in name:
++            # This shouldn't happen, but just in case
++            module, name = path.rsplit(".", 1)
++            
+         if module == "django.db.models":
+             imports = {"from django.db import models"}
+             name = "models.%s" % name
+         else:
+-            imports = {"import %s" % module}
+-            name = path
++            # Check if this is an inner class by looking for uppercase letters in module parts
++            # which would indicate a class name
++            module_parts = module.split(".")
++            
++            # Find the last part that is not a class (not starting with uppercase)
++            for i in range(len(module_parts) - 1, -1, -1):
++                if not module_parts[i] or not module_parts[i][0].isupper():
++                    break
++            
++            # If we found a class in the module path
++            if i < len(module_parts) - 1:
++                # The actual module to import
++                actual_module = ".".join(module_parts[:i+1])
++                # The class path to use
++                class_path = ".".join(module_parts[i+1:])
++                imports = {"import %s" % actual_module}
++                name = "%s.%s.%s" % (actual_module, class_path, name)
++            else:
++                imports = {"import %s" % module}
++                name = path
++                
+         return name, imports
+ 
+     def serialize(self):
+@@ -269,7 +296,17 @@ class TypeSerializer(BaseSerializer):
+             if module == builtins.__name__:
+                 return self.value.__name__, set()
+             else:
+-                return "%s.%s" % (module, self.value.__name__), {"import %s" % module}
++                # Check if this is an inner class by examining the __qualname__
++                if hasattr(self.value, "__qualname__") and "." in self.value.__qualname__:
++                    # Get the outer class(es) from the qualified name
++                    outer_classes = self.value.__qualname__.split(".")
++                    class_name = outer_classes[-1]
++                    outer_path = ".".join(outer_classes[:-1])
++                    
++                    # Return the full path including outer classes
++                    return "%s.%s" % (module, self.value.__qualname__), {"import %s" % module}
++                else:
++                    return "%s.%s" % (module, self.value.__name__), {"import %s" % module}
+ 
+ 
+ class UUIDSerializer(BaseSerializer):

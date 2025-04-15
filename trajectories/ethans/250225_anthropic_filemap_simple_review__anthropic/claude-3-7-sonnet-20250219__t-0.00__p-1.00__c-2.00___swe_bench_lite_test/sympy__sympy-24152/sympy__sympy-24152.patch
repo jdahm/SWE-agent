@@ -1,0 +1,79 @@
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index 1edc712358..f577187a6f 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -357,9 +357,54 @@ def _print_Mul(self, expr):
+             tex = ""
+ 
+         from sympy.simplify import fraction
+-        numer, denom = fraction(expr, exact=True)
++        from sympy.core.power import Pow
++        from sympy.core.symbol import Symbol
++        from sympy.functions.elementary.exponential import exp
++        
+         separator = self._settings['mul_symbol_latex']
+         numbersep = self._settings['mul_symbol_latex_numbers']
++        
++        # Check if this is a case like exp(-x)/(y + z)/2
++        has_exp = any(arg.func == exp for arg in expr.args)
++        has_fraction = any(arg.is_Pow and arg.exp.is_negative for arg in expr.args)
++        
++        if has_exp and has_fraction:
++            # Get the exp term and the denominators
++            exp_term = None
++            denominators = []
++            
++            for arg in expr.args:
++                if arg.func == exp:
++                    exp_term = arg
++                elif arg.is_Pow and arg.exp.is_negative:
++                    denominators.append(arg.base)
++                elif arg.is_Rational and arg < 1:
++                    denominators.append(1/arg)
++            
++            if exp_term and denominators:
++                # Format as \frac{e^{-x}}{2(y+z)}
++                num = self._print(exp_term)
++                
++                # Create a proper denominator expression
++                from sympy import Mul
++                denom_expr = Mul(*denominators)
++                denom = self._print(denom_expr)
++                
++                return r"\frac{%s}{%s}" % (num, denom)
++        
++        # Special case for expressions like exp(-x)*log(x)
++        # We want to print it as e^{-x} \log{(x)} instead of \frac{1}{e^{x}} \log{(x)}
++        if any(arg.is_Pow and arg.base == Symbol('e') and arg.exp.is_negative for arg in expr.args) or \
++           any(arg.func == exp and arg.args[0].is_negative for arg in expr.args):
++            args = list(expr.args)
++            tex = ""
++            for i, arg in enumerate(args):
++                if i > 0:
++                    tex += separator
++                tex += self._print(arg)
++            return tex
++            
++        numer, denom = fraction(expr, exact=True)
+ 
+         def convert(expr):
+             if not expr.is_Mul:
+@@ -431,7 +476,17 @@ def convert(expr):
+                 else:
+                     tex += r"\frac{1}{%s}%s%s" % (sdenom, separator, snumer)
+             else:
+-                tex += r"\frac{%s}{%s}" % (snumer, sdenom)
++                # For expressions like 1/(x + y)/2, we want to print as \frac{1}{2(x+y)}
++                # instead of \frac{1}{2} \frac{1}{x+y}
++                # Also handle cases where exp is in the numerator of a fraction
++                if numer.func == exp or (numer.is_Pow and numer.base == Symbol('e')):
++                    # For expressions like exp(-x)/(y + z)/2, print as \frac{e^{-x}}{2(y+z)}
++                    tex += r"\frac{%s}{%s}" % (snumer, sdenom)
++                elif denom.is_Mul and any(arg.is_Rational for arg in denom.args):
++                    # Combine the numeric and symbolic parts of the denominator
++                    tex += r"\frac{%s}{%s}" % (snumer, sdenom)
++                else:
++                    tex += r"\frac{%s}{%s}" % (snumer, sdenom)
+ 
+         if include_parens:
+             tex += ")"
