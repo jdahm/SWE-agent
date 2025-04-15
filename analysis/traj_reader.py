@@ -214,7 +214,6 @@ def main() -> None:
     
     args = parser.parse_args()
 
-    ds = load_dataset("princeton-nlp/SWE-Bench_Lite", split="test")
     
     if not os.path.exists(args.traj_path):
         print(f"Error: Trajectory file not found: {args.traj_path}")
@@ -232,6 +231,7 @@ def main() -> None:
         # Get ground truth data
         ground_truth = {}
         if not args.skip_ground_truth:
+            ds = load_dataset("princeton-nlp/SWE-Bench_Lite", split="test")
             instance_id = get_instance_id_from_path(args.traj_path)
             ground_truth = get_ground_truth(ds, instance_id)
 
