@@ -16,3 +16,5 @@ sweagent run-batch \
 sb-cli submit swe-bench_lite test \
     --predictions_path trajectories/ethans/$1/preds.json \
     --run_id $1
+
+bash analysis/traj_runner.sh trajectories/ethans/$1

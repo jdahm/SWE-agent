@@ -1,0 +1,43 @@
+version: v2
+budget: ai2/allennlp
+description: "VLLM Server for evals"
+tasks:
+  - name: "vllm-job"
+    replicas: 2
+    leaderSelection: true
+    hostNetworking: true
+    propagateFailure: true
+    propagatePreemption: true
+    synchronizedStartTimeout: 15m
+    image:
+      beaker: ai2/pytorch2.0.0-cuda11.8-python3.10
+    command: ["/bin/sh", "-c"]
+    arguments:
+      [
+        "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && \
+        if [ \"$BEAKER_REPLICA_RANK\" = \"0\" ]; then \
+          ray start --head --port={{.Env.SERVING_PORT}} && \
+          vllm serve {{.Env.MODEL_NAME}} \
+            --tensor-parallel-size 8 \
+            --pipeline-parallel-size 2 \
+            --max-model-len 8192 \
+            --trust-remote-code \
+            --enforce-eager; \
+        else \
+          ray start --address=${BEAKER_LEADER_REPLICA_HOSTNAME}:{{.Env.SERVING_PORT}} --block; \
+        fi",
+      ]
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    constraints:
+      cluster:
+        - ai2/jupiter-cirrascale-2
+        - ai2/ceres-cirrascale
+        - ai2/saturn-cirrascale
+        - ai2/neptune-cirrascale
+    resources:
+      gpuCount: 8
+    context:
+      priority: high
