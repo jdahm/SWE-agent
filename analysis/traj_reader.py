@@ -222,18 +222,19 @@ def main() -> None:
     
     if not args.output:
         args.output = f"{args.traj_path}.md"
-    
-    # Parse trajectory
-    formatted_steps = parse_trajectory(args.traj_path)
-    
-    # Get ground truth data
-    ground_truth = {}
-    if not args.skip_ground_truth:
-        instance_id = get_instance_id_from_path(args.traj_path)
-        ground_truth = get_ground_truth(ds, instance_id)
+
     
     # Write formatted trajectory
     if not os.path.isfile(args.output):
+        # Parse trajectory
+        formatted_steps = parse_trajectory(args.traj_path)
+        
+        # Get ground truth data
+        ground_truth = {}
+        if not args.skip_ground_truth:
+            instance_id = get_instance_id_from_path(args.traj_path)
+            ground_truth = get_ground_truth(ds, instance_id)
+
         write_formatted_trajectory(formatted_steps, args.output, ground_truth)
         print(f"Formatted trajectory written to: {args.output}")
     else:
