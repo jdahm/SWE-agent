@@ -70,4 +70,9 @@ sb-cli submit swe-bench_lite test \
     --predictions_path trajectories/ethans/$RUN_ID/preds.json \
     --run_id $RUN_ID
 
-bash analysis/traj_runner.sh trajectories/ethans/$RUN_ID
+sb-cli submit swe-bench_lite test \
+    --predictions_path trajectories/ethans/$RUN_ID/preds.json \
+    --run_id $RUN_ID
+
+cd analysis && bash traj_runner.sh ../trajectories/ethans/$RUN_ID
+cd ..
