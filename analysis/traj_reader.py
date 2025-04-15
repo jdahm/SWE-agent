@@ -233,9 +233,11 @@ def main() -> None:
         ground_truth = get_ground_truth(ds, instance_id)
     
     # Write formatted trajectory
-    write_formatted_trajectory(formatted_steps, args.output, ground_truth)
-    
-    print(f"Formatted trajectory written to: {args.output}")
+    if not os.path.isfile(args.output):
+        write_formatted_trajectory(formatted_steps, args.output, ground_truth)
+        print(f"Formatted trajectory written to: {args.output}")
+    else:
+        print(f"Trajectory already written at {args.output}")
 
 if __name__ == "__main__":
     main()
