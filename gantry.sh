@@ -2,8 +2,11 @@
 
 set -ex
 
-echo "MODEL_NAME=$1"
-echo "REQUESTED_PORT=$2"
+MODEL_NAME=$1
+REQUESTED_PORT=$2
+
+echo "MODEL_NAME=$MODEL_NAME"
+echo "REQUESTED_PORT=$REQUESTED_PORT"
 
 NUM_NODES=2
 gantry run \
@@ -30,4 +33,4 @@ gantry run \
   --shared-memory 10GiB \
   --yes \
   --timeout=-1 \
-  -- /bin/bash -c "bash start_server.sh \$BEAKER_LEADER_REPLICA_HOSTNAME ${NUM_NODES} \$BEAKER_REPLICA_RANK ${1} ${2}"
+  -- /bin/bash -c "bash start_server.sh \$BEAKER_LEADER_REPLICA_HOSTNAME ${NUM_NODES} \$BEAKER_REPLICA_RANK ${MODEL_NAME} ${REQUESTED_PORT}"
