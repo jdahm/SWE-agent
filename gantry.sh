@@ -2,6 +2,9 @@
 
 set -ex
 
+echo "MODEL_NAME=$1"
+echo "REQUESTED_PORT=$2"
+
 NUM_NODES=2
 gantry run \
   --install 'pip install -e .' \
@@ -13,6 +16,7 @@ gantry run \
   --preemptible \
   --cluster ai2/ceres-cirrascale \
   --cluster ai2/jupiter-cirrascale-2 \
+  --cluster ai2/saturn-cirrascale \
   --gpus 8 \
   --replicas "${NUM_NODES}" \
   --leader-selection \
@@ -26,4 +30,4 @@ gantry run \
   --shared-memory 10GiB \
   --yes \
   --timeout=-1 \
-  -- /bin/bash -c "bash start_server.sh \$BEAKER_LEADER_REPLICA_HOSTNAME ${NUM_NODES} \$BEAKER_REPLICA_RANK"
+  -- /bin/bash -c "bash start_server.sh \$BEAKER_LEADER_REPLICA_HOSTNAME ${NUM_NODES} \$BEAKER_REPLICA_RANK ${1} ${2}"
