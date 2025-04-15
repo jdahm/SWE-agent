@@ -30,5 +30,5 @@ echo "HOSTNAME=$BEAKER_LEADER_REPLICA_HOSTNAME"
 echo "MODEL_NAME=$MODEL_NAME"
 echo "PORT=$PORT"
 
-cd weka/oe-adapt-default/ethans/SWE-agent
+cd /weka/oe-adapt-default/ethans/SWE-agent
 vllm serve $MODEL_NAME --port $PORT --tensor-parallel-size 8 --pipeline-parallel-size 2
