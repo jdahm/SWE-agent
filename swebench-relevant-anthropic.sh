@@ -11,7 +11,8 @@ sweagent run-batch \
     --instances.shuffle=False \
     --output_dir="trajectories/ethans/$1" \
     --relevant_fn_dir="swe-bench-paths/data/labelled_calls_fixed" \
-    --get_call_paths False
+    --get_call_paths False \
+    --skip_id "django,pylint"
     # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
 
 sb-cli submit swe-bench_lite test \

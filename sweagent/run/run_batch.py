@@ -463,6 +463,12 @@ class RunBatch:
             for linerange in sorted_lines:
                 hint += f"- Lines {linerange[0]}-{linerange[1]}\n"
         return hint.strip()
+    
+    def _create_relevant_call_hint(self, call_paths):
+        hint = ""
+        for call_path in call_paths:
+            hint += f"{' -> '.join(call_path)}\n"
+        return hint.strip()
     ### Changes
 
     def _run_instance(self, instance: BatchInstance) -> AgentRunResult:
@@ -501,15 +507,18 @@ class RunBatch:
                     output_dir=output_dir,
                 )
             else:
-                fileset_path = os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl")
-                relevant_fns = None
+                fileset_path = os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "results.jsonl")
+                relevant_fns = set()
                 if os.path.isfile(fileset_path):
-                    with open(os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "ground_truth.jsonl"), "r") as f:
+                    with open(os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "results.jsonl"), "r") as f:
                         lines = f.readlines()
-                        if len(lines) > 0 and len(json.loads(lines[0])["data"]) > 0:
-                            relevant_fns = json.loads(lines[0])["data"]
-                if relevant_fns is not None:
-                    relevant_fn_hint = self._create_relevant_fn_hint(relevant_fns=relevant_fns)
+                        for line in lines:
+                            call_path_list = json.loads(line)["paths"]
+                            if len(call_path_list) > 0:
+                                for call_path in call_path_list:
+                                    relevant_fns.add(tuple(call_path))
+                if len(relevant_fns) > 0:
+                    relevant_fn_hint = self._create_relevant_call_hint(call_paths=relevant_fns)
                     result = agent.run(
                         problem_statement=instance.problem_statement,
                         env=env,
