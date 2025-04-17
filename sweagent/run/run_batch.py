@@ -467,6 +467,10 @@ class RunBatch:
     def _create_relevant_call_hint(self, call_paths):
         hint = ""
         for call_path in call_paths:
+            call_path = list(call_path)
+            for i, call in enumerate(call_path):
+                call = "::".join([call.split("::")[0]] + [call.split("::")[2]])
+                call_path[i] = call[len("/testbed/"):] if call.startswith("/testbed/") else call
             hint += f"{' -> '.join(call_path)}\n"
         return hint.strip()
     ### Changes

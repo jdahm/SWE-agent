@@ -18,15 +18,15 @@ agent:
       {{problem_statement}}
       </pr_description>
 
-      <relevant_call_paths>
+      <relevant_fns>
       {{relevant_call_paths}}
-      </relevant_call_paths>
+      </relevant_fns>
 
       Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
       I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
       Your task is to make the minimal changes to non-tests files in the {{working_dir}} directory to ensure the <pr_description> is satisfied.
       Follow these steps to resolve the issue:
-      1. As a first step, it might be a good idea to find and read code relevant to the <pr_description>. <relevant_call_paths> contain some function calls that might be useful to look at.
+      1. As a first step, it might be a good idea to find and read code relevant to the <pr_description>. <relevant_fns> contain some function calls that might be useful to look at.
       2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to confirm the error
       3. Edit the sourcecode of the repo to resolve the issue
       4. Rerun your reproduce script and confirm that the error is fixed!
