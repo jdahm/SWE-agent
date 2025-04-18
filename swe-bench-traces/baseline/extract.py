@@ -32,9 +32,11 @@ def main(client):
 
     subfolders = sorted(os.listdir(directory))
     for i, name in enumerate(subfolders):
-        print(f'{name} {i}/{len(subfolders)}...')
-        output = {}
+        print(f'=====\n{name} {i}/{len(subfolders)}...')
         path = os.path.join(directory, name, name + ".traj")
+        if not os.path.isfile(path):
+            print(f'Skipping {path}')
+            continue
         with open(path, "r") as rf:
             content = json.load(rf)
             prompt = content["trajectory"][0]["messages"][1]["content"][0]["text"]
