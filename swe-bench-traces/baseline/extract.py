@@ -21,7 +21,6 @@ def get_yaml(file):
         y = yaml.safe_load(fh)
         for key in y:
             c[key] = y[key]
-
     return c
 
 def main(client):
@@ -32,17 +31,17 @@ def main(client):
     output_file = open(args.output, "w")
 
     subfolders = sorted(os.listdir(directory))
-    skipped = []
     for i, name in enumerate(subfolders):
         print(f'{name} {i}/{len(subfolders)}...')
         output = {}
-        path = os.path.join(directory, name, name + "_traj.md")
-        if not os.path.isfile(path):
-            skipped.append(path)
-            continue
+        path = os.path.join(directory, name, name + ".traj")
         with open(path, "r") as rf:
-            content = rf.read()
-            task_prompt = Template(config["templates"]["instance_template"]).render(trajectory=content)
+            content = json.load(rf)
+            prompt = content["trajectory"][0]["messages"][1]["content"][0]["text"]
+            pr_text = re.findall(r"<pr_description>(.*?)</pr_description>", prompt, re.DOTALL)[0]
+
+            # Create prompt
+            task_prompt = Template(config["templates"]["instance_template"]).render(pr=pr_text)
             message = client.messages.create(
                 model="claude-3-7-sonnet-20250219",
                 temperature=0.0,
@@ -62,18 +61,12 @@ def main(client):
             )  
             output = message.content[0].text
             try:
-                code = re.findall(r"<code>(.*?)</code>", output, re.DOTALL)[0]
+                code = re.findall(r"<trace>(.*?)</trace>", output, re.DOTALL)[0]
+                print(f'{name}\nPR: {pr_text}\nTrace: {code}')
+                output_file.write(json.dumps({"id": name, "code": code, "pr_text": pr_text}) + "\n")
             except:
-
-            print(f'{name}:\n{code}\n')
-        output_file.write(json.dumps({"id": name, "code": ""}) + "\n")
-        with open(path, "r") as f:
-            text = f.read()
-        with open(f"swe-bench-paths/ground_truth/patch/{name}.patch", "w") as f:
-            code = re.findall(r"## Patch\n```diff\n(.*?)```", text, re.DOTALL)[0]
-            f.write(code)
+                print(f'Not found for {name}:\nPR: {pr_text}\n')
     output_file.close()
-    print(f"Skipped files:", skipped)
 
 if __name__ == "__main__":
     load_dotenv()

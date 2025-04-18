@@ -1,13 +1,12 @@
 templates:
   system_template: |-
-    You are an autonomous AI assistant. Your goal is to analyze AI generations.
+    You are an autonomous AI assistant. Your goal is to analyze code PRs.
   instance_template: |-
-    <generation>
-    {{trajectory}}
-    </generation>
+    <pr_description>
+    {{pr}}
+    </pr_description>
 
-    I've provided an AI generated output in the <generation> tags. The AI tried to solve a GitHub code issue. As part of its task, it wrote a python script to reproduce the issue.
-    Please extract this reproduction script in <code> tags. There may be multiple iterations of the reproduction script, so take the latest version.
-    Considerations:
-    1. If there is no evidence that the reproduction script actually worked, then leave the <code> tags empty.
-    2. If the generation contains a normal reproduction script and a script with edge cases, PROVIDE ONLY THE NORMAL REPRODUCTION SCRIPT.
+    I've provided a PR request in the <pr_description> tags. Your job is to:
+    1. Identify if the PR request contains a stack or error trace.
+    2. If it does, write the file path and line number of each call in a single set of <trace> tags. Leave the tags empty otherwise.
+    3. Make sure the calls are in order, on separate lines, and in the form path::linenumber.
