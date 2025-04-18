@@ -11,7 +11,7 @@ from jinja2 import Template
 def get_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('-c','--config', help='configuration file name', default="swe-bench-traces/baseline/config.yaml")
-    parser.add_argument('-d','--directory', help='directory of trajectories', default="../trajectories/ethans/250225_anthropic_filemap_simple_review__anthropic/claude-3-7-sonnet-20250219__t-0.00__p-1.00__c-2.00___swe_bench_lite_test/")
+    parser.add_argument('-d','--directory', help='directory of trajectories', default="trajectories/ethans/250225_anthropic_filemap_simple_review__anthropic/claude-3-7-sonnet-20250219__t-0.00__p-1.00__c-2.00___swe_bench_lite_test/")
     parser.add_argument('-o','--output', help='output file name', default="swe-bench-traces/output.jsonl")
     return parser.parse_args()
 
