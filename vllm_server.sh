@@ -5,7 +5,7 @@ PORT=$1
 shift
 
 echo "MODEL_NAME=$MODEL_NAME"
-echo "PORT=$PORT, should be >20000"
+echo "PORT=$PORT, should be >20000, note will be served in 8000 externally"
 
 export MODEL_NAME=$MODEL_NAME
 export SERVING_PORT=$PORT
