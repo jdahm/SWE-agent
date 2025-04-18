@@ -414,14 +414,14 @@ class RunBatch:
             import os
             # Files to run
             for filename in ["trace_calls.py", "parse_patch.py", "generate.py"]:
-                with open(f"swe-bench-paths/baseline/{filename}", "r") as f:
+                with open(f"swe_bench_paths/baseline/{filename}", "r") as f:
                     content = f.read()
                     env.write_file(f"{filename}", content=content)
             # Bug patch and reproduction
-            with open(f"swe-bench-paths/data/patch/{instance.problem_statement.id}.patch", "r") as f:
+            with open(f"swe_bench_paths/data/patch/{instance.problem_statement.id}.patch", "r") as f:
                 content = f.read()
                 env.write_file(f"bug.patch", content=content)
-            with open(f"swe-bench-paths/data/reproduce/{instance.problem_statement.id}.py", "r") as f:
+            with open(f"swe_bench_paths/data/reproduce/{instance.problem_statement.id}.py", "r") as f:
                 content = f.read()
                 env.write_file(f"reproduce.py", content=content)
             # Ensure that the reproduction script has been written here

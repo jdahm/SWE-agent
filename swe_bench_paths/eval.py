@@ -54,7 +54,7 @@ def get_exploration(formatted_steps):
     view_dictionary = {}
     for step in formatted_steps:
         action = step.get("action")
-        if "view" in action:
+        if "str_replace_editor view" in action:
             # Example: str_replace_editor view /testbed/astropy/io/ascii/rst.py --view_range 59 66
             action_components = action.split()
             file_name = action_components[2]
