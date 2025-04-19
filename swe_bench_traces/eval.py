@@ -14,6 +14,7 @@ def get_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('-l','--labels', default='./labels.jsonl')
     parser.add_argument('-d', '--directory')
+    parser.add_argument('-r', '--report')
     parser.add_argument('-o','--output', help='output file name', default="swe-bench-traces/output.jsonl")
     return parser.parse_args()
 
@@ -57,26 +58,38 @@ def get_view_sequence(formatted_steps):
     view_sequence = []
     for step in formatted_steps:
         action = step.get("action")
-        if "str_replace_editor view" in action:
+        if "str_replace_editor view" in action and ".py" in action:
             # Example: str_replace_editor view /testbed/astropy/io/ascii/rst.py --view_range 59 66
             action_components = action.split()
             file_name = action_components[2]
+            lines_found = False
             # If its viewing the entire file and the observation is not truncated
-            line_range = None
             if len(action_components) == 3:
                 if not "<NOTE>This file is too large to display entirely." in step.get("observation"):
                     line_range = (1, 100000)
+                    lines_found = True
             # If --view_range is included then we know exactly the range to add
             else:
-                assert len(action_components) == 6
-                line_range = ([int(action_components[-2]), int(action_components[-1])])
-            if line_range is not None and line_range[0] < line_range[1]:
+                if len(action_components) == 6:
+                    if int(action_components[-1]) > 0:
+                        line_range = ([int(action_components[-2]), int(action_components[-1])])
+                    elif int(action_components[-1]) == -1:
+                        line_range = ([int(action_components[-2]), 100000])
+                    if line_range[0] > 0 and ((line_range[0] < line_range[1]) or (line_range[1] == -1)):
+                        lines_found = True
+            # We only add to the view sequence if we have a valid view. In other words, we give lenience towards
+            # viewing 1) full, abbreviated files and 2) failed view commands with invalid arguments.
+            if lines_found:
                 view_sequence.append(f'{file_name}::{line_range[0]}-{line_range[1]}')
     return view_sequence
 
 def check_contain(file_line_range, file_line):
     filename1, linerange = file_line_range.split("::")
-    lineno1, lineno2 = linerange.split("-")
+    try:
+        lineno1, lineno2 = linerange.split("-")
+    except Exception as e:
+        print(f"Tried to split but failed: {file_line}")
+        return False
     lineno1, lineno2 = int(lineno1), int(lineno2)
     if "/testbed/" in filename1:
         filename1 = filename1[len("/testbed/"):]
@@ -89,13 +102,14 @@ def check_contain(file_line_range, file_line):
         return False
     # Could have a more robust check that the same files are being referenced here since test_script.py and script.py would
     # be matched. But that is okay here because each filename is long with /.
-    return (filename1 in filename2 or filename2 in filename1) and (lineno >= lineno1 and lineno <= lineno2)
+    return filename2.endswith(filename1) and (lineno >= lineno1 and lineno <= lineno2)
 
 def get_trace_length(view_sequence, ground_truth_calls):
     max_match_ct = 0
     # Backtrack through ground truth calls and find longest
     # consecutive sequence of file views that rabbit hole along
     # the error trace
+    print(view_sequence)
     for idx in range(len(ground_truth_calls)-1, -1, -1):
         match_ct = 0
         to_find_idx = idx # Set starting ground truth call to backtrack from
@@ -151,6 +165,8 @@ def main() -> None:
     args = get_args()
     with open(args.labels, "r") as f:
         labels = [json.loads(line) for line in f.readlines()]
+    with open(args.report, "r") as f:
+        report = json.load(f)
     # view_dataset(labels)
     subfolders = sorted(os.listdir(args.directory))
     predictions = {}
@@ -178,16 +194,19 @@ def main() -> None:
             for i, call in enumerate(ground_truth_calls):
                 if not "::" in call and ":" in call:
                     ground_truth_calls[i] = call.replace(":", "::")
-            # Start iterating
-            view_sequence = predictions[label["id"]]
-            results.append({"id": label["id"], "recall": 0})
-            # print(f'######## {label["id"]} ########')
-            # print(f"model views: {view_sequence}\n")
-            # print(f"actual call trace: {ground_truth_calls}\n")
-            match_ct = get_trace_length(view_sequence, ground_truth_calls)
-            print(f"Id: {label["id"]} Count: {match_ct}")
-            results[-1]["recall"] = match_ct / len(ground_truth_calls)
+            if label["id"] in predictions:
+                # Start iterating
+                view_sequence = predictions[label["id"]]
+                results.append({"id": label["id"], "recall": 0, "resolved": False})
+                # print(f'######## {label["id"]} ########')
+                # print(f"model views: {view_sequence}\n")
+                # print(f"actual call trace: {ground_truth_calls}\n")
+                match_ct = get_trace_length(view_sequence, ground_truth_calls)
+                print(f"Id: {label["id"]} Count: {match_ct}")
+                results[-1]["recall"] = match_ct / len(ground_truth_calls)
+                results[-1]["resolved"] = label["id"] in report["resolved_ids"]
     print(f'{len(results)} total: {sum(i["recall"] for i in results) / len(results)}')
-
+    print(f'Accuracy on tracing instances: {sum(i["resolved"] for i in results)} / {len(results)} \
+        = {sum(i["resolved"] for i in results) / len(results)}')
 if __name__ == "__main__":
     main()
