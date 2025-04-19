@@ -70,9 +70,82 @@ def get_view_sequence(formatted_steps):
             else:
                 assert len(action_components) == 6
                 line_range = ([int(action_components[-2]), int(action_components[-1])])
-            if line_range is not None:
+            if line_range is not None and line_range[0] < line_range[1]:
                 view_sequence.append(f'{file_name}::{line_range[0]}-{line_range[1]}')
     return view_sequence
+
+def check_contain(file_line_range, file_line):
+    filename1, linerange = file_line_range.split("::")
+    lineno1, lineno2 = linerange.split("-")
+    lineno1, lineno2 = int(lineno1), int(lineno2)
+    if "/testbed/" in filename1:
+        filename1 = filename1[len("/testbed/"):]
+
+    filename2, lineno = file_line.split("::")
+    try:
+        lineno = int(lineno)
+    except Exception as e:
+        print(f'Tried to check this as a ground truth in a trace but failed: {file_line}')
+        return False
+    # Could have a more robust check that the same files are being referenced here since test_script.py and script.py would
+    # be matched. But that is okay here because each filename is long with /.
+    return (filename1 in filename2 or filename2 in filename1) and (lineno >= lineno1 and lineno <= lineno2)
+
+def get_trace_length(view_sequence, ground_truth_calls):
+    max_match_ct = 0
+    # Backtrack through ground truth calls and find longest
+    # consecutive sequence of file views that rabbit hole along
+    # the error trace
+    for idx in range(len(ground_truth_calls)-1, -1, -1):
+        match_ct = 0
+        to_find_idx = idx # Set starting ground truth call to backtrack from
+        # print(f"RESET at {ground_truth_calls[to_find_idx]}")
+        for view_range in view_sequence:
+            # Iterate through the sequence of views. See how many ground truth
+            # calls we can capture consecutively through:
+            # 1. One view range captures multiple
+            # 2. 
+            match = False
+            while check_contain(view_range, ground_truth_calls[to_find_idx]):
+                # print(f"+++ {view_range} {ground_truth_calls[to_find_idx]}")
+                match = True
+                match_ct += 1
+                # Set the next file, linerange to find
+                to_find_idx -= 1
+                # Move to the next file call to find
+                if to_find_idx < 0:
+                    break
+            if not match:
+                # If have not started tracing yet, then its okay if the current
+                # view range does not match the ground truth, just proceed to next one
+                if match_ct == 0:
+                    continue
+                else:
+                    # If we have started tracing and we hit a view range that does not
+                    # match consecutively, then we save the current match count
+                    # and reset the match count to 0, and start tracing again, because
+                    # there may be a longer match in the view sequence starting from this
+                    # to_find_idx, but maybe its later in the view sequence.
+                    if match_ct > max_match_ct:
+                        max_match_ct = match_ct
+                    match_ct = 0
+                    to_find_idx = idx
+            # Break out of looping through the view range if reach end of ground truth
+            if to_find_idx < 0:
+                break
+        # Save match count if its the best, good if we never exited from the if not match
+        if match_ct > max_match_ct:
+            max_match_ct = match_ct
+    return max_match_ct
+
+def clean_ground_truth_calls(label):
+    ground_truth_calls = label["code"].strip().split("\n")
+    if "" in ground_truth_calls:
+        ground_truth_calls.remove("")
+    for i in range(len(ground_truth_calls)-1, -1, -1):
+        if "<" in ground_truth_calls[i] and ">" in ground_truth_calls[i]:
+            ground_truth_calls.pop(i)
+    return ground_truth_calls
 
 def main() -> None:
     args = get_args()
@@ -83,7 +156,7 @@ def main() -> None:
     predictions = {}
     ### Get dictionary of model's explored files for every instance
     for instance_id in subfolders:
-        print()
+        # print()
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
         if not os.path.isfile(traj_path):
             continue
@@ -91,9 +164,30 @@ def main() -> None:
         formatted_steps = parse_trajectory(traj_path)
         # Get exploration results
         view_sequence = get_view_sequence(formatted_steps)
-        print(f'====\n{view_sequence}')
+        # print(f'====\n{view_sequence}')
         predictions[instance_id] = view_sequence
-
+    
+    ### Evaluate
+    results = []
+    for label in labels:
+        ground_truth_calls = clean_ground_truth_calls(label)
+        if len(ground_truth_calls) == 0:
+            continue
+        else:
+            # Fix ground truth calls
+            for i, call in enumerate(ground_truth_calls):
+                if not "::" in call and ":" in call:
+                    ground_truth_calls[i] = call.replace(":", "::")
+            # Start iterating
+            view_sequence = predictions[label["id"]]
+            results.append({"id": label["id"], "recall": 0})
+            # print(f'######## {label["id"]} ########')
+            # print(f"model views: {view_sequence}\n")
+            # print(f"actual call trace: {ground_truth_calls}\n")
+            match_ct = get_trace_length(view_sequence, ground_truth_calls)
+            print(f"Id: {label["id"]} Count: {match_ct}")
+            results[-1]["recall"] = match_ct / len(ground_truth_calls)
+    print(f'{len(results)} total: {sum(i["recall"] for i in results) / len(results)}')
 
 if __name__ == "__main__":
     main()
