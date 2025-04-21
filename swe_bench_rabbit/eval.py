@@ -179,7 +179,7 @@ def main() -> None:
     edge_counts = {}
     ### Get dictionary of model's explored files for every instance
     for instance_id in subfolders:
-        instance_id = "sympy__sympy-13146" # 21614, 13146
+        # instance_id = "sympy__sympy-13146" # 21614, 13146
         # print()
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
         if not os.path.isfile(traj_path):
