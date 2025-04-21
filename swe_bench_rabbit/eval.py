@@ -90,7 +90,7 @@ def get_view_sequence(formatted_steps):
                 # print("Calls", calls)
     return view_sequence, view_dictionary
 
-def make_graph(view_sequence, view_dictionary):
+def make_graph(view_sequence, view_dictionary, tolerance=2):
     G = nx.DiGraph()
     n = len(view_sequence)
 
@@ -106,7 +106,7 @@ def make_graph(view_sequence, view_dictionary):
         if not calls_in_v:
             continue
 
-        for u in range(i + 1, n): # Index of the potential defining block (later)
+        for u in range(i + 1, min(i + 1 + tolerance, n)): # Index of the potential defining block (later)
             target_view = view_sequence[u]
             defs_in_u = set(view_dictionary[target_view].get('dfns', []))
 
@@ -116,7 +116,7 @@ def make_graph(view_sequence, view_dictionary):
             if common_functions:
                 # Add a directed edge from the calling block
                 # to the defining block
-                G.add_edge(view, target_view, distance=u-i)
+                G.add_edge(view, target_view)
     return G
 
 def direct_rabbit(view_sequence, tolerance=2):
@@ -128,7 +128,7 @@ def direct_rabbit(view_sequence, tolerance=2):
 def indirect_rabbit(view_sequence):
     prev_calls = ()
 
-def max_depth(graph, start_node=None, tolerance=2):
+def max_depth(graph, start_node=None):
     """
     Calculates the maximum depth of a graph using DFS.
 
@@ -152,7 +152,7 @@ def max_depth(graph, start_node=None, tolerance=2):
         visited.add(node)
         max_depth_from_here = depth
         for neighbor in graph.neighbors(node):
-            if neighbor not in visited and graph.get_edge_data(node, neighbor)["distance"] <= tolerance:
+            if neighbor not in visited:
                 max_depth_from_here = max(max_depth_from_here, dfs_depth(neighbor, depth + 1))
         return max_depth_from_here
 
@@ -193,7 +193,7 @@ def main() -> None:
         # print(graph.edges)
         md = 0
         for node in graph.nodes:
-            depth = max_depth(graph, node)
+            depth = max_depth(graph, node, tolerance=100)
             if depth > md:
                 md = depth
         edge_counts[instance_id] = {"max_depth": md, "total_edges": len(graph.edges)}
