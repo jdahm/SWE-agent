@@ -202,7 +202,7 @@ def main() -> None:
     for k in edge_counts:
         print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
     print(sum(edge_counts[k] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
-
+    print(sum(edge_counts[k] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
     
     ### Evaluate
 
