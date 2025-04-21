@@ -179,7 +179,7 @@ def main() -> None:
     edge_counts = {}
     ### Get dictionary of model's explored files for every instance
     for instance_id in subfolders:
-        instance_id = "sympy__sympy-13146" # 21614, 13146
+        # instance_id = "sympy__sympy-13146" # 21614, 13146
         # print()
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
         if not os.path.isfile(traj_path):
@@ -197,7 +197,7 @@ def main() -> None:
             if depth > md:
                 md = depth
         edge_counts[instance_id] = {"max_depth": md, "total_edges": len(graph.edges)}
-        break
+        # break
 
     for k in edge_counts:
         print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
