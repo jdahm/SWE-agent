@@ -193,7 +193,7 @@ def main() -> None:
         # print(graph.edges)
         md = 0
         for node in graph.nodes:
-            depth = max_depth(graph, node, tolerance=100)
+            depth = max_depth(graph, node)
             if depth > md:
                 md = depth
         edge_counts[instance_id] = {"max_depth": md, "total_edges": len(graph.edges)}
