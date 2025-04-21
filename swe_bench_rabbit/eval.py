@@ -202,11 +202,11 @@ def main() -> None:
     for k in edge_counts:
         print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
     print("Max Depth:")
-    print(sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
+    print("NET AVG", sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
     print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
     print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
     print("Total Edges:")
-    print(sum(edge_counts[k]["total_edges"] for k in edge_counts) / len(edge_counts))
+    print("NET AVG", sum(edge_counts[k]["total_edges"] for k in edge_counts) / len(edge_counts))
     print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
     print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
     
