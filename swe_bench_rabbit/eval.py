@@ -85,9 +85,9 @@ def get_view_sequence(formatted_steps):
                 dfns, calls = parse_observation(step.get("observation"))
                 view_sequence.append(key)
                 view_dictionary[key] = {"dfns": dfns, "calls": calls}
-                print(key)
-                print("Dfns:", dfns)
-                print("Calls", calls)
+                # print(key)
+                # print("Dfns:", dfns)
+                # print("Calls", calls)
     return view_sequence, view_dictionary
 
 def make_graph(view_sequence, view_dictionary):
@@ -128,6 +128,35 @@ def direct_rabbit(view_sequence, tolerance=2):
 def indirect_rabbit(view_sequence):
     prev_calls = ()
 
+def max_depth(graph, start_node=None):
+    """
+    Calculates the maximum depth of a graph using DFS.
+
+    Args:
+        graph: A NetworkX graph object.
+        start_node: The starting node for DFS. If None, it starts from the first node in the graph.
+
+    Returns:
+        The maximum depth of the graph.
+    """
+    if not graph:
+        return 0
+    
+    if start_node is None:
+        start_node = next(iter(graph))
+
+    max_d = []
+    visited = set()
+
+    def dfs_depth(node, depth):
+        visited.add(node)
+        max_depth_from_here = depth
+        for neighbor in graph.neighbors(node):
+            if neighbor not in visited:
+                max_depth_from_here = max(max_depth_from_here, dfs_depth(neighbor, depth + 1))
+        return max_depth_from_here
+
+    return dfs_depth(start_node, 0)
 
 def parse_observation(observation):
     dfns = set()
@@ -161,13 +190,18 @@ def main() -> None:
         view_sequence, view_dictionary = get_view_sequence(formatted_steps)
         # print(f'====\n{view_sequence}')
         graph = make_graph(view_sequence, view_dictionary)
-        edge_counts[instance_id] = len(graph.edges)
-        print(graph.edges)
+        # print(graph.edges)
+        md = 0
+        for node in graph.nodes:
+            depth = max_depth(graph, node)
+            if depth > md:
+                md = depth
+        edge_counts[instance_id] = md
         break
 
-    # for k in edge_counts:
-    #     print(f'{k}: {edge_counts[k]}')
-    # print(sum(edge_counts.values()) / len(edge_counts))
+    for k in edge_counts:
+        print(f'{k}: {edge_counts[k]}')
+    print(sum(edge_counts.values()) / len(edge_counts))
 
     
     ### Evaluate
