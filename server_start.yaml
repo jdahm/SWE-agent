@@ -22,6 +22,8 @@ tasks:
             --pipeline-parallel-size 2 \
             --max-model-len 32768 \
             --trust-remote-code \
+            --enable-auto-tool-choice \
+            --tool-call-parser hermes \
             --enforce-eager; \
         else \
           ray start --address=${BEAKER_LEADER_REPLICA_HOSTNAME}:{{.Env.SERVING_PORT}} --block; \
@@ -35,8 +37,6 @@ tasks:
       cluster:
         - ai2/jupiter-cirrascale-2
         - ai2/ceres-cirrascale
-        - ai2/saturn-cirrascale
-        - ai2/neptune-cirrascale
     resources:
       gpuCount: 8
     context:

@@ -14,7 +14,7 @@ if [[ -n "$API_BASE" && -n "$MODEL_NAME" ]]; then
     echo "  Override API: $API_BASE"
     echo "  Override Model: $MODEL_NAME"
     sweagent run-batch \
-        --config config/250225_qwen_thought_action.yaml \
+        --config config/250225_qwen_filemap_simple_review.yaml \
         --num_workers 1 \
         --instances.type swe_bench \
         --instances.subset lite \
@@ -24,7 +24,7 @@ if [[ -n "$API_BASE" && -n "$MODEL_NAME" ]]; then
         --agent.model.api_base $API_BASE \
         --agent.model.name $MODEL_NAME \
         --get_call_paths False \
-        --skip_id django,pylint
+        --skip_id django,pylint,astropy,matplotlib__matplotlib-23476,matplotlib__matplotlib-23913
         # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
 elif [[ -n "$API_BASE" || -n "$MODEL_NAME" ]]; then
     if [[ -n "$API_BASE" ]]; then

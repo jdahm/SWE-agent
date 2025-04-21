@@ -75,7 +75,7 @@ def get_view_sequence(formatted_steps):
                         line_range = ([int(action_components[-2]), int(action_components[-1])])
                     elif int(action_components[-1]) == -1:
                         line_range = ([int(action_components[-2]), 100000])
-                    if line_range[0] > 0 and ((line_range[0] < line_range[1]) or (line_range[1] == -1)):
+                    if line_range[0] > 0 and line_range[0] < line_range[1]:
                         lines_found = True
             # We only add to the view sequence if we have a valid view. In other words, we give lenience towards
             # viewing 1) full, abbreviated files and 2) failed view commands with invalid arguments.

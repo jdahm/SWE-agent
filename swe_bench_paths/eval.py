@@ -14,8 +14,8 @@ def get_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('-d','--directory', help='directory of generated trajectories using model')
     parser.add_argument('-l', '--labels', help="directory containing ground truth call paths")
-    parser.add_argument('-r', '--report', help="swebench performance report using model", default="sb-cli-reports/Subset.swe_bench_lite__test__my_first_run.json")
-    parser.add_argument('-o','--output', help='output file name', default="swe-bench-paths/output.jsonl")
+    parser.add_argument('-r', '--report', help="swebench performance report using model")
+    parser.add_argument('-o','--output', help='output file name', default="output.jsonl")
     return parser.parse_args()
 
 def parse_trajectory(traj_path: str) -> List[Dict[str, Any]]:
@@ -54,20 +54,31 @@ def get_exploration(formatted_steps):
     view_dictionary = {}
     for step in formatted_steps:
         action = step.get("action")
-        if "str_replace_editor view" in action:
+        if "str_replace_editor view" in action and ".py" in action:
             # Example: str_replace_editor view /testbed/astropy/io/ascii/rst.py --view_range 59 66
             action_components = action.split()
             file_name = action_components[2]
-            if file_name not in view_dictionary:
-                view_dictionary[file_name] = []
+            lines_found = False
             # If its viewing the entire file and the observation is not truncated
             if len(action_components) == 3:
                 if not "<NOTE>This file is too large to display entirely." in step.get("observation"):
-                    view_dictionary[file_name].append("full")
+                    line_range = (1, 100000)
+                    lines_found = True
             # If --view_range is included then we know exactly the range to add
             else:
-                assert len(action_components) == 6
-                view_dictionary[file_name].append([int(action_components[-2]), int(action_components[-1])])
+                if len(action_components) == 6:
+                    if int(action_components[-1]) > 0:
+                        line_range = ([int(action_components[-2]), int(action_components[-1])])
+                    elif int(action_components[-1]) == -1:
+                        line_range = ([int(action_components[-2]), 10000])
+                    if line_range[0] > 0 and line_range[0] < line_range[1]:
+                        lines_found = True
+            # We only add to the view sequence if we have a valid view. In other words, we give lenience towards
+            # viewing 1) full, abbreviated files and 2) failed view commands with invalid arguments.
+            if lines_found:
+                if file_name not in view_dictionary:
+                    view_dictionary[file_name] = []
+                view_dictionary[file_name].append(list(line_range))
     return view_dictionary
 
 def range_to_set(ranges):
@@ -130,13 +141,7 @@ def local_stats(ground_truth, pred):
     recalls = {}
     for filename in ground_truth:
         if filename in pred:
-            # If the prediction viewed the full file
-            if "full" in pred[filename]:
-                for linerange in ground_truth[filename]:
-                    output = {"recall": 1, "lines_seen": len(range_to_set(ground_truth[filename])), "total_lines": len(range_to_set(ground_truth[filename]))}
-            # If the prediction viewed part of the file, then calculate the overlap
-            else:
-                output = calculate_explored_percentage(ground_truth[filename], pred[filename])
+            output = calculate_explored_percentage(ground_truth[filename], pred[filename])
         # If the prediction viewed none of the file
         else:
             output = {"recall": 0, "lines_seen": 0, "total_lines": len(range_to_set(ground_truth[filename]))}
@@ -209,7 +214,7 @@ def main() -> None:
         indirect_recall = sum([r["lines_seen"] for r in indirect_fn_results.values()]) /  sum([r["total_lines"] for r in indirect_fn_results.values()])
 
         # Save results
-        score = 1*target_fn_recall + 0*other_fn_recall + 0*indirect_recall
+        score = 0.5*target_fn_recall + 0.25*other_fn_recall + 0.25*indirect_recall
         output_dict = {"instance_id": instance_id,
                         "solved": instance_id in sb_report["resolved_ids"],
                         "score": score,
@@ -226,12 +231,17 @@ def main() -> None:
     # Summary statistics
     score_solved = [i["score"] for i in outputs if i["solved"]]
     score_unsolved = [i["score"] for i in outputs if not i["solved"]]
-    print("Solved:")
+    print("Solved:", len(score_solved))
     print("\tMean Exploration Score:", sum(score_solved) / len(score_solved))
     print("\tMedian Exploration Score:", statistics.median(score_solved))
-    print("Unsolved:")
+    print("Unsolved:", len(score_unsolved))
     print("\tMean Exploration Score:", sum(score_unsolved) / len(score_unsolved))
     print("\tMedian Exploration Score:", statistics.median(score_unsolved))
+    print("Overall:")
+    print("\tMean Exploration Score", (sum([i["score"] for i in outputs])) / (len(outputs)))
+    print("\tMean Target Recall", (sum([i["target_direct_recall"] for i in outputs])) / (len(outputs)))
+    print("\tMean Direct Recall", (sum([i["other_direct_recall"] for i in outputs])) / (len(outputs)))
+    print("\tMean Indirect Recall", (sum([i["indirect_recall"] for i in outputs])) / (len(outputs)))
 
 if __name__ == "__main__":
     main()

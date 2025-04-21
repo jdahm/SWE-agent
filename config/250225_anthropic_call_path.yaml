@@ -48,8 +48,8 @@ agent:
   model:
     name: anthropic/claude-3-7-sonnet-20250219
     api_key: $ANTHROPIC_API_KEY
-    per_instance_cost_limit: 3
+    per_instance_cost_limit: 5
     per_instance_call_limit: 150
-    total_cost_limit: 1000.0
+    total_cost_limit: 1200.0
     temperature: 0.0
     delay: 0.0

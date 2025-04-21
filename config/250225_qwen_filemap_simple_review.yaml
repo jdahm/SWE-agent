@@ -42,7 +42,7 @@ agent:
       - path: tools/diff_state
     enable_bash_tool: true
     parse_function:
-      type: thought_action
+      type: function_calling
     registry_variables:
       USE_FILEMAP: 'true'
       SUBMIT_REVIEW_MESSAGES:
