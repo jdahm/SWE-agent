@@ -192,23 +192,29 @@ def main() -> None:
         graph = make_graph(view_sequence, view_dictionary)
         # print(graph.edges)
         md = 0
+        avg_depth = []
         for node in graph.nodes:
             depth = max_depth(graph, node)
+            avg_depth.append(depth)
             if depth > md:
                 md = depth
-        edge_counts[instance_id] = {"max_depth": md, "total_edges": len(graph.edges)}
+        edge_counts[instance_id] = {"max_depth": md, "avg_depth": sum(avg_depth) / len(avg_depth), "total_edges": len(graph.edges)}
         # break
 
     for k in edge_counts:
         print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
     print("Max Depth:")
     print("NET AVG", sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
-    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
-    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
+    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]))
+    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts[k]["max_depth"] for k in edge_counts if k not in report["resolved_ids"]))
+    print("Avg Depth:")
+    print("NET AVG", sum(edge_counts[k]["avg_depth"] for k in edge_counts) / len(edge_counts))
+    print(sum(edge_counts[k]["avg_depth"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts[k]["avg_depth"] for k in edge_counts if k in report["resolved_ids"]))
+    print(sum(edge_counts[k]["avg_depth"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts[k]["avg_depth"] for k in edge_counts if k in report["resolved_ids"]))
     print("Total Edges:")
     print("NET AVG", sum(edge_counts[k]["total_edges"] for k in edge_counts) / len(edge_counts))
-    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
-    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
+    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]))
+    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]))
     
     ### Evaluate
 
