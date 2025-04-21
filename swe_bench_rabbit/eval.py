@@ -197,7 +197,7 @@ def main() -> None:
             if depth > md:
                 md = depth
         edge_counts[instance_id] = md
-        break
+        # break
 
     for k in edge_counts:
         print(f'{k}: {edge_counts[k]}')
