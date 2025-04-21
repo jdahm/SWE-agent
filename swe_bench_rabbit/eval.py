@@ -201,8 +201,8 @@ def main() -> None:
         edge_counts[instance_id] = {"max_depth": md, "avg_depth": sum(avg_depth) / len(avg_depth), "total_edges": len(graph.edges)}
         # break
 
-    for k in edge_counts:
-        print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
+    # for k in edge_counts:
+    #     print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
     print("Max Depth:")
     print("NET AVG", sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
     print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]) / len([k for k in edge_counts if k in report["resolved_ids"]]))
