@@ -163,7 +163,6 @@ def main() -> None:
         graph = make_graph(view_sequence, view_dictionary)
         edge_counts[instance_id] = len(graph.edges)
         print(graph.edges)
-        print(graph.deptj)
         break
 
     # for k in edge_counts:
