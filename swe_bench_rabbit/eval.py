@@ -198,7 +198,10 @@ def main() -> None:
             avg_depth.append(depth)
             if depth > md:
                 md = depth
-        edge_counts[instance_id] = {"max_depth": md, "avg_depth": sum(avg_depth) / len(avg_depth), "total_edges": len(graph.edges)}
+        try:
+            edge_counts[instance_id] = {"max_depth": md, "avg_depth": sum(avg_depth) / len(avg_depth), "total_edges": len(graph.edges)}
+        except ZeroDivisionError:
+            continue
         # break
 
     # for k in edge_counts:
