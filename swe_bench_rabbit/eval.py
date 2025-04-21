@@ -201,6 +201,7 @@ def main() -> None:
         try:
             edge_counts[instance_id] = {"max_depth": md, "avg_depth": sum(avg_depth) / len(avg_depth), "total_edges": len(graph.edges)}
         except ZeroDivisionError:
+            print("ruh roh")
             continue
         # break
 
@@ -209,15 +210,15 @@ def main() -> None:
     print("Max Depth:")
     print("NET AVG", sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
     print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]) / len([k for k in edge_counts if k in report["resolved_ids"]]))
-    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["unresolved_ids"]) / len([k for k in edge_counts if k not in report["unresolved_ids"]]))
+    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["unresolved_ids"]) / len([k for k in edge_counts if k in report["unresolved_ids"]]))
     print("Avg Depth:")
     print("NET AVG", sum(edge_counts[k]["avg_depth"] for k in edge_counts) / len(edge_counts))
     print(sum(edge_counts[k]["avg_depth"] for k in edge_counts if k in report["resolved_ids"]) / len([k for k in edge_counts if k in report["resolved_ids"]]))
-    print(sum(edge_counts[k]["avg_depth"] for k in edge_counts if k not in report["unresolved_ids"]) / len([k for k in edge_counts if k not in report["unresolved_ids"]]))
+    print(sum(edge_counts[k]["avg_depth"] for k in edge_counts if k not in report["unresolved_ids"]) / len([k for k in edge_counts if k in report["unresolved_ids"]]))
     print("Total Edges:")
     print("NET AVG", sum(edge_counts[k]["total_edges"] for k in edge_counts) / len(edge_counts))
     print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]) / len([k for k in edge_counts if k in report["resolved_ids"]]))
-    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k not in report["unresolved_ids"]) / len([k for k in edge_counts if k not in report["unresolved_ids"]]))
+    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k not in report["unresolved_ids"]) / len([k for k in edge_counts if k in report["unresolved_ids"]]))
     
     ### Evaluate
 
