@@ -196,13 +196,19 @@ def main() -> None:
             depth = max_depth(graph, node)
             if depth > md:
                 md = depth
-        edge_counts[instance_id] = md
+        edge_counts[instance_id] = {"max_depth": md, "total_edges": len(graph.edges)}
         # break
 
     for k in edge_counts:
         print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
-    print(sum(edge_counts[k] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
-    print(sum(edge_counts[k] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
+    print("Max Depth:")
+    print(sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
+    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
+    print(sum(edge_counts[k]["max_depth"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
+    print("Total Edges:")
+    print(sum(edge_counts[k]["total_edges"] for k in edge_counts) / len(edge_counts))
+    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]) / len(edge_counts))
+    print(sum(edge_counts[k]["total_edges"] for k in edge_counts if k not in report["resolved_ids"]) / len(edge_counts))
     
     ### Evaluate
 
