@@ -200,7 +200,7 @@ def main() -> None:
         # break
 
     for k in edge_counts:
-        print(f'{k}: {edge_counts[k]}')
+        print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
     print(sum(edge_counts.values()) / len(edge_counts))
 
     
