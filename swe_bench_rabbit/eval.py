@@ -95,7 +95,7 @@ def make_graph(view_sequence, view_dictionary, tolerance=2):
     n = len(view_sequence)
 
     # Add nodes for each code block (using their index as identifier)
-    G.add_nodes_from(range(n))
+    G.add_nodes_from(view_sequence)
 
     # Iterate through pairs of blocks (v, u) where u comes after v
     for i, view in enumerate(view_sequence):  # Index of the potential calling block (earlier)
