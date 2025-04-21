@@ -116,7 +116,7 @@ def make_graph(view_sequence, view_dictionary):
             if common_functions:
                 # Add a directed edge from the calling block
                 # to the defining block
-                G.add_edge(view, target_view, length=u-i)
+                G.add_edge(view, target_view, distance=u-i)
     return G
 
 def direct_rabbit(view_sequence, tolerance=2):
@@ -128,7 +128,7 @@ def direct_rabbit(view_sequence, tolerance=2):
 def indirect_rabbit(view_sequence):
     prev_calls = ()
 
-def max_depth(graph, start_node=None):
+def max_depth(graph, start_node=None, tolerance=2):
     """
     Calculates the maximum depth of a graph using DFS.
 
@@ -152,7 +152,7 @@ def max_depth(graph, start_node=None):
         visited.add(node)
         max_depth_from_here = depth
         for neighbor in graph.neighbors(node):
-            if neighbor not in visited:
+            if neighbor not in visited and graph.get_edge_data(node, neighbor)["distance"] <= tolerance:
                 max_depth_from_here = max(max_depth_from_here, dfs_depth(neighbor, depth + 1))
         return max_depth_from_here
 
