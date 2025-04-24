@@ -102,9 +102,11 @@ def check_contain(file_line_range, file_line):
         return False
     # Could have a more robust check that the same files are being referenced here since test_script.py and script.py would
     # be matched. But that is okay here because each filename is long with /.
+    filename2 = filename2.replace("\\", "/").replace("//", "/")
+    filename1 = filename1.replace("\\", "/").replace("//", "/")
     return filename2.endswith(filename1) and (lineno >= lineno1 and lineno <= lineno2)
 
-def get_trace_length(view_sequence, ground_truth_calls):
+def get_trace_length_backwards(view_sequence, ground_truth_calls):
     max_match_ct = 0
     # Backtrack through ground truth calls and find longest
     # consecutive sequence of file views that rabbit hole along
@@ -152,6 +154,55 @@ def get_trace_length(view_sequence, ground_truth_calls):
             max_match_ct = match_ct
     return max_match_ct
 
+def get_trace_length_forwards(view_sequence, ground_truth_calls):
+    max_match_ct = 0
+    # Backtrack through ground truth calls and find longest
+    # consecutive sequence of file views that rabbit hole along
+    # the error trace
+    print(ground_truth_calls)
+    for idx in range(0, len(ground_truth_calls)):
+        match_ct = 0
+        to_find_idx = idx # Set starting ground truth call to track from
+        # print(f"RESET at {ground_truth_calls[to_find_idx]}")
+        for view_range in view_sequence:
+            # Iterate through the sequence of views. See how many ground truth
+            # calls we can capture consecutively through:
+            # 1. One view range captures multiple
+            # 2. 
+            match = False
+            # print(len(ground_truth_calls), to_find_idx)
+            while check_contain(view_range, ground_truth_calls[to_find_idx]):
+                # print(f"+++ {view_range} {ground_truth_calls[to_find_idx]}")
+                match = True
+                match_ct += 1
+                # Set the next file, linerange to find
+                to_find_idx += 1
+                # Move to the next file call to find
+                if to_find_idx >= len(ground_truth_calls):
+                    break
+            if not match:
+                # If have not started tracing yet, then its okay if the current
+                # view range does not match the ground truth, just proceed to next one
+                if match_ct == 0:
+                    continue
+                else:
+                    # If we have started tracing and we hit a view range that does not
+                    # match consecutively, then we save the current match count
+                    # and reset the match count to 0, and start tracing again, because
+                    # there may be a longer match in the view sequence starting from this
+                    # to_find_idx, but maybe its later in the view sequence.
+                    if match_ct > max_match_ct:
+                        max_match_ct = match_ct
+                    match_ct = 0
+                    to_find_idx = idx
+            # Break out of looping through the view range if reach end of ground truth
+            if to_find_idx >= len(ground_truth_calls):
+                break
+        # Save match count if its the best, good if we never exited from the if not match
+        if match_ct > max_match_ct:
+            max_match_ct = match_ct
+    return max_match_ct
+
 def clean_ground_truth_calls(label):
     ground_truth_calls = label["code"].strip().split("\n")
     if "" in ground_truth_calls:
@@ -185,6 +236,7 @@ def main() -> None:
     
     ### Evaluate
     results = []
+    correct_no_trace = []
     for label in labels:
         ground_truth_calls = clean_ground_truth_calls(label)
         if len(ground_truth_calls) == 0:
@@ -197,15 +249,22 @@ def main() -> None:
             if label["id"] in predictions:
                 # Start iterating
                 view_sequence = predictions[label["id"]]
-                results.append({"id": label["id"], "recall": 0, "resolved": False})
+                results.append({"id": label["id"], "recall_backward": 0, "recall_forward": 0, "resolved": False})
                 # print(f'######## {label["id"]} ########')
                 # print(f"model views: {view_sequence}\n")
                 # print(f"actual call trace: {ground_truth_calls}\n")
-                match_ct = get_trace_length(view_sequence, ground_truth_calls)
-                print(f"Id: {label["id"]} Count: {match_ct}")
-                results[-1]["recall"] = match_ct / len(ground_truth_calls)
+                match_ct_back = get_trace_length_backwards(view_sequence, ground_truth_calls)
+                match_ct_forward = get_trace_length_forwards(view_sequence, ground_truth_calls)
+                print(f"Id: {label["id"]} Backward Match: {match_ct_back} Forward Match: {match_ct_forward}")
+                results[-1]["recall_backward"] = match_ct_back / len(ground_truth_calls)
+                results[-1]["recall_forward"] = match_ct_forward / len(ground_truth_calls)
                 results[-1]["resolved"] = label["id"] in report["resolved_ids"]
-    print(f'{len(results)} total: {sum(i["recall"] for i in results) / len(results)}')
+                if results[-1]["resolved"] and results[-1]["recall_forward"] == 0:
+                    correct_no_trace.append([label["id"], ground_truth_calls])
+    print("================")
+    print(correct_no_trace)
+    print(f'{len(results)} total - backward: {sum(i["recall_backward"] for i in results) / len(results)}')
+    print(f'{len(results)} total - forward: {sum(i["recall_forward"] for i in results) / len(results)}')
     print(f'Accuracy on tracing instances: {sum(i["resolved"] for i in results)} / {len(results)} \
         = {sum(i["resolved"] for i in results) / len(results)}')
 if __name__ == "__main__":
