@@ -1,0 +1,16 @@
+[
+    {
+        "start": "sympy/printing/latex.py::latex",
+        "start_lineno": "sympy/printing/latex.py::2212",
+        "end": "sympy/printing/latex.py::LatexPrinter._print_Function",
+        "end_lineno": "sympy/printing/latex.py::715",
+        "length": 4,
+        "path": [
+            "/testbed/sympy/printing/latex.py::2212::latex",
+            "/testbed/sympy/printing/latex.py::187::LatexPrinter.doprint",
+            "/testbed/sympy/printing/printer.py::234::LatexPrinter.doprint",
+            "/testbed/sympy/printing/printer.py::238::LatexPrinter._print",
+            "/testbed/sympy/printing/latex.py::715::LatexPrinter._print_Function"
+        ]
+    }
+]

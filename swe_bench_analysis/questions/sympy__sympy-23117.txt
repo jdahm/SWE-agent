@@ -1,0 +1,1 @@
+{"start_fn": "sympy/tensor/array/dense_ndim_array.py::__new__", "text": "What recursive helper function scans through a nested iterable structure to determine both the shape of the N-dimensional array and to flatten the elements into a single list?"}

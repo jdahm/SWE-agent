@@ -1,0 +1,1 @@
+{"start_fn": "sympy/matrices/dense.py::__new__", "text": "What property converts the diagonal matrix arguments into a full block matrix representation, creating a matrix where the diagonal blocks are the original matrices and off-diagonal blocks are zero matrices?"}

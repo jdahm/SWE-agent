@@ -1,0 +1,1 @@
+{"start_fn": "sympy/utilities/lambdify.py::lambdify", "text": "What function checks whether a given identifier is a valid Python identifier that can be safely used in generated code?"}

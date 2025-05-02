@@ -1,0 +1,45 @@
+[
+    {
+        "start": "xarray/core/dataset.py::Dataset.update",
+        "start_lineno": "xarray/core/dataset.py::3883",
+        "end": "xarray/core/variable.py::as_variable",
+        "end_lineno": "xarray/core/variable.py::86",
+        "length": 5,
+        "path": [
+            "/testbed/xarray/core/dataset.py::3883::Dataset.update",
+            "/testbed/xarray/core/merge.py::908::dataset_update_method",
+            "/testbed/xarray/core/merge.py::537::merge_core",
+            "/testbed/xarray/core/merge.py::403::_get_priority_vars_and_indexes",
+            "/testbed/xarray/core/merge.py::239::collect_variables_and_indexes",
+            "/testbed/xarray/core/variable.py::86::as_variable"
+        ]
+    },
+    {
+        "start": "xarray/core/dataset.py::Dataset.__init__",
+        "start_lineno": "xarray/core/dataset.py::662",
+        "end": "xarray/core/variable.py::as_variable",
+        "end_lineno": "xarray/core/variable.py::86",
+        "length": 4,
+        "path": [
+            "/testbed/xarray/core/dataset.py::662::Dataset.__init__",
+            "/testbed/xarray/core/merge.py::462::merge_data_and_coords",
+            "/testbed/xarray/core/merge.py::537::merge_core",
+            "/testbed/xarray/core/merge.py::239::collect_variables_and_indexes",
+            "/testbed/xarray/core/variable.py::86::as_variable"
+        ]
+    },
+    {
+        "start": "xarray/core/dataset.py::Dataset.update",
+        "start_lineno": "xarray/core/dataset.py::3883",
+        "end": "xarray/core/variable.py::as_variable",
+        "end_lineno": "xarray/core/variable.py::86",
+        "length": 4,
+        "path": [
+            "/testbed/xarray/core/dataset.py::3883::Dataset.update",
+            "/testbed/xarray/core/merge.py::908::dataset_update_method",
+            "/testbed/xarray/core/merge.py::537::merge_core",
+            "/testbed/xarray/core/merge.py::239::collect_variables_and_indexes",
+            "/testbed/xarray/core/variable.py::86::as_variable"
+        ]
+    }
+]

@@ -1,0 +1,1 @@
+{"start_fn": "sympy/simplify/cse_main.py::cse", "text": "What function recursively traverses expression trees to identify repeated subexpressions that can be factored out during common subexpression elimination (CSE)?"}

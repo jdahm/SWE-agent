@@ -1,0 +1,82 @@
+[
+    {
+        "start": "lib/matplotlib/colorbar.py::Colorbar._process_values",
+        "start_lineno": "lib/matplotlib/colorbar.py::1065",
+        "end": "lib/matplotlib/colorbar.py::Colorbar._process_values",
+        "end_lineno": "lib/matplotlib/colorbar.py::1065",
+        "length": 9,
+        "path": [
+            "/testbed/lib/matplotlib/colorbar.py::1065::Colorbar._process_values",
+            "/testbed/lib/matplotlib/colors.py::1235::LogNorm.vmin",
+            "/testbed/lib/matplotlib/colors.py::1263::LogNorm._changed",
+            "/testbed/lib/matplotlib/cbook.py::277::CallbackRegistry.process",
+            "/testbed/lib/matplotlib/image.py::327::AxesImage.changed",
+            "/testbed/lib/matplotlib/cm.py::659::AxesImage.changed",
+            "/testbed/lib/matplotlib/cbook.py::277::CallbackRegistry.process",
+            "/testbed/lib/matplotlib/colorbar.py::493::Colorbar.update_normal",
+            "/testbed/lib/matplotlib/colorbar.py::529::Colorbar._draw_all",
+            "/testbed/lib/matplotlib/colorbar.py::1065::Colorbar._process_values"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/colorbar.py::Colorbar._process_values",
+        "start_lineno": "lib/matplotlib/colorbar.py::1065",
+        "end": "lib/matplotlib/colorbar.py::Colorbar._process_values",
+        "end_lineno": "lib/matplotlib/colorbar.py::1065",
+        "length": 9,
+        "path": [
+            "/testbed/lib/matplotlib/colorbar.py::1065::Colorbar._process_values",
+            "/testbed/lib/matplotlib/colors.py::1246::LogNorm.vmax",
+            "/testbed/lib/matplotlib/colors.py::1263::LogNorm._changed",
+            "/testbed/lib/matplotlib/cbook.py::277::CallbackRegistry.process",
+            "/testbed/lib/matplotlib/image.py::327::AxesImage.changed",
+            "/testbed/lib/matplotlib/cm.py::659::AxesImage.changed",
+            "/testbed/lib/matplotlib/cbook.py::277::CallbackRegistry.process",
+            "/testbed/lib/matplotlib/colorbar.py::493::Colorbar.update_normal",
+            "/testbed/lib/matplotlib/colorbar.py::529::Colorbar._draw_all",
+            "/testbed/lib/matplotlib/colorbar.py::1065::Colorbar._process_values"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/cm.py::AxesImage.norm",
+        "start_lineno": "lib/matplotlib/cm.py::592",
+        "end": "lib/matplotlib/colorbar.py::Colorbar._process_values",
+        "end_lineno": "lib/matplotlib/colorbar.py::1065",
+        "length": 6,
+        "path": [
+            "/testbed/lib/matplotlib/cm.py::592::AxesImage.norm",
+            "/testbed/lib/matplotlib/image.py::327::AxesImage.changed",
+            "/testbed/lib/matplotlib/cm.py::659::AxesImage.changed",
+            "/testbed/lib/matplotlib/cbook.py::277::CallbackRegistry.process",
+            "/testbed/lib/matplotlib/colorbar.py::493::Colorbar.update_normal",
+            "/testbed/lib/matplotlib/colorbar.py::1167::Colorbar._reset_locator_formatter_scale",
+            "/testbed/lib/matplotlib/colorbar.py::1065::Colorbar._process_values"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/figure.py::Figure.colorbar",
+        "start_lineno": "lib/matplotlib/figure.py::1188",
+        "end": "lib/matplotlib/colorbar.py::Colorbar._process_values",
+        "end_lineno": "lib/matplotlib/colorbar.py::1065",
+        "length": 3,
+        "path": [
+            "/testbed/lib/matplotlib/figure.py::1188::Figure.colorbar",
+            "/testbed/lib/matplotlib/colorbar.py::281::Colorbar.__init__",
+            "/testbed/lib/matplotlib/colorbar.py::1167::Colorbar._reset_locator_formatter_scale",
+            "/testbed/lib/matplotlib/colorbar.py::1065::Colorbar._process_values"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/figure.py::Figure.colorbar",
+        "start_lineno": "lib/matplotlib/figure.py::1188",
+        "end": "lib/matplotlib/colorbar.py::Colorbar._process_values",
+        "end_lineno": "lib/matplotlib/colorbar.py::1065",
+        "length": 3,
+        "path": [
+            "/testbed/lib/matplotlib/figure.py::1188::Figure.colorbar",
+            "/testbed/lib/matplotlib/colorbar.py::281::Colorbar.__init__",
+            "/testbed/lib/matplotlib/colorbar.py::529::Colorbar._draw_all",
+            "/testbed/lib/matplotlib/colorbar.py::1065::Colorbar._process_values"
+        ]
+    }
+]

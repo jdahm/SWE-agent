@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/base.py::LogisticRegressionCV.__repr__", "text": "What function identifies and returns only the parameters of an estimator that differ from their default values?"}

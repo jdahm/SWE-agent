@@ -1,0 +1,1 @@
+{"start_fn": "sympy/simplify/trigsimp.py::_futrig", "text": "What method converts a factorized representation of an expression back into a standard mathematical expression by multiplying all factors with their respective exponents?"}

@@ -1,0 +1,1080 @@
+[
+    {
+        "start": "sympy/parsing/sympy_parser.py::eval_expr",
+        "start_lineno": "sympy/parsing/sympy_parser.py::896",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/parsing/sympy_parser.py::896::eval_expr",
+            "/testbed/sympy/core/function.py::450::__new__",
+            "/testbed/sympy/core/function.py::270::__new__",
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/logic.py::43::_fuzzy_group",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::619::Add._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/add.py::Add._eval_is_odd",
+        "start_lineno": "sympy/core/add.py::619",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/add.py::619::Add._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/mul.py::Mul._eval_is_odd",
+        "start_lineno": "sympy/core/mul.py::1459",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/functions/elementary/integers.py::eval",
+        "start_lineno": "sympy/functions/elementary/integers.py::24",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Mul.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Add.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::619::Add._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/mul.py::Mul._eval_is_even",
+        "start_lineno": "sympy/core/mul.py::1483",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::847::Mul._eval_is_negative",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::837::Mul._eval_is_positive",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Mul.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/operations.py::__new__",
+        "start_lineno": "sympy/core/operations.py::46",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Add.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/power.py::Pow._eval_is_algebraic",
+        "start_lineno": "sympy/core/power.py::1318",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/power.py::1318::Pow._eval_is_algebraic",
+            "/testbed/sympy/core/power.py::1319::_is_one",
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/mul.py::flatten",
+        "start_lineno": "sympy/core/mul.py::111",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/mul.py::Mul._eval_is_odd",
+        "start_lineno": "sympy/core/mul.py::1459",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::walk",
+        "start_lineno": "sympy/core/basic.py::1461",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::1461::walk",
+            "/testbed/sympy/core/basic.py::1461::walk",
+            "/testbed/sympy/core/basic.py::1461::walk",
+            "/testbed/sympy/core/basic.py::1483::rec_replace",
+            "/testbed/sympy/core/function.py::450::__new__",
+            "/testbed/sympy/core/function.py::270::__new__",
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::847::Mul._eval_is_negative",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::Mul.simplify",
+        "start_lineno": "sympy/core/basic.py::1668",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::1668::Mul.simplify",
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/simplify/simplify.py::1170::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1170::bottom_up",
+            "/testbed/sympy/core/function.py::450::__new__",
+            "/testbed/sympy/core/function.py::270::__new__",
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::837::Add._eval_is_positive",
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Mul.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_integer",
+        "end_lineno": "sympy/core/mul.py::1265",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::847::Mul._eval_is_negative",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::560::Add._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::837::Mul._eval_is_positive",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Mul.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Add.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::723::Add._eval_is_extended_negative",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::723::Add._eval_is_extended_negative",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::837::Mul._eval_is_positive",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::413",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::Add.getit",
+        "start_lineno": "sympy/core/assumptions.py::452",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::rec_replace",
+        "start_lineno": "sympy/core/basic.py::1483",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::1483::rec_replace",
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/core/decorators.py::255::Mul._func",
+            "/testbed/sympy/core/decorators.py::130::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::251::Mul.__truediv__",
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::413",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/physics/units/dimensions.py::233::Dimension.__mul__",
+            "/testbed/sympy/core/decorators.py::255::Mul._func",
+            "/testbed/sympy/core/decorators.py::130::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::214::Mul.__mul__",
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/power.py::1318::Pow._eval_is_algebraic",
+            "/testbed/sympy/core/power.py::1319::_is_one",
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/power.py::__new__",
+        "start_lineno": "sympy/core/power.py::269",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/power.py::269::__new__",
+            "/testbed/sympy/core/mul.py::639::Mul._eval_power",
+            "/testbed/sympy/core/decorators.py::255::Mul._func",
+            "/testbed/sympy/core/decorators.py::130::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::214::Mul.__mul__",
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::rec_replace",
+        "start_lineno": "sympy/core/basic.py::1483",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::1483::rec_replace",
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/core/decorators.py::255::Mul._func",
+            "/testbed/sympy/core/decorators.py::130::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::214::Mul.__mul__",
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/expr.py::847::Mul._eval_is_negative",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/mul.py::Mul._eval_is_integer",
+        "start_lineno": "sympy/core/mul.py::1265",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/add.py::583::Add._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/mul.py::Mul._eval_is_even",
+        "start_lineno": "sympy/core/mul.py::1483",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/physics/units/dimensions.py::Dimension.__truediv__",
+        "start_lineno": "sympy/physics/units/dimensions.py::248",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/physics/units/dimensions.py::248::Dimension.__truediv__",
+            "/testbed/sympy/physics/units/dimensions.py::233::Dimension.__mul__",
+            "/testbed/sympy/core/decorators.py::255::Mul._func",
+            "/testbed/sympy/core/decorators.py::130::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::214::Mul.__mul__",
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::413",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/functions/elementary/miscellaneous.py::64::sqrt",
+            "/testbed/sympy/core/power.py::269::__new__",
+            "/testbed/sympy/core/mul.py::639::Mul._eval_power",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::walk",
+        "start_lineno": "sympy/core/basic.py::1461",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::1461::walk",
+            "/testbed/sympy/core/basic.py::1461::walk",
+            "/testbed/sympy/core/power.py::269::__new__",
+            "/testbed/sympy/core/mul.py::639::Mul._eval_power",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/decorators.py::Mul.binary_op_wrapper",
+        "start_lineno": "sympy/core/decorators.py::130",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/decorators.py::130::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::214::Mul.__mul__",
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::rec_replace",
+        "start_lineno": "sympy/core/basic.py::1483",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::1483::rec_replace",
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/physics/units/dimensions.py::49::UnitSystem.set_quantity_scale_factor",
+            "/testbed/sympy/core/basic.py::1236::Mul.replace",
+            "/testbed/sympy/core/basic.py::1461::walk",
+            "/testbed/sympy/core/operations.py::46::__new__",
+            "/testbed/sympy/core/mul.py::111::flatten",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::walk",
+        "start_lineno": "sympy/core/basic.py::1461",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::1461::walk",
+            "/testbed/sympy/core/basic.py::1483::rec_replace",
+            "/testbed/sympy/core/function.py::450::__new__",
+            "/testbed/sympy/core/function.py::270::__new__",
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/functions/elementary/integers.py::eval",
+        "start_lineno": "sympy/functions/elementary/integers.py::24",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Add.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/logic.py::43::_fuzzy_group",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1483::Mul._eval_is_even",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/function.py::__new__",
+        "start_lineno": "sympy/core/function.py::450",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/function.py::450::__new__",
+            "/testbed/sympy/core/function.py::270::__new__",
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1337::Mul._eval_is_imaginary",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/function.py::__new__",
+        "start_lineno": "sympy/core/function.py::270",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/function.py::270::__new__",
+            "/testbed/sympy/functions/elementary/integers.py::24::eval",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/assumptions.py::_ask",
+        "start_lineno": "sympy/core/assumptions.py::464",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1265::Mul._eval_is_integer",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1459::Mul._eval_is_odd",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::Mul.simplify",
+        "start_lineno": "sympy/core/basic.py::1668",
+        "end": "sympy/core/mul.py::Mul._eval_is_zero",
+        "end_lineno": "sympy/core/mul.py::1248",
+        "length": 4,
+        "path": [
+            "/testbed/sympy/core/basic.py::1668::Mul.simplify",
+            "/testbed/sympy/simplify/simplify.py::413::simplify",
+            "/testbed/sympy/core/assumptions.py::452::Mul.getit",
+            "/testbed/sympy/core/assumptions.py::464::_ask",
+            "/testbed/sympy/core/mul.py::1248::Mul._eval_is_zero"
+        ]
+    }
+]

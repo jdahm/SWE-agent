@@ -13,7 +13,7 @@ from typing import Dict, Any, List
 def get_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('-d','--directory', help='directory of generated trajectories using model')
-    parser.add_argument('-l', '--labels', help="directory containing ground truth call paths")
+    parser.add_argument('-l', '--labels', help="directory containing ground truth call paths", default="./data/labelled_calls_fixed")
     parser.add_argument('-r', '--report', help="swebench performance report using model")
     parser.add_argument('-o','--output', help='output file name', default="output.jsonl")
     return parser.parse_args()
@@ -148,8 +148,28 @@ def local_stats(ground_truth, pred):
         recalls[filename] = output
     return recalls
 
+def clean_ground_truth_calls(label):
+    ground_truth_calls = label["code"].strip().split("\n")
+    if "" in ground_truth_calls:
+        ground_truth_calls.remove("")
+    for i in range(len(ground_truth_calls)-1, -1, -1):
+        if "<" in ground_truth_calls[i] and ">" in ground_truth_calls[i]:
+            ground_truth_calls.pop(i)
+    return ground_truth_calls
+
 def main() -> None:
     args = get_args()
+
+    ### Pull trace instances to analyze as well
+    trace_ids = set()
+    with open("../swe_bench_traces/labels.jsonl", "r") as f:
+        labels = [json.loads(line) for line in f.readlines()]
+        for label in labels:
+            ground_truth_calls = clean_ground_truth_calls(label)
+            if len(ground_truth_calls) != 0:
+                trace_ids.add(label["id"])
+
+    ### Look at specified directory
     subfolders = sorted(os.listdir(args.directory))
     predictions = {}
     ### Get dictionary of model's explored files for every instance
@@ -231,12 +251,23 @@ def main() -> None:
     # Summary statistics
     score_solved = [i["score"] for i in outputs if i["solved"]]
     score_unsolved = [i["score"] for i in outputs if not i["solved"]]
+    trace_samples = [i for i in outputs if i["instance_id"] in trace_ids]
     print("Solved:", len(score_solved))
     print("\tMean Exploration Score:", sum(score_solved) / len(score_solved))
     print("\tMedian Exploration Score:", statistics.median(score_solved))
+    print("\tMean Target Recall", (sum([i["target_direct_recall"] for i in outputs if i["solved"]])) / (len(score_solved)))
+    print("\tMean Direct Recall", (sum([i["other_direct_recall"] for i in outputs if i["solved"]])) / (len(score_solved)))
+    print("\tMean Indirect Recall", (sum([i["indirect_recall"] for i in outputs if i["solved"]])) / (len(score_solved)))
     print("Unsolved:", len(score_unsolved))
     print("\tMean Exploration Score:", sum(score_unsolved) / len(score_unsolved))
     print("\tMedian Exploration Score:", statistics.median(score_unsolved))
+    print("\tMean Target Recall", (sum([i["target_direct_recall"] for i in outputs if not i["solved"]])) / (len(score_unsolved)))
+    print("\tMean Direct Recall", (sum([i["other_direct_recall"] for i in outputs if not i["solved"]])) / (len(score_unsolved)))
+    print("\tMean Indirect Recall", (sum([i["indirect_recall"] for i in outputs if not i["solved"]])) / (len(score_unsolved)))
+    print("Instances with Stack Trace:", len(trace_samples))
+    print("\tMean Target Recall", (sum([i["target_direct_recall"] for i in trace_samples])) / (len(trace_samples)))
+    print("\tMean Direct Recall", (sum([i["other_direct_recall"] for i in trace_samples])) / (len(trace_samples)))
+    print("\tMean Indirect Recall", (sum([i["indirect_recall"] for i in trace_samples])) / (len(trace_samples)))
     print("Overall:")
     print("\tMean Exploration Score", (sum([i["score"] for i in outputs])) / (len(outputs)))
     print("\tMean Target Recall", (sum([i["target_direct_recall"] for i in outputs])) / (len(outputs)))

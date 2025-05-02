@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/sympify.py::sympify", "text": "What method serves as a constructor for creating Point objects in the SymPy geometry system?"}

@@ -1,0 +1,1 @@
+{"start_fn": "requests/sessions.py::Session.request", "text": "What method in the Python requests library is the core method that handles HTTP requests?"}

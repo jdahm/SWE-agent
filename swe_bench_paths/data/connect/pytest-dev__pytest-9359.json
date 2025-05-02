@@ -1,0 +1,21 @@
+[
+    {
+        "start": "src/_pytest/python.py::Function.repr_failure",
+        "start_lineno": "src/_pytest/python.py::1736",
+        "end": "src/_pytest/_code/source.py::get_statement_startend2",
+        "end_lineno": "src/_pytest/_code/source.py::146",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/python.py::1736::Function.repr_failure",
+            "/testbed/src/_pytest/nodes.py::419::Function._repr_failure_py",
+            "/testbed/src/_pytest/_code/code.py::605::ExceptionInfo.getrepr",
+            "/testbed/src/_pytest/_code/code.py::910::FormattedExcinfo.repr_excinfo",
+            "/testbed/src/_pytest/_code/code.py::845::FormattedExcinfo.repr_traceback",
+            "/testbed/src/_pytest/_code/code.py::799::FormattedExcinfo.repr_traceback_entry",
+            "/testbed/src/_pytest/_code/code.py::714::FormattedExcinfo._getentrysource",
+            "/testbed/src/_pytest/_code/code.py::243::TracebackEntry.getsource",
+            "/testbed/src/_pytest/_code/source.py::168::getstatementrange_ast",
+            "/testbed/src/_pytest/_code/source.py::146::get_statement_startend2"
+        ]
+    }
+]

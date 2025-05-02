@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/neighbors/base.py::NearestNeighbors.fit", "text": "What method is the core implementation that prepares a model for nearest neighbor searches by processing the input data and selecting the appropriate algorithm based on the data characteristics and specified parameters?"}

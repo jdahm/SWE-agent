@@ -1,0 +1,27 @@
+[
+    {
+        "start": "sympy/polys/polytools.py::sqf",
+        "start_lineno": "sympy/polys/polytools.py::6221",
+        "end": "sympy/polys/polytools.py::_symbolic_factor_list",
+        "end_lineno": "sympy/polys/polytools.py::5898",
+        "length": 3,
+        "path": [
+            "/testbed/sympy/polys/polytools.py::6221::sqf",
+            "/testbed/sympy/polys/polytools.py::6015::_generic_factor",
+            "/testbed/sympy/polys/polytools.py::5956::_symbolic_factor",
+            "/testbed/sympy/polys/polytools.py::5898::_symbolic_factor_list"
+        ]
+    },
+    {
+        "start": "sympy/polys/polytools.py::sqf_list",
+        "start_lineno": "sympy/polys/polytools.py::6203",
+        "end": "sympy/polys/polytools.py::_symbolic_factor_list",
+        "end_lineno": "sympy/polys/polytools.py::5898",
+        "length": 2,
+        "path": [
+            "/testbed/sympy/polys/polytools.py::6203::sqf_list",
+            "/testbed/sympy/polys/polytools.py::5971::_generic_factor_list",
+            "/testbed/sympy/polys/polytools.py::5898::_symbolic_factor_list"
+        ]
+    }
+]

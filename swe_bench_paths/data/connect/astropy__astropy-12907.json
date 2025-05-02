@@ -1,0 +1,27 @@
+[
+    {
+        "start": "astropy/modeling/separable.py::separability_matrix",
+        "start_lineno": "astropy/modeling/separable.py::66",
+        "end": "astropy/modeling/separable.py::_cstack",
+        "end_lineno": "astropy/modeling/separable.py::219",
+        "length": 3,
+        "path": [
+            "/testbed/astropy/modeling/separable.py::66::separability_matrix",
+            "/testbed/astropy/modeling/separable.py::290::_separable",
+            "/testbed/astropy/modeling/separable.py::290::_separable",
+            "/testbed/astropy/modeling/separable.py::219::_cstack"
+        ]
+    },
+    {
+        "start": "astropy/modeling/separable.py::separability_matrix",
+        "start_lineno": "astropy/modeling/separable.py::66",
+        "end": "astropy/modeling/separable.py::_cstack",
+        "end_lineno": "astropy/modeling/separable.py::219",
+        "length": 2,
+        "path": [
+            "/testbed/astropy/modeling/separable.py::66::separability_matrix",
+            "/testbed/astropy/modeling/separable.py::290::_separable",
+            "/testbed/astropy/modeling/separable.py::219::_cstack"
+        ]
+    }
+]

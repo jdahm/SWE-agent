@@ -5,7 +5,7 @@ endpoint = "https://ai-agentshub492849227308.openai.azure.com/"
 model_name = "gpt-4o"
 deployment = "gpt-4o-standard"
 
-subscription_key = "4sQWZJUcFv77cNXY5qY6z0KRb0qkdM1DtzZEqEmmFAGu84MH8IN4JQQJ99BDAC4f1cMXJ3w3AAAAACOG6DyW"
+subscription_key = ""
 api_version = "2024-12-01-preview"
 
 client = AzureOpenAI(

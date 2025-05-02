@@ -1,0 +1,1 @@
+{"start_fn": "sympy/printing/pretty/pretty.py::pretty_print", "text": "What method is responsible for creating a visually appealing representation of basis-dependent objects (like vectors) in SymPy?"}

@@ -1,0 +1,12 @@
+[
+    {
+        "start": "lib/matplotlib/colors.py::ListedColormap.__call__",
+        "start_lineno": "lib/matplotlib/colors.py::683",
+        "end": "lib/matplotlib/colors.py::ListedColormap.__call__",
+        "end_lineno": "lib/matplotlib/colors.py::683",
+        "length": 0,
+        "path": [
+            "/testbed/lib/matplotlib/colors.py::683::ListedColormap.__call__"
+        ]
+    }
+]

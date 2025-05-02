@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/mixture/base.py::GaussianMixture.fit_predict", "text": "What method combines model training and prediction in a single operation for mixture models?"}

@@ -1,0 +1,47 @@
+[
+    {
+        "start": "sympy/combinatorics/polyhedron.py::_pgroup_calcs",
+        "start_lineno": "sympy/combinatorics/polyhedron.py::593",
+        "end": "sympy/combinatorics/permutations.py::__new__",
+        "end_lineno": "sympy/combinatorics/permutations.py::801",
+        "length": 2,
+        "path": [
+            "/testbed/sympy/combinatorics/polyhedron.py::593::_pgroup_calcs",
+            "/testbed/sympy/combinatorics/polyhedron.py::669::_pgroup_of_double",
+            "/testbed/sympy/combinatorics/permutations.py::801::__new__"
+        ]
+    },
+    {
+        "start": "sympy/combinatorics/polyhedron.py::_pgroup_calcs",
+        "start_lineno": "sympy/combinatorics/polyhedron.py::593",
+        "end": "sympy/combinatorics/permutations.py::__new__",
+        "end_lineno": "sympy/combinatorics/permutations.py::801",
+        "length": 2,
+        "path": [
+            "/testbed/sympy/combinatorics/polyhedron.py::593::_pgroup_calcs",
+            "/testbed/sympy/combinatorics/polyhedron.py::768::_string_to_perm",
+            "/testbed/sympy/combinatorics/permutations.py::801::__new__"
+        ]
+    },
+    {
+        "start": "sympy/combinatorics/polyhedron.py::_pgroup_calcs",
+        "start_lineno": "sympy/combinatorics/polyhedron.py::593",
+        "end": "sympy/combinatorics/permutations.py::__new__",
+        "end_lineno": "sympy/combinatorics/permutations.py::801",
+        "length": 1,
+        "path": [
+            "/testbed/sympy/combinatorics/polyhedron.py::593::_pgroup_calcs",
+            "/testbed/sympy/combinatorics/permutations.py::801::__new__"
+        ]
+    },
+    {
+        "start": "sympy/combinatorics/permutations.py::__new__",
+        "start_lineno": "sympy/combinatorics/permutations.py::801",
+        "end": "sympy/combinatorics/permutations.py::__new__",
+        "end_lineno": "sympy/combinatorics/permutations.py::801",
+        "length": 0,
+        "path": [
+            "/testbed/sympy/combinatorics/permutations.py::801::__new__"
+        ]
+    }
+]

@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/singleton.py::Singleton.__call__", "text": "What method is responsible for creating and returning appropriate Rational number objects in a symbolic mathematics library?"}

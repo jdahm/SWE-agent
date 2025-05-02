@@ -1,0 +1,23 @@
+[
+    {
+        "start": "sphinx/util/typing.py::stringify",
+        "start_lineno": "sphinx/util/typing.py::284",
+        "end": "sphinx/util/typing.py::_stringify_py37",
+        "end_lineno": "sphinx/util/typing.py::315",
+        "length": 1,
+        "path": [
+            "/testbed/sphinx/util/typing.py::284::stringify",
+            "/testbed/sphinx/util/typing.py::315::_stringify_py37"
+        ]
+    },
+    {
+        "start": "sphinx/util/typing.py::stringify",
+        "start_lineno": "sphinx/util/typing.py::284",
+        "end": "sphinx/util/typing.py::stringify",
+        "end_lineno": "sphinx/util/typing.py::284",
+        "length": 0,
+        "path": [
+            "/testbed/sphinx/util/typing.py::284::stringify"
+        ]
+    }
+]

@@ -1,0 +1,12 @@
+[
+    {
+        "start": "lib/matplotlib/figure.py::Figure.__getstate__",
+        "start_lineno": "lib/matplotlib/figure.py::3015",
+        "end": "lib/matplotlib/figure.py::Figure.__getstate__",
+        "end_lineno": "lib/matplotlib/figure.py::3015",
+        "length": 0,
+        "path": [
+            "/testbed/lib/matplotlib/figure.py::3015::Figure.__getstate__"
+        ]
+    }
+]

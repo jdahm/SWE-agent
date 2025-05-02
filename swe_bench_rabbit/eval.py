@@ -16,8 +16,19 @@ def get_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('-d', '--directory')
     parser.add_argument('-r', '--report')
-    parser.add_argument('-o','--output', help='output file name', default="swe-bench-traces/output.jsonl")
+    parser.add_argument('-o','--output', help='output file name', default="output.jsonl")
     return parser.parse_args()
+
+### COPIED FROM SWE_BENCH_TRACES
+def clean_ground_truth_calls(label):
+    ground_truth_calls = label["code"].strip().split("\n")
+    if "" in ground_truth_calls:
+        ground_truth_calls.remove("")
+    for i in range(len(ground_truth_calls)-1, -1, -1):
+        if "<" in ground_truth_calls[i] and ">" in ground_truth_calls[i]:
+            ground_truth_calls.pop(i)
+    return ground_truth_calls
+###
 
 def view_dataset(dataset):
     for i in dataset:
@@ -124,16 +135,6 @@ def make_graph(view_sequence, view_dictionary, tolerance=2):
                 G.add_edge(view, target_view)
                 # print(view, target_view, common_functions)
     return G
-
-def direct_rabbit(view_sequence, tolerance=2):
-    prev_calls = []
-    # If in last 3 calls, then add this call in and pop
-    # But could do pos 2 and 3 are both extend of 1 but not off each other so should be len 2 each not len 3
-    # So make graph, and then use tolerance to calc max depth
-
-def indirect_rabbit(view_sequence):
-    prev_calls = ()
-
 
 def find_longest_path_dfs(graph, start_node=None):
     """
@@ -245,13 +246,24 @@ def parse_observation(observation):
 def main() -> None:
     args = get_args()
     # view_dataset(labels)
-    ## DELETE ABOVE
+    ### Skip files that contain traces (go backwards)
+    skip_ids = set()
+    # with open("../swe_bench_traces/labels.jsonl", "r") as f:
+    #     labels = [json.loads(line) for line in f.readlines()]
+    #     for label in labels:
+    #         ground_truth_calls = clean_ground_truth_calls(label)
+    #         if len(ground_truth_calls) != 0:
+    #             skip_ids.add(label["id"])
+    #     print("Skipping", len(skip_ids))
+    ### Start iterating through files and evaluating
     with open(args.report, "r") as f:
         report = json.load(f)
     subfolders = sorted(os.listdir(args.directory))
     edge_counts = {}
     ### Get dictionary of model's explored files for every instance
     for instance_id in subfolders:
+        if instance_id in skip_ids:
+            continue
         # instance_id = "sympy__sympy-15346" # 21614, 13146
         # print()
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
@@ -266,25 +278,34 @@ def main() -> None:
         # print(graph.edges)
         md = 0
         max_path = []
-        avg_depth = []
-        for node in graph.nodes:
+        avg_depth = {}
+        for node in view_sequence:
             if graph.in_degree(node) == 0:
                 depth, path = find_longest_path_dfs(graph, node)
-                avg_depth.append(depth)
+                if depth >= 0:
+                    avg_depth[node] = depth
                 if depth > md:
                     md = depth
                     max_path = path
         try:
             # print(instance_id)
             # print(md, max_path)
-            edge_counts[instance_id] = {"max_depth": md, "avg_depth": sum(avg_depth) / len(avg_depth), "total_edges": len(graph.edges), "solved": instance_id in report["resolved_ids"]}
+            edge_counts[instance_id] = {"max_depth": md, 
+                                        "avg_depth": sum(avg_depth.values()) / len(avg_depth), 
+                                        "n_start_nodes": len(avg_depth),
+                                        "total_edges": len(graph.edges), 
+                                        "solved": instance_id in report["resolved_ids"],
+                                        "avg_depth_full": avg_depth}
             # print("======")
         except ZeroDivisionError:
             print("ruh roh")
             continue
+        with open(args.output, "w") as f:
+            json.dump(edge_counts, f)
         # break
     # for k in edge_counts:
     #     print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
+    print("Accuracy:", len([i for i in edge_counts if i in report["resolved_ids"]]) / len(edge_counts))
     print("Max Depth:")
     print("\tNET AVG", sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
     print("\tRESOLVED AVG:", sum(edge_counts[k]["max_depth"] for k in edge_counts if k in report["resolved_ids"]) / len([k for k in edge_counts if k in report["resolved_ids"]]))
@@ -309,6 +330,11 @@ def main() -> None:
     print("\tNET STD", statistics.stdev([edge_counts[k]["total_edges"] for k in edge_counts]))
     print("\tRESOLVED MEDIAN", statistics.median([edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]]))
     print("\tUNRESOLVED MEDIAN", statistics.median([edge_counts[k]["total_edges"] for k in edge_counts if k in report["unresolved_ids"]]))
+    print("Total Start Nodes:")
+    print("\tNET AVG", sum(edge_counts[k]["n_start_nodes"] for k in edge_counts) / len(edge_counts))
+    # print("\tRESOLVED AVG:", sum(edge_counts[k]["total_edges"] for k in edge_counts if k in report["resolved_ids"]) / len([k for k in edge_counts if k in report["resolved_ids"]]))
+    # print("\tUNRESOLVED AVG", sum(edge_counts[k]["total_edges"] for k in edge_counts if k in report["unresolved_ids"]) / len([k for k in edge_counts if k in report["unresolved_ids"]]))
+
 
     ### Evaluate
 

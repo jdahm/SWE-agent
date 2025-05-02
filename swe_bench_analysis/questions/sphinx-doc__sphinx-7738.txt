@@ -1,0 +1,1 @@
+{"start_fn": "sphinx/ext/napoleon/docstring.py::NumpyDocstring.__init__", "text": "What method is responsible for escaping special characters in parameter names to ensure proper rendering in Sphinx documentation?"}

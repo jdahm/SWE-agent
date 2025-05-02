@@ -1,0 +1,13 @@
+[
+    {
+        "start": "lib/matplotlib/_api/__init__.py::Poly3DCollection.method",
+        "start_lineno": "lib/matplotlib/_api/__init__.py::252",
+        "end": "lib/mpl_toolkits/mplot3d/art3d.py::Poly3DCollection.get_facecolor",
+        "end_lineno": "lib/mpl_toolkits/mplot3d/art3d.py::869",
+        "length": 1,
+        "path": [
+            "/testbed/lib/matplotlib/_api/__init__.py::252::Poly3DCollection.method",
+            "/testbed/lib/mpl_toolkits/mplot3d/art3d.py::869::Poly3DCollection.get_facecolor"
+        ]
+    }
+]

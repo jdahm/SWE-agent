@@ -1,0 +1,27 @@
+[
+    {
+        "start": "sympy/utilities/lambdify.py::lambdify",
+        "start_lineno": "sympy/utilities/lambdify.py::181",
+        "end": "sympy/utilities/lambdify.py::_recursive_to_string",
+        "end_lineno": "sympy/utilities/lambdify.py::948",
+        "length": 3,
+        "path": [
+            "/testbed/sympy/utilities/lambdify.py::181::lambdify",
+            "/testbed/sympy/utilities/lambdify.py::1115::_EvaluatorPrinter.doprint",
+            "/testbed/sympy/utilities/lambdify.py::948::_recursive_to_string",
+            "/testbed/sympy/utilities/lambdify.py::948::_recursive_to_string"
+        ]
+    },
+    {
+        "start": "sympy/utilities/lambdify.py::lambdify",
+        "start_lineno": "sympy/utilities/lambdify.py::181",
+        "end": "sympy/utilities/lambdify.py::_recursive_to_string",
+        "end_lineno": "sympy/utilities/lambdify.py::948",
+        "length": 2,
+        "path": [
+            "/testbed/sympy/utilities/lambdify.py::181::lambdify",
+            "/testbed/sympy/utilities/lambdify.py::1115::_EvaluatorPrinter.doprint",
+            "/testbed/sympy/utilities/lambdify.py::948::_recursive_to_string"
+        ]
+    }
+]

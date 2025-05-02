@@ -1,0 +1,1 @@
+{"start_fn": "sympy/sets/fancysets.py::__new__", "text": "What function is responsible for updating the knowledge base with all logical implications of a set of facts?"}

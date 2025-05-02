@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/axes/_base.py::AxesSubplot.draw", "text": "What function is responsible for rendering text elements in PostScript format?"}

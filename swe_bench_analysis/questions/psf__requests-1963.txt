@@ -1,0 +1,1 @@
+{"start_fn": "requests/sessions.py::Session.post", "text": "What generator function handles HTTP redirects by processing each redirect response, creating new requests with appropriate modifications, and yielding each response in the redirect chain?"}

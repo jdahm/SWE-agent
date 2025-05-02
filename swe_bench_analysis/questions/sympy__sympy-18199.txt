@@ -1,0 +1,1 @@
+{"start_fn": "sympy/ntheory/residue_ntheory.py::nthroot_mod", "text": "What specialized helper function computes the nth root modulo a prime p (solving x^q \u2261 s mod p) when q divides p-1, using number theory techniques including primitive roots and discrete logarithms?"}

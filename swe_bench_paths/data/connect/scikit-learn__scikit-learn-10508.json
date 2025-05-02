@@ -1,0 +1,12 @@
+[
+    {
+        "start": "sklearn/preprocessing/label.py::LabelEncoder.transform",
+        "start_lineno": "sklearn/preprocessing/label.py::115",
+        "end": "sklearn/preprocessing/label.py::LabelEncoder.transform",
+        "end_lineno": "sklearn/preprocessing/label.py::115",
+        "length": 0,
+        "path": [
+            "/testbed/sklearn/preprocessing/label.py::115::LabelEncoder.transform"
+        ]
+    }
+]

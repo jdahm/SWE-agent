@@ -1,0 +1,1 @@
+{"start_fn": "xarray/core/dataset.py::Dataset.__repr__", "text": "What function is responsible for generating a concise, one-line string representation of a variable's data array for display purposes?"}

@@ -1,0 +1,1 @@
+{"start_fn": "sympy/parsing/mathematica.py::parse_mathematica", "text": "What function is the first step in the parsing pipeline that converts an expression string into tokens?"}

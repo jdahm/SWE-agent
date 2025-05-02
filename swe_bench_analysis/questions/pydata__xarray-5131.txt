@@ -1,0 +1,1 @@
+{"start_fn": "xarray/core/groupby.py::DatasetGroupBy.__repr__", "text": "What method generates a string representation of a grouped dataset object, displaying the class name, the coordinate variable used for grouping, the number of groups, and a list of the group labels?"}

@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/style/core.py::reload_library", "text": "What function merges nested dictionaries without overwriting existing dictionary values, but instead updates their contents?"}

@@ -1,0 +1,1 @@
+{"start_fn": "requests/models.py::Request.__init__", "text": "What method is used to register callback functions for specific events in the HTTP request lifecycle?"}

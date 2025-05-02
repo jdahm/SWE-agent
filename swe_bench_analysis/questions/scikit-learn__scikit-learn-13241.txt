@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/decomposition/kernel_pca.py::KernelPCA.fit_transform", "text": "What method is the core implementation of Kernel PCA that computes the eigendecomposition of the centered kernel matrix, extracting eigenvalues and eigenvectors that represent the principal components in the kernel space?"}

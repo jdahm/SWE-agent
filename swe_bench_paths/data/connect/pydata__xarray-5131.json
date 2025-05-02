@@ -1,0 +1,12 @@
+[
+    {
+        "start": "xarray/core/groupby.py::DatasetGroupBy.__repr__",
+        "start_lineno": "xarray/core/groupby.py::438",
+        "end": "xarray/core/groupby.py::DatasetGroupBy.__repr__",
+        "end_lineno": "xarray/core/groupby.py::438",
+        "length": 0,
+        "path": [
+            "/testbed/xarray/core/groupby.py::438::DatasetGroupBy.__repr__"
+        ]
+    }
+]

@@ -1,0 +1,985 @@
+[
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/ext/mathjax.py::setup",
+        "end_lineno": "sphinx/ext/mathjax.py::91",
+        "length": 9,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/dirhtml.py::60::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/html/__init__.py::1198::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/ext/mathjax.py::91::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/html/transforms.py::setup",
+        "end_lineno": "sphinx/builders/html/transforms.py::62",
+        "length": 9,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/dirhtml.py::60::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/html/__init__.py::1198::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/html/transforms.py::62::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.build",
+        "start_lineno": "sphinx/application.py::337",
+        "end": "sphinx/io.py::SphinxStandaloneReader.setup",
+        "end_lineno": "sphinx/io.py::80",
+        "length": 8,
+        "path": [
+            "/testbed/sphinx/application.py::337::Sphinx.build",
+            "/testbed/sphinx/builders/__init__.py::290::ManualPageBuilder.build_update",
+            "/testbed/sphinx/builders/__init__.py::301::ManualPageBuilder.build",
+            "/testbed/sphinx/builders/__init__.py::369::ManualPageBuilder.read",
+            "/testbed/sphinx/builders/__init__.py::433::ManualPageBuilder._read_serial",
+            "/testbed/sphinx/builders/__init__.py::469::ManualPageBuilder.read_doc",
+            "/testbed/sphinx/io.py::183::read_doc",
+            "/testbed/sphinx/io.py::118::SphinxStandaloneReader.setup",
+            "/testbed/sphinx/io.py::80::SphinxStandaloneReader.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/application.py::Sphinx.setup_extension",
+        "end_lineno": "sphinx/application.py::390",
+        "length": 7,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/dirhtml.py::60::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/html/__init__.py::1198::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.build",
+        "start_lineno": "sphinx/application.py::337",
+        "end": "sphinx/io.py::SphinxStandaloneReader.setup",
+        "end_lineno": "sphinx/io.py::118",
+        "length": 7,
+        "path": [
+            "/testbed/sphinx/application.py::337::Sphinx.build",
+            "/testbed/sphinx/builders/__init__.py::290::ManualPageBuilder.build_update",
+            "/testbed/sphinx/builders/__init__.py::301::ManualPageBuilder.build",
+            "/testbed/sphinx/builders/__init__.py::369::ManualPageBuilder.read",
+            "/testbed/sphinx/builders/__init__.py::433::ManualPageBuilder._read_serial",
+            "/testbed/sphinx/builders/__init__.py::469::ManualPageBuilder.read_doc",
+            "/testbed/sphinx/io.py::183::read_doc",
+            "/testbed/sphinx/io.py::118::SphinxStandaloneReader.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/html/__init__.py::setup",
+        "end_lineno": "sphinx/builders/html/__init__.py::1198",
+        "length": 6,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/dirhtml.py::60::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/html/__init__.py::1198::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/latex/transforms.py::setup",
+        "end_lineno": "sphinx/builders/latex/transforms.py::603",
+        "length": 6,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/latex/__init__.py::567::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/latex/transforms.py::603::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/directives/__init__.py::setup",
+        "end_lineno": "sphinx/directives/__init__.py::332",
+        "length": 6,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/python.py::1394::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/directives/__init__.py::332::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/application.py::Sphinx.setup_extension",
+        "end_lineno": "sphinx/application.py::390",
+        "length": 4,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/dirhtml.py::60::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/application.py::Sphinx.setup_extension",
+        "end_lineno": "sphinx/application.py::390",
+        "length": 4,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/latex/__init__.py::567::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/application.py::Sphinx.setup_extension",
+        "end_lineno": "sphinx/application.py::390",
+        "length": 4,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/singlehtml.py::203::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/application.py::Sphinx.setup_extension",
+        "end_lineno": "sphinx/application.py::390",
+        "length": 4,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/python.py::1394::setup",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.build",
+        "start_lineno": "sphinx/application.py::337",
+        "end": "sphinx/builders/manpage.py::ManualPageBuilder.write",
+        "end_lineno": "sphinx/builders/manpage.py::58",
+        "length": 4,
+        "path": [
+            "/testbed/sphinx/application.py::337::Sphinx.build",
+            "/testbed/sphinx/builders/__init__.py::290::ManualPageBuilder.build_update",
+            "/testbed/sphinx/builders/__init__.py::301::ManualPageBuilder.build",
+            "/testbed/sphinx/util/__init__.py::712::progress_message.wrapper",
+            "/testbed/sphinx/builders/manpage.py::58::ManualPageBuilder.write"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/addnodes.py::setup",
+        "end_lineno": "sphinx/addnodes.py::383",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/addnodes.py::383::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/changes.py::setup",
+        "end_lineno": "sphinx/builders/changes.py::162",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/changes.py::162::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/epub3.py::setup",
+        "end_lineno": "sphinx/builders/epub3.py::250",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/epub3.py::250::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/dirhtml.py::setup",
+        "end_lineno": "sphinx/builders/dirhtml.py::60",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/dirhtml.py::60::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/dummy.py::setup",
+        "end_lineno": "sphinx/builders/dummy.py::45",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/dummy.py::45::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/gettext.py::setup",
+        "end_lineno": "sphinx/builders/gettext.py::316",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/gettext.py::316::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/latex/__init__.py::setup",
+        "end_lineno": "sphinx/builders/latex/__init__.py::567",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/latex/__init__.py::567::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/linkcheck.py::setup",
+        "end_lineno": "sphinx/builders/linkcheck.py::369",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/linkcheck.py::369::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/manpage.py::setup",
+        "end_lineno": "sphinx/builders/manpage.py::113",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/manpage.py::113::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/singlehtml.py::setup",
+        "end_lineno": "sphinx/builders/singlehtml.py::203",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/singlehtml.py::203::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/texinfo.py::setup",
+        "end_lineno": "sphinx/builders/texinfo.py::206",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/texinfo.py::206::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/text.py::setup",
+        "end_lineno": "sphinx/builders/text.py::83",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/text.py::83::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/builders/xml.py::setup",
+        "end_lineno": "sphinx/builders/xml.py::115",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/builders/xml.py::115::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/config.py::setup",
+        "end_lineno": "sphinx/config.py::480",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/config.py::480::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/c.py::setup",
+        "end_lineno": "sphinx/domains/c.py::3795",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/c.py::3795::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/changeset.py::setup",
+        "end_lineno": "sphinx/domains/changeset.py::144",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/changeset.py::144::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/citation.py::setup",
+        "end_lineno": "sphinx/domains/citation.py::151",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/citation.py::151::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/cpp.py::setup",
+        "end_lineno": "sphinx/domains/cpp.py::7545",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/cpp.py::7545::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/index.py::setup",
+        "end_lineno": "sphinx/domains/index.py::119",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/index.py::119::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/javascript.py::setup",
+        "end_lineno": "sphinx/domains/javascript.py::451",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/javascript.py::451::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/math.py::setup",
+        "end_lineno": "sphinx/domains/math.py::165",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/math.py::165::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/python.py::setup",
+        "end_lineno": "sphinx/domains/python.py::1394",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/python.py::1394::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/rst.py::setup",
+        "end_lineno": "sphinx/domains/rst.py::277",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/rst.py::277::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/std.py::setup",
+        "end_lineno": "sphinx/domains/std.py::1110",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/domains/std.py::1110::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/directives/code.py::setup",
+        "end_lineno": "sphinx/directives/code.py::470",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/directives/code.py::470::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/directives/other.py::setup",
+        "end_lineno": "sphinx/directives/other.py::377",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/directives/other.py::377::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/directives/patches.py::setup",
+        "end_lineno": "sphinx/directives/patches.py::209",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/directives/patches.py::209::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/extension.py::setup",
+        "end_lineno": "sphinx/extension.py::62",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/extension.py::62::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/parsers.py::setup",
+        "end_lineno": "sphinx/parsers.py::111",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/parsers.py::111::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/registry.py::setup",
+        "end_lineno": "sphinx/registry.py::470",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/registry.py::470::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/roles.py::setup",
+        "end_lineno": "sphinx/roles.py::616",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/roles.py::616::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/transforms/__init__.py::setup",
+        "end_lineno": "sphinx/transforms/__init__.py::422",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/transforms/__init__.py::422::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/transforms/compact_bullet_list.py::setup",
+        "end_lineno": "sphinx/transforms/compact_bullet_list.py::88",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/transforms/compact_bullet_list.py::88::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/transforms/i18n.py::setup",
+        "end_lineno": "sphinx/transforms/i18n.py::493",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/transforms/i18n.py::493::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/transforms/references.py::setup",
+        "end_lineno": "sphinx/transforms/references.py::58",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/transforms/references.py::58::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/transforms/post_transforms/__init__.py::setup",
+        "end_lineno": "sphinx/transforms/post_transforms/__init__.py::222",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/transforms/post_transforms/__init__.py::222::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/ext/doctest.py::TestsetupDirective",
+        "end_lineno": "sphinx/ext/doctest.py::161",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/ext/doctest.py::161::TestsetupDirective"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/transforms/post_transforms/code.py::setup",
+        "end_lineno": "sphinx/transforms/post_transforms/code.py::133",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/transforms/post_transforms/code.py::133::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/transforms/post_transforms/images.py::setup",
+        "end_lineno": "sphinx/transforms/post_transforms/images.py::266",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/transforms/post_transforms/images.py::266::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/util/compat.py::setup",
+        "end_lineno": "sphinx/util/compat.py::53",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/util/compat.py::53::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/versioning.py::setup",
+        "end_lineno": "sphinx/versioning.py::177",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/versioning.py::177::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/environment/collectors/dependencies.py::setup",
+        "end_lineno": "sphinx/environment/collectors/dependencies.py::53",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/environment/collectors/dependencies.py::53::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/environment/collectors/asset.py::setup",
+        "end_lineno": "sphinx/environment/collectors/asset.py::142",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/environment/collectors/asset.py::142::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/environment/collectors/metadata.py::setup",
+        "end_lineno": "sphinx/environment/collectors/metadata.py::65",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/environment/collectors/metadata.py::65::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/environment/collectors/title.py::setup",
+        "end_lineno": "sphinx/environment/collectors/title.py::58",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/environment/collectors/title.py::58::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/environment/collectors/toctree.py::setup",
+        "end_lineno": "sphinx/environment/collectors/toctree.py::294",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/environment/collectors/toctree.py::294::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/application.py::Sphinx.setup_extension",
+        "end_lineno": "sphinx/application.py::390",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension",
+            "/testbed/sphinx/registry.py::402::SphinxComponentRegistry.load_extension",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::CDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::CDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::ChangeSetDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::ChangeSetDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::CitationDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::CitationDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::CPPDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::CPPDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::IndexDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::IndexDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::JavaScriptDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::JavaScriptDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::MathDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::MathDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::PythonDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::PythonDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::ReSTDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::ReSTDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/domains/__init__.py::StandardDomain.setup",
+        "end_lineno": "sphinx/domains/__init__.py::231",
+        "length": 3,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup",
+            "/testbed/sphinx/domains/__init__.py::231::StandardDomain.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/environment/__init__.py::BuildEnvironment.setup",
+        "end_lineno": "sphinx/environment/__init__.py::199",
+        "length": 2,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::304::Sphinx._init_env",
+            "/testbed/sphinx/environment/__init__.py::199::BuildEnvironment.setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/util/logging.py::setup",
+        "end_lineno": "sphinx/util/logging.py::564",
+        "length": 1,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/util/logging.py::564::setup"
+        ]
+    },
+    {
+        "start": "sphinx/application.py::Sphinx.__init__",
+        "start_lineno": "sphinx/application.py::137",
+        "end": "sphinx/application.py::Sphinx.setup_extension",
+        "end_lineno": "sphinx/application.py::390",
+        "length": 1,
+        "path": [
+            "/testbed/sphinx/application.py::137::Sphinx.__init__",
+            "/testbed/sphinx/application.py::390::Sphinx.setup_extension"
+        ]
+    }
+]

@@ -1,0 +1,1 @@
+{"start_fn": "seaborn/_core/plot.py::Plot._plot", "text": "What method prepares and configures a continuous scale for plotting by creating a transformation pipeline that converts data values to visual representations?"}

@@ -1,0 +1,18 @@
+[
+    {
+        "start": "sympy/core/_print_helpers.py::Mul.__str__",
+        "start_lineno": "sympy/core/_print_helpers.py::27",
+        "end": "sympy/printing/str.py::apow",
+        "end_lineno": "sympy/printing/str.py::317",
+        "length": 6,
+        "path": [
+            "/testbed/sympy/core/_print_helpers.py::27::Mul.__str__",
+            "/testbed/sympy/printing/printer.py::372::_PrintFunction.__call__",
+            "/testbed/sympy/printing/str.py::950::sstr",
+            "/testbed/sympy/printing/printer.py::289::StrPrinter.doprint",
+            "/testbed/sympy/printing/printer.py::293::StrPrinter._print",
+            "/testbed/sympy/printing/str.py::249::StrPrinter._print_Mul",
+            "/testbed/sympy/printing/str.py::317::apow"
+        ]
+    }
+]

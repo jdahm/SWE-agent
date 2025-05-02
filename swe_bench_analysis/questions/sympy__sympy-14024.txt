@@ -1,0 +1,1 @@
+{"start_fn": "sympy/simplify/powsimp.py::powsimp", "text": "What method simplifies expressions involving integer powers, particularly when the exponent is a fraction?"}

@@ -1,0 +1,12 @@
+[
+    {
+        "start": "sklearn/linear_model/logistic.py::LogisticRegressionCV.fit",
+        "start_lineno": "sklearn/linear_model/logistic.py::1936",
+        "end": "sklearn/linear_model/logistic.py::LogisticRegressionCV.fit",
+        "end_lineno": "sklearn/linear_model/logistic.py::1936",
+        "length": 0,
+        "path": [
+            "/testbed/sklearn/linear_model/logistic.py::1936::LogisticRegressionCV.fit"
+        ]
+    }
+]

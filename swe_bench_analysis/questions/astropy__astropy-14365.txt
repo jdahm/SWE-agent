@@ -1,0 +1,1 @@
+{"start_fn": "astropy/table/connect.py::TableRead.__call__", "text": "What function analyzes a single line from a QDP file and categorizes it as a \"comment\", \"command\", \"data\", or \"new\" line type?"}

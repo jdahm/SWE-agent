@@ -1,0 +1,23 @@
+[
+    {
+        "start": "requests/models.py::Request.__init__",
+        "start_lineno": "requests/models.py::48",
+        "end": "requests/models.py::Request.register_hook",
+        "end_lineno": "requests/models.py::463",
+        "length": 1,
+        "path": [
+            "/testbed/requests/models.py::48::Request.__init__",
+            "/testbed/requests/models.py::463::Request.register_hook"
+        ]
+    },
+    {
+        "start": "requests/models.py::Request.register_hook",
+        "start_lineno": "requests/models.py::463",
+        "end": "requests/models.py::Request.register_hook",
+        "end_lineno": "requests/models.py::463",
+        "length": 0,
+        "path": [
+            "/testbed/requests/models.py::463::Request.register_hook"
+        ]
+    }
+]

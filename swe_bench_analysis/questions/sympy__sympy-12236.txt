@@ -1,0 +1,1 @@
+{"start_fn": "sympy/utilities/decorator.py::threaded_func", "text": "What method is responsible for converting a rational function from a fraction field to a polynomial by checking if the denominator is a constant?"}

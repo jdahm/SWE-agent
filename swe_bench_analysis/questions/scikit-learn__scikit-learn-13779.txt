@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/ensemble/voting.py::VotingClassifier.fit", "text": "What method prepares and trains an ensemble of classifiers for voting-based classification?"}

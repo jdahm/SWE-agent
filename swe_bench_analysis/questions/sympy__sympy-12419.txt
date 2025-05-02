@@ -1,0 +1,1 @@
+{"start_fn": "sympy/matrices/expressions/matexpr.py::MatMul.__getitem__", "text": "What function defines how to access individual elements of an identity matrix, returning 1 when the row and column indices are equal (i.e., on the diagonal) and 0 otherwise?"}

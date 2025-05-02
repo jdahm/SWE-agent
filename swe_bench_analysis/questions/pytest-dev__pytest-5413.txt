@@ -1,0 +1,1 @@
+{"start_fn": "src/_pytest/_code/code.py::ExceptionInfo.__str__", "text": "What method converts exception information into a string representation that shows the file path, line number, and exception message in a format that's easily readable and compatible with most code editors?"}

@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/__init__.py::rc_context", "text": "What function is a context manager that allows for temporary modification of runtime configuration parameters?"}

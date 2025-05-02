@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/_api/__init__.py::Poly3DCollection.method", "text": "What method returns the `_facecolors2d` attribute, which contains the face colors of the 3D polygons after they have been projected to 2D space and sorted by depth?"}

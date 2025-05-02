@@ -1,0 +1,62 @@
+[
+    {
+        "start": "sympy/sets/sets.py::_handle_finite_sets",
+        "start_lineno": "sympy/sets/sets.py::1315",
+        "end": "sympy/sets/sets.py::__new__",
+        "end_lineno": "sympy/sets/sets.py::1259",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/sets/sets.py::1315::_handle_finite_sets",
+            "/testbed/sympy/sets/sets.py::594::FiniteSet.__sub__",
+            "/testbed/sympy/sets/sets.py::1414::__new__",
+            "/testbed/sympy/sets/sets.py::1420::reduce",
+            "/testbed/sympy/sets/sets.py::1611::FiniteSet._complement",
+            "/testbed/sympy/sets/sets.py::1414::__new__",
+            "/testbed/sympy/sets/sets.py::1420::reduce",
+            "/testbed/sympy/sets/sets.py::333::FiniteSet.is_subset",
+            "/testbed/sympy/sets/sets.py::103::FiniteSet.intersect",
+            "/testbed/sympy/sets/sets.py::1259::__new__"
+        ]
+    },
+    {
+        "start": "sympy/sets/sets.py::__new__",
+        "start_lineno": "sympy/sets/sets.py::1259",
+        "end": "sympy/sets/sets.py::__new__",
+        "end_lineno": "sympy/sets/sets.py::1259",
+        "length": 8,
+        "path": [
+            "/testbed/sympy/sets/sets.py::1259::__new__",
+            "/testbed/sympy/sets/sets.py::1971::simplify_intersection",
+            "/testbed/sympy/sets/sets.py::1315::_handle_finite_sets",
+            "/testbed/sympy/sets/sets.py::594::FiniteSet.__sub__",
+            "/testbed/sympy/sets/sets.py::1414::__new__",
+            "/testbed/sympy/sets/sets.py::1420::reduce",
+            "/testbed/sympy/sets/sets.py::333::FiniteSet.is_subset",
+            "/testbed/sympy/sets/sets.py::103::FiniteSet.intersect",
+            "/testbed/sympy/sets/sets.py::1259::__new__"
+        ]
+    },
+    {
+        "start": "sympy/sets/sets.py::__new__",
+        "start_lineno": "sympy/sets/sets.py::1259",
+        "end": "sympy/sets/sets.py::__new__",
+        "end_lineno": "sympy/sets/sets.py::1259",
+        "length": 3,
+        "path": [
+            "/testbed/sympy/sets/sets.py::1259::__new__",
+            "/testbed/sympy/sets/sets.py::1971::simplify_intersection",
+            "/testbed/sympy/sets/sets.py::1315::_handle_finite_sets",
+            "/testbed/sympy/sets/sets.py::1259::__new__"
+        ]
+    },
+    {
+        "start": "sympy/sets/sets.py::__new__",
+        "start_lineno": "sympy/sets/sets.py::1259",
+        "end": "sympy/sets/sets.py::__new__",
+        "end_lineno": "sympy/sets/sets.py::1259",
+        "length": 0,
+        "path": [
+            "/testbed/sympy/sets/sets.py::1259::__new__"
+        ]
+    }
+]

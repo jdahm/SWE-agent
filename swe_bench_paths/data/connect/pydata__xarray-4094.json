@@ -1,0 +1,12 @@
+[
+    {
+        "start": "xarray/core/dataarray.py::DataArray.to_unstacked_dataset",
+        "start_lineno": "xarray/core/dataarray.py::1901",
+        "end": "xarray/core/dataarray.py::DataArray.to_unstacked_dataset",
+        "end_lineno": "xarray/core/dataarray.py::1901",
+        "length": 0,
+        "path": [
+            "/testbed/xarray/core/dataarray.py::1901::DataArray.to_unstacked_dataset"
+        ]
+    }
+]

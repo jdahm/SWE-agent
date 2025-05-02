@@ -1,0 +1,62 @@
+[
+    {
+        "start": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "start_lineno": "sympy/physics/units/unitsystem.py::152",
+        "end": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "end_lineno": "sympy/physics/units/unitsystem.py::152",
+        "length": 4,
+        "path": [
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension"
+        ]
+    },
+    {
+        "start": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "start_lineno": "sympy/physics/units/unitsystem.py::152",
+        "end": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "end_lineno": "sympy/physics/units/unitsystem.py::152",
+        "length": 3,
+        "path": [
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension"
+        ]
+    },
+    {
+        "start": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "start_lineno": "sympy/physics/units/unitsystem.py::152",
+        "end": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "end_lineno": "sympy/physics/units/unitsystem.py::152",
+        "length": 2,
+        "path": [
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension"
+        ]
+    },
+    {
+        "start": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "start_lineno": "sympy/physics/units/unitsystem.py::152",
+        "end": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "end_lineno": "sympy/physics/units/unitsystem.py::152",
+        "length": 1,
+        "path": [
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension",
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension"
+        ]
+    },
+    {
+        "start": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "start_lineno": "sympy/physics/units/unitsystem.py::152",
+        "end": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension",
+        "end_lineno": "sympy/physics/units/unitsystem.py::152",
+        "length": 0,
+        "path": [
+            "/testbed/sympy/physics/units/unitsystem.py::152::UnitSystem._collect_factor_and_dimension"
+        ]
+    }
+]

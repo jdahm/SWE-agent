@@ -1,0 +1,36 @@
+[
+    {
+        "start": "astropy/table/connect.py::TableRead.__call__",
+        "start_lineno": "astropy/table/connect.py::57",
+        "end": "astropy/io/ascii/qdp.py::_line_type",
+        "end_lineno": "astropy/io/ascii/qdp.py::20",
+        "length": 8,
+        "path": [
+            "/testbed/astropy/table/connect.py::57::TableRead.__call__",
+            "/testbed/astropy/io/registry/core.py::161::UnifiedIORegistry.read",
+            "/testbed/astropy/io/ascii/connect.py::13::io_read",
+            "/testbed/astropy/io/ascii/ui.py::282::read",
+            "/testbed/astropy/io/ascii/qdp.py::630::QDP.read",
+            "/testbed/astropy/io/ascii/qdp.py::385::_read_table_qdp",
+            "/testbed/astropy/io/ascii/qdp.py::237::_get_tables_from_qdp_file",
+            "/testbed/astropy/io/ascii/qdp.py::88::_get_type_from_list_of_lines",
+            "/testbed/astropy/io/ascii/qdp.py::20::_line_type"
+        ]
+    },
+    {
+        "start": "astropy/table/connect.py::TableRead.__call__",
+        "start_lineno": "astropy/table/connect.py::57",
+        "end": "astropy/io/ascii/qdp.py::_get_tables_from_qdp_file",
+        "end_lineno": "astropy/io/ascii/qdp.py::237",
+        "length": 6,
+        "path": [
+            "/testbed/astropy/table/connect.py::57::TableRead.__call__",
+            "/testbed/astropy/io/registry/core.py::161::UnifiedIORegistry.read",
+            "/testbed/astropy/io/ascii/connect.py::13::io_read",
+            "/testbed/astropy/io/ascii/ui.py::282::read",
+            "/testbed/astropy/io/ascii/qdp.py::630::QDP.read",
+            "/testbed/astropy/io/ascii/qdp.py::385::_read_table_qdp",
+            "/testbed/astropy/io/ascii/qdp.py::237::_get_tables_from_qdp_file"
+        ]
+    }
+]

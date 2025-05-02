@@ -194,7 +194,7 @@ class SWEEnv:
     def communicate(
         self,
         input: str,
-        timeout: int | float = 25,
+        timeout: int | float = 180,
         *,
         check: Literal["warn", "ignore", "raise"] = "ignore",
         error_msg: str = "Command failed",

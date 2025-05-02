@@ -1,0 +1,16 @@
+[
+    {
+        "start": "sympy/printing/pretty/pretty.py::pretty_print",
+        "start_lineno": "sympy/printing/pretty/pretty.py::2336",
+        "end": "sympy/printing/pretty/pretty.py::PrettyPrinter._print_MatAdd",
+        "end_lineno": "sympy/printing/pretty/pretty.py::821",
+        "length": 4,
+        "path": [
+            "/testbed/sympy/printing/pretty/pretty.py::2336::pretty_print",
+            "/testbed/sympy/printing/pretty/pretty.py::2318::pretty",
+            "/testbed/sympy/printing/pretty/pretty.py::61::PrettyPrinter.doprint",
+            "/testbed/sympy/printing/printer.py::238::PrettyPrinter._print",
+            "/testbed/sympy/printing/pretty/pretty.py::821::PrettyPrinter._print_MatAdd"
+        ]
+    }
+]

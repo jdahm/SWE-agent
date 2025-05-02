@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/artist.py::draw_wrapper", "text": "What method collects bounding boxes for tick labels from the current axis and any sibling axes that are part of the same label alignment group?"}

@@ -1,0 +1,18 @@
+templates:
+  system_template: |-
+    You are an autonomous AI assistant.
+  instance_template: |-
+    <function_description>
+    {{description}}
+    </function_description>
+
+    I've provided a function description in the <function_description> tags. 
+    Your task is to convert the description into a question while anonymizing what file and function is being discussed. Write the output in <question> tags.
+    Only use the first sentence of the function description for the question.
+
+    Example:
+    <function_description>
+    The `check_clusterings` function in sklearn's supervised clustering metrics module serves as a validation utility that ensures the input label arrays are properly formatted before computing metrics.
+    </function_description>
+
+    <question>What function serves as a validation utility that ensures the input label arrays are properly formatted before computing metrics?</question>

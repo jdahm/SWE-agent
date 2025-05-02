@@ -1,0 +1,1 @@
+{"start_fn": "src/_pytest/main.py::wrap_session", "text": "What method is responsible for formatting and generating a human-readable representation of test failures?"}

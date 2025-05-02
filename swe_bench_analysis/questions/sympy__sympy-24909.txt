@@ -1,0 +1,1 @@
+{"start_fn": "sympy/physics/units/prefixes.py::Prefix.__mul__", "text": "What method handles multiplication between unit prefixes (like kilo, milli) and quantities or other prefixes?"}

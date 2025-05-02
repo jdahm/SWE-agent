@@ -103,13 +103,17 @@ class RunBatchConfig(BaseSettings, cli_implicit_flags=False):
     """
     Comma separated strings of instance ids/subids to keep or skip
     """
-    relevant_fn_dir: str = ""
+    connect_fns: bool = False
     """
-    Directory containing extracted call paths for each instance in instance_id/ground_truth.jsonl
+    Objective is to connect two given functions
     """
     get_call_paths: bool = False
     """
     Get call paths of each instance
+    """
+    find_task: bool = False
+    """
+    Subtask of finding function name based on description
     """
     ### Changes
 
@@ -166,8 +170,9 @@ class RunBatch:
         ### Changes
         keep_id: str = "",
         skip_id: str = "",
-        relevant_fn_dir: str = "",
-        get_call_paths: bool = False
+        connect_fns: bool = False,
+        get_call_paths: bool = False,
+        find_task: bool = False
         ### Changes
     ):
         """Note: When initializing this class, make sure to add the hooks that are required by your actions.
@@ -209,8 +214,9 @@ class RunBatch:
         ### Changes
         self._keep_id = keep_id.split(",")
         self._skip_id = skip_id.split(",")
-        self._relevant_fn_dir = relevant_fn_dir
+        self._connect_fns = connect_fns
         self._get_call_paths = get_call_paths
+        self._find_task = find_task
         ### Changes
 
     @property
@@ -250,8 +256,9 @@ class RunBatch:
             ### Changes
             keep_id=config.keep_id,
             skip_id=config.skip_id,
-            relevant_fn_dir=config.relevant_fn_dir,
-            get_call_paths=config.get_call_paths
+            connect_fns=config.connect_fns,
+            get_call_paths=config.get_call_paths,
+            find_task=config.find_task,
             ### Changes
         )
         if isinstance(config.instances, SWEBenchInstances) and config.instances.evaluate:
@@ -346,6 +353,10 @@ class RunBatch:
             if run_on_this:
                 if self._get_call_paths:
                     result = self._run_instance_call_path(instance)
+                elif self._connect_fns:
+                    result = self._run_instance_connect(instance)
+                elif self._find_task:
+                    result = self._run_instance_find(instance)
                 else:
                     result = self._run_instance(instance)
             ### Changes
@@ -449,6 +460,100 @@ class RunBatch:
             raise
         finally:
             env.close()
+
+    def _run_instance_connect(self, instance: BatchInstance) -> AgentRunResult:
+        output_dir = Path(self.output_dir) / instance.problem_statement.id
+        output_dir.mkdir(parents=True, exist_ok=True)
+        self.agent_config.name = f"{instance.problem_statement.id}"
+        agent = get_agent_from_config(self.agent_config)
+        single_run_replay_config = RunSingleConfig(
+            agent=self.agent_config,
+            problem_statement=instance.problem_statement,
+            env=instance.env,
+        )
+        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
+            yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
+        )
+        agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
+        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
+        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
+        instance.env.name = f"{instance.problem_statement.id}"
+        env = SWEEnv.from_config(instance.env)
+        env.add_hook(
+            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        env.deployment.add_hook(
+            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        try:
+            env.start()
+            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
+            with open(f"swe_bench_paths/data/connect/{instance.problem_statement.id}.json", "r") as f:
+                fn_pairs = json.load(f) # [{start:, end:}, ...]
+            result = agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir,
+                fn_pair=fn_pairs[0], # Take first one, with max length
+            )
+        except Exception:
+            # The actual handling is happening in `run_instance`, but we need to make sure that
+            # we log it to the agent specific logger as well
+            agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
+            raise
+        finally:
+            env.close()
+        save_predictions(self.output_dir, instance.problem_statement.id, result)
+        self._chooks.on_instance_completed(result=result)
+        return result
+
+    def _run_instance_find(self, instance: BatchInstance) -> AgentRunResult:
+        output_dir = Path(self.output_dir) / instance.problem_statement.id
+        output_dir.mkdir(parents=True, exist_ok=True)
+        self.agent_config.name = f"{instance.problem_statement.id}"
+        agent = get_agent_from_config(self.agent_config)
+        single_run_replay_config = RunSingleConfig(
+            agent=self.agent_config,
+            problem_statement=instance.problem_statement,
+            env=instance.env,
+        )
+        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
+            yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
+        )
+        agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
+        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
+        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
+        instance.env.name = f"{instance.problem_statement.id}"
+        env = SWEEnv.from_config(instance.env)
+        env.add_hook(
+            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        env.deployment.add_hook(
+            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        try:
+            env.start()
+            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
+            with open(f"swe_bench_analysis/questions/{instance.problem_statement.id}.txt", "r") as f:
+                question = json.load(f)
+                if question["text"][0] == "W": # Make lowercase question (depends on prompt template)
+                    question["text"] = "w" + question["text"][1:]
+            result = agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir,
+                question=question, # Take first one, with max length
+            )
+        except Exception:
+            # The actual handling is happening in `run_instance`, but we need to make sure that
+            # we log it to the agent specific logger as well
+            agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
+            raise
+        finally:
+            env.close()
+        save_predictions(self.output_dir, instance.problem_statement.id, result)
+        self._chooks.on_instance_completed(result=result)
+        return result
     ### Changes
 
     ### Changes
@@ -504,39 +609,11 @@ class RunBatch:
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
             ### Changes
             # Added conditionals to include relevant fns or not, and some handling logic
-            if not self._relevant_fn_dir:
-                result = agent.run(
-                    problem_statement=instance.problem_statement,
-                    env=env,
-                    output_dir=output_dir,
-                )
-            else:
-                fileset_path = os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "results.jsonl")
-                relevant_fns = set()
-                if os.path.isfile(fileset_path):
-                    with open(os.path.join(self._relevant_fn_dir, instance.problem_statement.id, "results.jsonl"), "r") as f:
-                        lines = f.readlines()
-                        for line in lines:
-                            call_path_list = json.loads(line)["paths"]
-                            if len(call_path_list) > 0:
-                                for call_path in call_path_list:
-                                    relevant_fns.add(tuple(call_path))
-                if len(relevant_fns) > 0:
-                    relevant_fn_hint = self._create_relevant_call_hint(call_paths=relevant_fns)
-                    result = agent.run(
-                        problem_statement=instance.problem_statement,
-                        env=env,
-                        output_dir=output_dir,
-                        relevant_fns=relevant_fn_hint
-                    )
-                else:
-                    # By not passing in a relevant function string, the <relevant_fn> tag is empty
-                    # so the prompt is still a little different than vanilla.
-                    result = agent.run(
-                        problem_statement=instance.problem_statement,
-                        env=env,
-                        output_dir=output_dir,
-                    )
+            result = agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir,
+            )
             ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that

@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/svm/base.py::SVR.fit", "text": "What specialized implementation is used for training Support Vector Regression models on sparse matrix inputs?"}

@@ -1,0 +1,1 @@
+{"start_fn": "sympy/solvers/diophantine.py::diophantine", "text": "What recursive helper function generates all possible ways to represent a number n as a sum of k p-th powers?"}

@@ -1,0 +1,97 @@
+[
+    {
+        "start": "src/_pytest/main.py::pytest_cmdline_main",
+        "start_lineno": "src/_pytest/main.py::288",
+        "end": "src/_pytest/logging.py::LoggingPlugin.pytest_runtest_setup",
+        "end_lineno": "src/_pytest/logging.py::691",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/main.py::288::pytest_cmdline_main",
+            "/testbed/src/_pytest/main.py::227::wrap_session",
+            "/testbed/src/_pytest/main.py::292::_main",
+            "/testbed/src/_pytest/main.py::309::pytest_runtestloop",
+            "/testbed/src/_pytest/runner.py::97::pytest_runtest_protocol",
+            "/testbed/src/_pytest/runner.py::105::runtestprotocol",
+            "/testbed/src/_pytest/runner.py::204::call_and_report",
+            "/testbed/src/_pytest/runner.py::232::call_runtest_hook",
+            "/testbed/src/_pytest/runner.py::283::from_call",
+            "/testbed/src/_pytest/logging.py::691::LoggingPlugin.pytest_runtest_setup"
+        ]
+    },
+    {
+        "start": "src/_pytest/main.py::pytest_cmdline_main",
+        "start_lineno": "src/_pytest/main.py::288",
+        "end": "src/_pytest/capture.py::CaptureManager.pytest_runtest_setup",
+        "end_lineno": "src/_pytest/capture.py::736",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/main.py::288::pytest_cmdline_main",
+            "/testbed/src/_pytest/main.py::227::wrap_session",
+            "/testbed/src/_pytest/main.py::292::_main",
+            "/testbed/src/_pytest/main.py::309::pytest_runtestloop",
+            "/testbed/src/_pytest/runner.py::97::pytest_runtest_protocol",
+            "/testbed/src/_pytest/runner.py::105::runtestprotocol",
+            "/testbed/src/_pytest/runner.py::204::call_and_report",
+            "/testbed/src/_pytest/runner.py::232::call_runtest_hook",
+            "/testbed/src/_pytest/runner.py::283::from_call",
+            "/testbed/src/_pytest/capture.py::736::CaptureManager.pytest_runtest_setup"
+        ]
+    },
+    {
+        "start": "src/_pytest/main.py::pytest_cmdline_main",
+        "start_lineno": "src/_pytest/main.py::288",
+        "end": "src/_pytest/skipping.py::pytest_runtest_setup",
+        "end_lineno": "src/_pytest/skipping.py::232",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/main.py::288::pytest_cmdline_main",
+            "/testbed/src/_pytest/main.py::227::wrap_session",
+            "/testbed/src/_pytest/main.py::292::_main",
+            "/testbed/src/_pytest/main.py::309::pytest_runtestloop",
+            "/testbed/src/_pytest/runner.py::97::pytest_runtest_protocol",
+            "/testbed/src/_pytest/runner.py::105::runtestprotocol",
+            "/testbed/src/_pytest/runner.py::204::call_and_report",
+            "/testbed/src/_pytest/runner.py::232::call_runtest_hook",
+            "/testbed/src/_pytest/runner.py::283::from_call",
+            "/testbed/src/_pytest/skipping.py::232::pytest_runtest_setup"
+        ]
+    },
+    {
+        "start": "src/_pytest/main.py::pytest_cmdline_main",
+        "start_lineno": "src/_pytest/main.py::288",
+        "end": "src/_pytest/capture.py::CaptureManager.pytest_runtest_setup",
+        "end_lineno": "src/_pytest/capture.py::739",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/main.py::288::pytest_cmdline_main",
+            "/testbed/src/_pytest/main.py::227::wrap_session",
+            "/testbed/src/_pytest/main.py::292::_main",
+            "/testbed/src/_pytest/main.py::309::pytest_runtestloop",
+            "/testbed/src/_pytest/runner.py::97::pytest_runtest_protocol",
+            "/testbed/src/_pytest/runner.py::105::runtestprotocol",
+            "/testbed/src/_pytest/runner.py::204::call_and_report",
+            "/testbed/src/_pytest/runner.py::232::call_runtest_hook",
+            "/testbed/src/_pytest/runner.py::283::from_call",
+            "/testbed/src/_pytest/capture.py::739::CaptureManager.pytest_runtest_setup"
+        ]
+    },
+    {
+        "start": "src/_pytest/main.py::pytest_cmdline_main",
+        "start_lineno": "src/_pytest/main.py::288",
+        "end": "src/_pytest/logging.py::LoggingPlugin.pytest_runtest_setup",
+        "end_lineno": "src/_pytest/logging.py::697",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/main.py::288::pytest_cmdline_main",
+            "/testbed/src/_pytest/main.py::227::wrap_session",
+            "/testbed/src/_pytest/main.py::292::_main",
+            "/testbed/src/_pytest/main.py::309::pytest_runtestloop",
+            "/testbed/src/_pytest/runner.py::97::pytest_runtest_protocol",
+            "/testbed/src/_pytest/runner.py::105::runtestprotocol",
+            "/testbed/src/_pytest/runner.py::204::call_and_report",
+            "/testbed/src/_pytest/runner.py::232::call_runtest_hook",
+            "/testbed/src/_pytest/runner.py::283::from_call",
+            "/testbed/src/_pytest/logging.py::697::LoggingPlugin.pytest_runtest_setup"
+        ]
+    }
+]

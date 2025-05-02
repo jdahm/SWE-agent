@@ -1,0 +1,59 @@
+[
+    {
+        "start": "src/_pytest/config/__init__.py::Config._preparse",
+        "start_lineno": "src/_pytest/config/__init__.py::826",
+        "end": "src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_Call_35",
+        "end_lineno": "src/_pytest/assertion/rewrite.py::967",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/config/__init__.py::826::Config._preparse",
+            "/testbed/src/_pytest/config/__init__.py::479::PytestPluginManager.consider_preparse",
+            "/testbed/src/_pytest/config/__init__.py::498::PytestPluginManager.consider_pluginarg",
+            "/testbed/src/_pytest/config/__init__.py::537::PytestPluginManager.import_plugin",
+            "/testbed/src/_pytest/assertion/rewrite.py::84::AssertionRewritingHook.find_module",
+            "/testbed/src/_pytest/assertion/rewrite.py::374::_rewrite_test",
+            "/testbed/src/_pytest/assertion/rewrite.py::466::rewrite_asserts",
+            "/testbed/src/_pytest/assertion/rewrite.py::665::AssertionRewriter.run",
+            "/testbed/src/_pytest/assertion/rewrite.py::814::AssertionRewriter.visit_Assert",
+            "/testbed/src/_pytest/assertion/rewrite.py::967::AssertionRewriter.visit_Call_35"
+        ]
+    },
+    {
+        "start": "src/_pytest/config/__init__.py::PytestPluginManager.consider_preparse",
+        "start_lineno": "src/_pytest/config/__init__.py::479",
+        "end": "src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_Call_35",
+        "end_lineno": "src/_pytest/assertion/rewrite.py::967",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/config/__init__.py::479::PytestPluginManager.consider_preparse",
+            "/testbed/src/_pytest/config/__init__.py::498::PytestPluginManager.consider_pluginarg",
+            "/testbed/src/_pytest/config/__init__.py::537::PytestPluginManager.import_plugin",
+            "/testbed/src/_pytest/assertion/rewrite.py::84::AssertionRewritingHook.find_module",
+            "/testbed/src/_pytest/assertion/rewrite.py::374::_rewrite_test",
+            "/testbed/src/_pytest/assertion/rewrite.py::466::rewrite_asserts",
+            "/testbed/src/_pytest/assertion/rewrite.py::665::AssertionRewriter.run",
+            "/testbed/src/_pytest/assertion/rewrite.py::814::AssertionRewriter.visit_Assert",
+            "/testbed/src/_pytest/assertion/rewrite.py::1048::AssertionRewriter.visit_Compare",
+            "/testbed/src/_pytest/assertion/rewrite.py::967::AssertionRewriter.visit_Call_35"
+        ]
+    },
+    {
+        "start": "src/_pytest/python.py::Module._inject_setup_module_fixture",
+        "start_lineno": "src/_pytest/python.py::453",
+        "end": "src/_pytest/assertion/rewrite.py::AssertionRewriter.visit_Call_35",
+        "end_lineno": "src/_pytest/assertion/rewrite.py::967",
+        "length": 9,
+        "path": [
+            "/testbed/src/_pytest/python.py::453::Module._inject_setup_module_fixture",
+            "/testbed/src/_pytest/python.py::259::Module.obj",
+            "/testbed/src/_pytest/python.py::444::Module._getobj",
+            "/testbed/src/_pytest/python.py::508::Module._importtestmodule",
+            "/testbed/src/_pytest/assertion/rewrite.py::84::AssertionRewritingHook.find_module",
+            "/testbed/src/_pytest/assertion/rewrite.py::374::_rewrite_test",
+            "/testbed/src/_pytest/assertion/rewrite.py::466::rewrite_asserts",
+            "/testbed/src/_pytest/assertion/rewrite.py::665::AssertionRewriter.run",
+            "/testbed/src/_pytest/assertion/rewrite.py::814::AssertionRewriter.visit_Assert",
+            "/testbed/src/_pytest/assertion/rewrite.py::967::AssertionRewriter.visit_Call_35"
+        ]
+    }
+]

@@ -112,7 +112,9 @@ def get_trace_length_backwards(view_sequence, ground_truth_calls):
     # consecutive sequence of file views that rabbit hole along
     # the error trace
     print(view_sequence)
+    longest_trace = []
     for idx in range(len(ground_truth_calls)-1, -1, -1):
+        current_trace = []
         match_ct = 0
         to_find_idx = idx # Set starting ground truth call to backtrack from
         # print(f"RESET at {ground_truth_calls[to_find_idx]}")
@@ -126,6 +128,7 @@ def get_trace_length_backwards(view_sequence, ground_truth_calls):
                 # print(f"+++ {view_range} {ground_truth_calls[to_find_idx]}")
                 match = True
                 match_ct += 1
+                current_trace = [ground_truth_calls[to_find_idx]] + current_trace
                 # Set the next file, linerange to find
                 to_find_idx -= 1
                 # Move to the next file call to find
@@ -144,6 +147,8 @@ def get_trace_length_backwards(view_sequence, ground_truth_calls):
                     # to_find_idx, but maybe its later in the view sequence.
                     if match_ct > max_match_ct:
                         max_match_ct = match_ct
+                        longest_trace = current_trace
+                    current_trace = []
                     match_ct = 0
                     to_find_idx = idx
             # Break out of looping through the view range if reach end of ground truth
@@ -152,15 +157,18 @@ def get_trace_length_backwards(view_sequence, ground_truth_calls):
         # Save match count if its the best, good if we never exited from the if not match
         if match_ct > max_match_ct:
             max_match_ct = match_ct
-    return max_match_ct
+            longest_trace = current_trace
+    return max_match_ct, longest_trace
 
 def get_trace_length_forwards(view_sequence, ground_truth_calls):
     max_match_ct = 0
     # Backtrack through ground truth calls and find longest
     # consecutive sequence of file views that rabbit hole along
     # the error trace
+    longest_trace = []
     print(ground_truth_calls)
     for idx in range(0, len(ground_truth_calls)):
+        current_trace = []
         match_ct = 0
         to_find_idx = idx # Set starting ground truth call to track from
         # print(f"RESET at {ground_truth_calls[to_find_idx]}")
@@ -175,6 +183,7 @@ def get_trace_length_forwards(view_sequence, ground_truth_calls):
                 # print(f"+++ {view_range} {ground_truth_calls[to_find_idx]}")
                 match = True
                 match_ct += 1
+                current_trace.append(ground_truth_calls[to_find_idx])
                 # Set the next file, linerange to find
                 to_find_idx += 1
                 # Move to the next file call to find
@@ -193,6 +202,8 @@ def get_trace_length_forwards(view_sequence, ground_truth_calls):
                     # to_find_idx, but maybe its later in the view sequence.
                     if match_ct > max_match_ct:
                         max_match_ct = match_ct
+                        longest_trace = current_trace
+                    current_trace = []
                     match_ct = 0
                     to_find_idx = idx
             # Break out of looping through the view range if reach end of ground truth
@@ -200,8 +211,9 @@ def get_trace_length_forwards(view_sequence, ground_truth_calls):
                 break
         # Save match count if its the best, good if we never exited from the if not match
         if match_ct > max_match_ct:
+            longest_trace = current_trace
             max_match_ct = match_ct
-    return max_match_ct
+    return max_match_ct, longest_trace
 
 def clean_ground_truth_calls(label):
     ground_truth_calls = label["code"].strip().split("\n")
@@ -253,8 +265,8 @@ def main() -> None:
                 # print(f'######## {label["id"]} ########')
                 # print(f"model views: {view_sequence}\n")
                 # print(f"actual call trace: {ground_truth_calls}\n")
-                match_ct_back = get_trace_length_backwards(view_sequence, ground_truth_calls)
-                match_ct_forward = get_trace_length_forwards(view_sequence, ground_truth_calls)
+                match_ct_back, longest_back_trace = get_trace_length_backwards(view_sequence, ground_truth_calls)
+                match_ct_forward, longest_forward_trace = get_trace_length_forwards(view_sequence, ground_truth_calls)
                 print(f"Id: {label["id"]} Backward Match: {match_ct_back} Forward Match: {match_ct_forward}")
                 results[-1]["recall_backward"] = match_ct_back / len(ground_truth_calls)
                 results[-1]["recall_forward"] = match_ct_forward / len(ground_truth_calls)
@@ -265,6 +277,7 @@ def main() -> None:
     print(correct_no_trace)
     print(f'{len(results)} total - backward: {sum(i["recall_backward"] for i in results) / len(results)}')
     print(f'{len(results)} total - forward: {sum(i["recall_forward"] for i in results) / len(results)}')
+    print(f'total: {sum(i["recall_forward"] for i in results) / len(results) + sum(i["recall_backward"] for i in results) / len(results)}')
     print(f'Accuracy on tracing instances: {sum(i["resolved"] for i in results)} / {len(results)} \
         = {sum(i["resolved"] for i in results) / len(results)}')
 if __name__ == "__main__":

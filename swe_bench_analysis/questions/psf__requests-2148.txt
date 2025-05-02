@@ -1,0 +1,1 @@
+{"start_fn": "requests/models.py::Response.content", "text": "What inner generator function within the iter_content method handles streaming response data in chunks?"}

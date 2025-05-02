@@ -1,0 +1,1 @@
+{"start_fn": "sphinx/application.py::Sphinx.__init__", "text": "What function configures Sphinx to use MathJax for rendering mathematical expressions in HTML output?"}

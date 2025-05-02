@@ -1,0 +1,1 @@
+{"start_fn": "seaborn/axisgrid.py::pairplot", "text": "What method applies a univariate plotting function (like histplot or kdeplot) to the diagonal subplots of a pairplot grid?"}

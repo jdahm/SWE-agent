@@ -1,0 +1,14 @@
+[
+    {
+        "start": "seaborn/_core/plot.py::Plot._plot",
+        "start_lineno": "seaborn/_core/plot.py::823",
+        "end": "seaborn/_core/scales.py::Continuous._setup",
+        "end_lineno": "seaborn/_core/scales.py::322",
+        "length": 2,
+        "path": [
+            "/testbed/seaborn/_core/plot.py::823::Plot._plot",
+            "/testbed/seaborn/_core/plot.py::1171::Plotter._setup_scales",
+            "/testbed/seaborn/_core/scales.py::322::Continuous._setup"
+        ]
+    }
+]

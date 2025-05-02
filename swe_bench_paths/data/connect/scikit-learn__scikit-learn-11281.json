@@ -1,0 +1,12 @@
+[
+    {
+        "start": "sklearn/mixture/base.py::GaussianMixture.fit",
+        "start_lineno": "sklearn/mixture/base.py::172",
+        "end": "sklearn/mixture/base.py::GaussianMixture.fit",
+        "end_lineno": "sklearn/mixture/base.py::172",
+        "length": 0,
+        "path": [
+            "/testbed/sklearn/mixture/base.py::172::GaussianMixture.fit"
+        ]
+    }
+]

@@ -1,0 +1,1 @@
+{"start_fn": "xarray/core/dataarray.py::DataArray.to_unstacked_dataset", "text": "What method converts a DataArray with a stacked coordinate (represented by a MultiIndex) back into a Dataset?"}

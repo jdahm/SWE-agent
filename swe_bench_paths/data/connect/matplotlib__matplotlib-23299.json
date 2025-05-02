@@ -1,0 +1,22 @@
+[
+    {
+        "start": "lib/matplotlib/__init__.py::rc_context",
+        "start_lineno": "lib/matplotlib/__init__.py::1057",
+        "end": "lib/matplotlib/__init__.py::rc_context",
+        "end_lineno": "lib/matplotlib/__init__.py::1057",
+        "length": 0,
+        "path": [
+            "/testbed/lib/matplotlib/__init__.py::1057::rc_context"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/__init__.py::rc_context",
+        "start_lineno": "lib/matplotlib/__init__.py::1096",
+        "end": "lib/matplotlib/__init__.py::rc_context",
+        "end_lineno": "lib/matplotlib/__init__.py::1096",
+        "length": 0,
+        "path": [
+            "/testbed/lib/matplotlib/__init__.py::1096::rc_context"
+        ]
+    }
+]

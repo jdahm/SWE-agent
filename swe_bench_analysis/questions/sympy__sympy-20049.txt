@@ -1,0 +1,1 @@
+{"start_fn": "sympy/physics/vector/point.py::Point.vel", "text": "What method retrieves the velocity vector of a Point object in a specified reference frame?"}

@@ -1,0 +1,1 @@
+{"start_fn": "astropy/wcs/wcs.py::WCS.wcs_pix2world", "text": "What function is a helper method that processes coordinate arrays, applies a transformation function to them, and returns the results in the appropriate shape?"}

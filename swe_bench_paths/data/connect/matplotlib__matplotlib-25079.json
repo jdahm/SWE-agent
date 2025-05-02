@@ -1,0 +1,13 @@
+[
+    {
+        "start": "lib/matplotlib/cm.py::QuadMesh.autoscale",
+        "start_lineno": "lib/matplotlib/cm.py::638",
+        "end": "lib/matplotlib/colors.py::LogNorm.autoscale",
+        "end_lineno": "lib/matplotlib/colors.py::1363",
+        "length": 1,
+        "path": [
+            "/testbed/lib/matplotlib/cm.py::638::QuadMesh.autoscale",
+            "/testbed/lib/matplotlib/colors.py::1363::LogNorm.autoscale"
+        ]
+    }
+]

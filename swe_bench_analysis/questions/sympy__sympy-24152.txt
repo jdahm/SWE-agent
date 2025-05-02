@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/expr.py::TensorProduct.expand", "text": "What method distributes tensor products across addition by applying the property that A \u2297 (B + C) = A \u2297 B + A \u2297 C?"}

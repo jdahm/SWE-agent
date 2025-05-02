@@ -1,0 +1,1 @@
+{"start_fn": "sympy/simplify/simplify.py::simplify", "text": "What method handles the simplification of integer exponentiation, particularly for fractional exponents?"}

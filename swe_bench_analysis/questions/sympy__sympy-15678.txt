@@ -1,0 +1,1 @@
+{"start_fn": "sympy/geometry/util.py::idiff", "text": "What function calculates the implicit derivative of an equation with respect to a variable?"}

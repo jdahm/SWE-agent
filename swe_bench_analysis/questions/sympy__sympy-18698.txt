@@ -1,0 +1,1 @@
+{"start_fn": "sympy/polys/polytools.py::sqf", "text": "What function is responsible for factoring symbolic expressions by breaking them down into their constituent factors?"}

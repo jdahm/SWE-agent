@@ -1,0 +1,1 @@
+{"start_fn": "sympy/utilities/iterables.py::partitions", "text": "What function generates all possible ways to express a positive integer n as a sum of positive integers?"}

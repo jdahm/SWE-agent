@@ -1,0 +1,1 @@
+{"start_fn": "sympy/printing/latex.py::latex", "text": "What method is responsible for converting an IntegerRing object to its LaTeX representation?"}

@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/_print_helpers.py::Mul.__str__", "text": "What helper function within a printing method handles the conversion of negative exponents in a multiplication expression?"}

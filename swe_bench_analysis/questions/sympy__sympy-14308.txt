@@ -1,0 +1,1 @@
+{"start_fn": "sympy/physics/vector/printing.py::vpprint", "text": "What method is responsible for creating a pretty-printed representation of vector expressions that depend on basis vectors?"}

@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/pipeline.py::Pipeline.fit_transform", "text": "What function is responsible for horizontally stacking (concatenating) the transformed data from multiple transformers into a single output array or matrix?"}

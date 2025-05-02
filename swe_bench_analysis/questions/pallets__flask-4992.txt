@@ -1,0 +1,1 @@
+{"start_fn": "src/flask/config.py::Config.from_file", "text": "What method loads configuration values from an external file using a provided loader function?"}

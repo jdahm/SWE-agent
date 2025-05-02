@@ -4,6 +4,7 @@ A script to parse SWE-agent trajectory files (.traj) and format them in a readab
 Also retrieves ground truth data from SWE-bench_Lite for the instance.
 """
 
+import anthropic
 import argparse
 import json
 import re
@@ -16,6 +17,7 @@ def get_args():
     parser.add_argument('-g', '--gold_patch', help="gold patches", default="../swe_bench_analysis/output.jsonl")
     parser.add_argument('-o','--output', help='output file name', default="output.jsonl")
     parser.add_argument('-l', '--labels', default="../swe_bench_paths/data/labelled_calls_fixed/")
+    parser.add_argument('-c', '--call_path_dir', default="../swe_bench_paths/data/labelled_calls_fixed/")
     return parser.parse_args()
 
 def has_ground_truth(file_path):
@@ -56,9 +58,9 @@ def parse_trajectory(traj_path: str) -> List[Dict[str, Any]]:
             "observation": step.get("observation", ""),
             "response": step.get("response", ""),
         }
-        # Only include steps that have at least an action or response
-        if formatted_step["action"] or formatted_step["response"]:
-            formatted_steps.append(formatted_step)
+        ## Only include steps that have at least an action or response
+        # if formatted_step["action"] or formatted_step["response"]:
+        formatted_steps.append(formatted_step)
 
     return formatted_steps
 
@@ -86,7 +88,7 @@ def get_view_sequence(formatted_steps):
     view_sequence = []
     view_dictionary = {}
     for step in formatted_steps:
-        action = step.get("action")
+        action = step.get("action", "")
         if "str_replace_editor view" in action and ".py" in action:
             # Example: str_replace_editor view /testbed/astropy/io/ascii/rst.py --view_range 59 66
             action_components = action.split()
@@ -226,7 +228,7 @@ def check_contain(file_line_range, file_line):
     filename2 = filename2.replace("\\", "/").replace("//", "/")
     filename1 = filename1.replace("\\", "/").replace("//", "/")
     # print(filename1, filename2)
-    return filename2.endswith(filename1) and (lineno >= lineno1 and lineno <= lineno2)
+    return filename2.endswith(filename1) and (lineno >= lineno1-3 and lineno <= lineno2+3)
 
 def dedup(call_path):
     """
@@ -267,7 +269,7 @@ def check_path_located(call_path_file, view_seq, call_def, context):
         for i, view in enumerate(view_seq):
             # If target fn is defined in this view and it has been called before, then increment the counter for both a path
             # and the target fn being found. Set seen_call since call could be seen in context.
-            if any([fn_call_name in call for call in call_def[view]["dfns"]]) and any([fn_call_name in call for call in seen_calls]):
+            if any([fn_call_name in call for call in call_def[view]["dfns"]]) and any([fn_call_name in call for call in seen_calls]) and len(call_def[view]["dfns"]) <= 3:
                 print("   A: Found call and def")
                 n_path_and_target_found += 1
                 seen_call = True
@@ -286,6 +288,7 @@ def check_path_located(call_path_file, view_seq, call_def, context):
             seen_calls.update(call_def[view]["calls"])
         if seen_call:
             n_paths_found += 1
+    print(n_paths_found, len(path_list))
     print("==========")
     # TODO: Try again with n_path_and_target_found
     return n_paths_found / len(path_list)
@@ -304,11 +307,16 @@ def main_locate_path():
             continue
         with open(traj_path, 'r') as f:
             traj_data = json.load(f)
-            context = traj_data["trajectory"][0]["messages"][1]["content"][0]["text"]
+            # print(traj_data["trajectory"][0]["messages"][1]["content"])
+            try:
+                context = traj_data["trajectory"][0]["messages"][1]["content"][0]["text"]
+            except TypeError:
+                context = traj_data["trajectory"][0]["messages"][1]["content"]
         # Parse trajectory
         formatted_steps = parse_trajectory(traj_path)
         # Get exploration results
         view_sequence, call_def = get_view_sequence(formatted_steps)
+        print(len(view_sequence))
         # Get recall
         results_file = os.path.join(args.labels, instance_id, f'results.jsonl')
         path_recall = check_path_located(results_file, view_sequence, call_def, context)
@@ -319,6 +327,10 @@ def main_locate_path():
     print(f"Avg Path Recall ({len(predictions)}): {sum([v["path_recall"] for k, v in predictions.items()]) / len(predictions)}")
 
 def main_patch_recall() -> None:
+    """
+    args.gold_patch is output.jsonl here
+    args.directory is generation directory
+    """
     args = get_args()
     ### Pull trace instances to analyze as well
     trace_ids = set()
@@ -333,8 +345,6 @@ def main_patch_recall() -> None:
     subfolders = sorted(os.listdir(args.directory))
     predictions = {}
     ### Get dictionary of model's explored files for every instance
-    with open(args.report, "r") as f:
-        sb_report = json.load(f)
     with open(args.gold_patch, "r") as f:
         gold_patches = json.load(f)
     for instance_id in subfolders:
@@ -356,5 +366,180 @@ def main_patch_recall() -> None:
     print(f"Total Instances with Trace:", len([instance for instance in predictions if instance in trace_ids]))
     print(f'Trace Recall: {sum([res["recall"] for instance, res in predictions.items() if instance in trace_ids]) / len([instance for instance in predictions if instance in trace_ids])}')
 
+### Check function connecting
+import networkx as nx
+# from swe_bench_rabbit.eval import make_graph
+from extract import clean_call_path
+
+def eval_connect(graph, view_sequence, gold_dict):
+    start_fn_found = False
+    end_fn_found = False
+    start_fn_node = ""
+    end_fn_node = ""
+    for node in view_sequence:
+        if check_contain(file_line_range=node, file_line=gold_dict["start_lineno"]) and not start_fn_found:
+            start_fn_found = True
+            start_fn_node = node
+        if check_contain(file_line_range=node, file_line=gold_dict["end_lineno"]) and not end_fn_found:
+            end_fn_found = True
+            end_fn_node = node
+    print("=======")
+    print("\n", view_sequence)
+    print("\n", start_fn_found)
+    print("\n", end_fn_found)
+    if start_fn_found and end_fn_found:
+        print("\n", nx.has_path(graph, start_fn_node, end_fn_node))
+    return start_fn_found and end_fn_found and nx.has_path(graph, start_fn_node, end_fn_node)
+
+def check_for_edge(calls_in_one, defs_in_one, defs_in_other, i, j):
+    common_functions = calls_in_one.intersection(defs_in_other)
+    if i == j:
+        return len(common_functions) > 0
+    else:
+        common_functions = common_functions.difference(defs_in_one)
+        return len(common_functions) > 0
+
+def make_graph(view_sequence, view_dictionary, tolerance=2):
+    # TODO: Alternative to full graph is look for a view that contains target at end and if found
+    # see if can draw any edges ignoring tolerance
+    G = nx.DiGraph()
+    n = len(view_sequence)
+
+    # Add nodes for each code block (using their index as identifier)
+    G.add_nodes_from(view_sequence)
+    # Iterate through pairs of blocks (v, u) where u comes after v
+    for i, view_one in enumerate(view_sequence):  # Index of the potential calling block (earlier)
+        calls_in_v = set(view_dictionary[view_one].get('calls', []))
+        defs_in_v = set(view_dictionary[view_one].get('dfns', []))
+        # Use sets for efficient intersection checking
+        for j, view_two in enumerate(view_sequence):
+            calls_in_u = set(view_dictionary[view_two].get('calls', []))
+            defs_in_u = set(view_dictionary[view_two].get('dfns', []))
+            if check_for_edge(calls_in_v, defs_in_v, defs_in_u, i, j):
+                G.add_edge(view_one, view_two)
+            if i != j:
+                # No need to check both ways if they are same index
+                if check_for_edge(calls_in_u, defs_in_u, defs_in_v, i, j):
+                    G.add_edge(view_two, view_one)
+    return G
+
+def found_connect(view_dictionary, gold_path):
+    viewed_defs = set()
+    for v in view_dictionary.values():
+        viewed_defs.update(v["dfns"])
+    for call in clean_call_path(gold_path):
+        if call.split("::")[-1].split(".")[-1] not in viewed_defs:
+            return False
+    return True
+
+def main_connect():
+    args = get_args()
+    subfolders = sorted(os.listdir(args.directory))
+    predictions = {}
+    for instance_id in subfolders:
+        print(instance_id)
+        traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
+        if not os.path.isfile(traj_path):
+            continue
+        label_path = os.path.join(args.labels, f"{instance_id}.json")
+        if not os.path.isfile(label_path):
+            continue
+        with open(label_path, "r") as f:
+            labels = json.load(f)
+            gold_dict = labels[0]
+        formatted_steps = parse_trajectory(traj_path)
+        view_sequence, view_dictionary = get_view_sequence(formatted_steps)
+        graph = make_graph(view_sequence, view_dictionary)
+        # Count as found if 1) any path was found or 2) the ground truth path can be validated as all appearing in views
+        found = eval_connect(graph, view_sequence, gold_dict) 
+        for i in range(len(labels)):
+            if labels[i]["start"] == gold_dict["start"] and labels[i]["end"] == gold_dict["end"]:
+                found = found or found_connect(view_dictionary, labels[i]["path"]) # TODO: Go through all paths for same fn set
+        predictions[instance_id] = found
+        if predictions[instance_id] != 1:
+            print(instance_id)
+    print(sum([v for k, v in predictions.items()]) / len(predictions))
+
+### Check finding target function
+def check_trajectory(traj_path, gold_answer):
+    formatted_steps = parse_trajectory(traj_path)
+    try:
+        print("\t", gold_answer)
+        print("\t", formatted_steps[-2]["response"])
+        print("\t", gold_answer.split("::")[-1].split(".")[-1] in formatted_steps[-2]["response"])
+        return gold_answer.split("::")[-1].split(".")[-1] in formatted_steps[-2]["response"]
+    except IndexError:
+        return None
+
+def verify(client, gold, traj_path):
+    formatted_steps = parse_trajectory(traj_path)
+    if len(formatted_steps) < 2:
+        return None
+    response = formatted_steps[-2]["response"]
+    message = client.messages.create(
+        model="claude-3-7-sonnet-20250219",
+        temperature=0.0,
+        max_tokens=2048,
+        system="You are an assistant.",
+        messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": f"Your task is to grade whether an LLM identified the right code function based on a description. The correct answer is {gold}. The response was {response}. Respond with yes or no only."
+                            }
+                        ]
+                    }
+                ]
+    )  
+    output = message.content[0].text
+    # print(response, gold, output)
+    return "yes" in output.lower()
+
+def main_find():
+    args = get_args()
+    subfolders = sorted(os.listdir(args.directory))
+    client = anthropic.Anthropic()
+    predictions = {}
+    for instance_id in subfolders:
+        print(instance_id)
+        traj_path = os.path.join(args.directory, instance_id, f"{instance_id}_traj.md")
+        if not os.path.isfile(traj_path):
+            continue
+        label_path = os.path.join(args.labels, f"{instance_id}.json")
+        if not os.path.isfile(label_path):
+            continue
+        with open(label_path, "r") as f:
+            labels = json.load(f)
+            gold_answer = labels[0]["end"]
+        # Eval
+        result = {"formatted": False, "solved": False}
+        with open(traj_path, "r") as f:
+            output = f.read()
+            response = re.findall(r"<output>(.*?)</output>", output, re.DOTALL)
+            if len(response) > 0:
+                response[0] = response[0].strip()
+                result["formatted"] = True
+                if gold_answer.endswith(response[0]):
+                    result["solved"] = 1
+                else:
+                    print(f"\tWrong: {instance_id} for {gold_answer} and {response[0]}")
+            else:
+                print(f"\tBad format: {instance_id}, running string comparison anywhere in second-to-last message")
+                result["solved"] = verify(client, gold_answer, os.path.join(args.directory, instance_id, f"{instance_id}.traj")) # check_trajectory(os.path.join(args.directory, instance_id, f"{instance_id}.traj"), gold_answer)
+                if not result["solved"]:
+                    print(f"\tWrong: {instance_id}, verify failed")
+                if result["solved"] is None:
+                    print("\tError in trajectory:", instance_id)
+                    continue # Do not save then
+            predictions[instance_id] = result
+                
+    print(f'Solved: {sum([v["solved"] for k, v in predictions.items()])} / {len(predictions)}')
+    print(f'Format: {sum([v["formatted"] for k, v in predictions.items()])} / {len(predictions)}')
+
+
 if __name__ == "__main__":
-    main_locate_path()
+    # main_locate_path()
+    # main_find()
+    main_patch_recall()

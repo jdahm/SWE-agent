@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/model_selection/_search.py::GridSearchCV.fit", "text": "What method validates input data and parameters before model fitting begins?"}

@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/calibration.py::CalibratedClassifierCV.predict", "text": "What method is used to calibrate classifier probabilities by applying isotonic regression?"}

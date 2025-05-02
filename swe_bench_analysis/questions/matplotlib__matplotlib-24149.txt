@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/__init__.py::inner", "text": "What function is responsible for handling unit conversions for dimensional values like width and height in bar plots?"}

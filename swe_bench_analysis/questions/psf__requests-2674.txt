@@ -1,0 +1,1 @@
+{"start_fn": "requests/api.py::get", "text": "What method is responsible for the actual HTTP communication, taking a prepared request and sending it to the server using the underlying HTTP library?"}

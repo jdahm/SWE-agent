@@ -1,0 +1,14 @@
+[
+    {
+        "start": "sympy/parsing/mathematica.py::parse_mathematica",
+        "start_lineno": "sympy/parsing/mathematica.py::31",
+        "end": "sympy/parsing/mathematica.py::MathematicaParser._from_mathematica_to_tokens",
+        "end_lineno": "sympy/parsing/mathematica.py::622",
+        "length": 2,
+        "path": [
+            "/testbed/sympy/parsing/mathematica.py::31::parse_mathematica",
+            "/testbed/sympy/parsing/mathematica.py::533::MathematicaParser.parse",
+            "/testbed/sympy/parsing/mathematica.py::622::MathematicaParser._from_mathematica_to_tokens"
+        ]
+    }
+]

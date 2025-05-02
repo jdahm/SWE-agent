@@ -7,22 +7,27 @@ agent:
   type: default
   templates:
     system_template: |-
-      You are a helpful assistant that can interact with a computer to solve tasks.
+      You are a helpful assistant that can interact with a computer to analyze code.
     instance_template: |-
       <uploaded_files>
       {{working_dir}}
       </uploaded_files>
-      I've uploaded a python code repository in the directory {{working_dir}}. Consider the following PR description:
+      I've uploaded a python code repository in the directory {{working_dir}}.
 
-      <pr_description>
-      {{problem_statement}}
-      </pr_description>
+      <start_function>
+      {{start_fn}}
+      </start_function>
 
-      Can you help me identify the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
-      I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to think about modifying the testing logic or any of the tests in any way!
-      Your task is to search through the non-tests files in the {{working_dir}} directory to identify at least one edit such that the <pr_description> is satisfied.
-      In order to understand the code, you should make sure to read all files and directories that are relevant to the <pr_description>.
-      DO NOT MAKE ANY EDITS. Once you have identified the files that need editing, submit immediately.
+      <end_function>
+      {{end_fn}}
+      </end_function>
+
+      Can you search through the repository to help me find a call path from <start_function> to <end_function>?
+      Follow these steps to resolve the issue:
+      1. As a first step, it might be a good idea to find and read code relevant to <start_function> and <end_function>
+      2. View <start_function> and step through its function calls until you reach <end_function> or cannot explore anymore
+      Your thinking should be thorough and so it's fine if it's very long.
+      Once you are done, write the call path if it exists and submit immediately.
     next_step_template: |-
       OBSERVATION:
       {{observation}}
@@ -49,7 +54,7 @@ agent:
     name: anthropic/claude-3-7-sonnet-20250219
     api_key: $ANTHROPIC_API_KEY
     per_instance_cost_limit: 5
-    per_instance_call_limit: 150
+    per_instance_call_limit: 50
     total_cost_limit: 1200.0
     temperature: 0.0
     delay: 0.0

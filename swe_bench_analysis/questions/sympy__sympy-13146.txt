@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/evalf.py::Add.evalf", "text": "What function handles the numerical evaluation of multiplication expressions with a specified precision?"}

@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/cm.py::QuadMesh.autoscale", "text": "What automatically sets the minimum and maximum values (vmin and vmax) based on the data array it receives, which is essential for properly scaling logarithmic color mappings in visualizations?"}

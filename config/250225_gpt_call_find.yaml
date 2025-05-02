@@ -1,0 +1,50 @@
+# This template is heavily inspired by anthropic and openhands
+# For running on lite:
+# sweagent run-batch --num_workers=20 --instances.type=swe_bench --instances.subset=lite --instances.split=test --instances.shuffle=True --instances.evaluate=True --instances.deployment.docker_args='--memory=10g' --config config/250225_anthropic_filemap_simple_review.yaml
+# For running on test:
+
+agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a python code repository in the directory {{working_dir}}.
+
+      I have a script calling {{start_fn}}. In the subsequent call stack, {{question}}
+      Your task is to find the name of the function that is responsible for the specified behavior.
+      Follow these steps to solve the task:
+      1. As a first step, it might be a good idea to explore and understand the functions called as a result of {{start_fn}}. 
+      2. Once you have found the function, write its name in <output> tags.
+      The target function may be many levels down, so your thinking should be thorough and it's fine if it's very long.
+      When you are done, submit immediately.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work on this issue. If you are certain that you have read all relevant files and identified the issue, run the submit command again to confirm.
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 0
+    per_instance_call_limit: 50
+    total_cost_limit: 0
+    temperature: 0.0
+    delay: 0.0

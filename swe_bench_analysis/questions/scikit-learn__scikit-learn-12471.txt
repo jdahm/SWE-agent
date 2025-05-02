@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/preprocessing/_encoders.py::OneHotEncoder.transform", "text": "What function converts categorical input data into integer indices and creates a mask for valid values?"}

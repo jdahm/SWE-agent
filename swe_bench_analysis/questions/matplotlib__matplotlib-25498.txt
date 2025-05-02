@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/colorbar.py::Colorbar._process_values", "text": "What method calculates and sets the boundaries and values for a colorbar based on the current normalization and colormap?"}

@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/pyplot.py::subplots", "text": "What method initializes a matplotlib object with specified properties like size, resolution, colors, and layout settings?"}

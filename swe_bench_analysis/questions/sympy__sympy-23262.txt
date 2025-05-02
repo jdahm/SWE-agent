@@ -1,0 +1,1 @@
+{"start_fn": "sympy/utilities/lambdify.py::lambdify", "text": "What function is responsible for converting SymPy expressions and non-SymPy types (like Python lists and tuples) into string representations that can be used in the generated lambda function?"}

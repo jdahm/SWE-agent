@@ -1,0 +1,56 @@
+[
+    {
+        "start": "requests/sessions.py::Session.post",
+        "start_lineno": "requests/sessions.py::427",
+        "end": "requests/sessions.py::Session.resolve_redirects",
+        "end_lineno": "requests/sessions.py::84",
+        "length": 4,
+        "path": [
+            "/testbed/requests/sessions.py::427::Session.post",
+            "/testbed/requests/sessions.py::301::Session.request",
+            "/testbed/requests/sessions.py::466::Session.send",
+            "/testbed/requests/sessions.py::84::Session.resolve_redirects",
+            "/testbed/requests/sessions.py::84::Session.resolve_redirects"
+        ]
+    },
+    {
+        "start": "requests/sessions.py::Session.post",
+        "start_lineno": "requests/sessions.py::427",
+        "end": "requests/sessions.py::Session.resolve_redirects",
+        "end_lineno": "requests/sessions.py::84",
+        "length": 4,
+        "path": [
+            "/testbed/requests/sessions.py::427::Session.post",
+            "/testbed/requests/sessions.py::301::Session.request",
+            "/testbed/requests/sessions.py::466::Session.send",
+            "/testbed/requests/sessions.py::184::Session.resolve_redirects",
+            "/testbed/requests/sessions.py::84::Session.resolve_redirects"
+        ]
+    },
+    {
+        "start": "requests/sessions.py::Session.post",
+        "start_lineno": "requests/sessions.py::427",
+        "end": "requests/sessions.py::Session.resolve_redirects",
+        "end_lineno": "requests/sessions.py::84",
+        "length": 3,
+        "path": [
+            "/testbed/requests/sessions.py::427::Session.post",
+            "/testbed/requests/sessions.py::301::Session.request",
+            "/testbed/requests/sessions.py::466::Session.send",
+            "/testbed/requests/sessions.py::84::Session.resolve_redirects"
+        ]
+    },
+    {
+        "start": "requests/sessions.py::Session.post",
+        "start_lineno": "requests/sessions.py::427",
+        "end": "requests/sessions.py::Session.resolve_redirects",
+        "end_lineno": "requests/sessions.py::184",
+        "length": 3,
+        "path": [
+            "/testbed/requests/sessions.py::427::Session.post",
+            "/testbed/requests/sessions.py::301::Session.request",
+            "/testbed/requests/sessions.py::466::Session.send",
+            "/testbed/requests/sessions.py::184::Session.resolve_redirects"
+        ]
+    }
+]

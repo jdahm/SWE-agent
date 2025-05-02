@@ -1,0 +1,1 @@
+{"start_fn": "sympy/matrices/expressions/matexpr.py::BlockMatrix.__getitem__", "text": "What method is responsible for translating global matrix indices (i, j) into local indices within the appropriate submatrix of a block matrix?"}

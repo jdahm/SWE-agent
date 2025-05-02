@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/expr.py::acos.simplify", "text": "What function performs a series of trigonometric transformations to simplify expressions containing trigonometric functions?"}

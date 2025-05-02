@@ -1,0 +1,1 @@
+{"start_fn": "sympy/printing/printer.py::_PrintFunction.__call__", "text": "What function is responsible for creating a visually appealing representation of mathematical roots (like square roots, cube roots, etc.) in a pretty printing system?"}

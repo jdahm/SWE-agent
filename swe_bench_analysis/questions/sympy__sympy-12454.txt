@@ -1,0 +1,1 @@
+{"start_fn": "sympy/matrices/matrices.py::MutableDenseMatrix.is_upper", "text": "What property checks whether a matrix is upper triangular by verifying that all elements below the main diagonal are zero?"}

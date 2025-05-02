@@ -1,0 +1,14 @@
+[
+    {
+        "start": "sklearn/preprocessing/_encoders.py::OneHotEncoder.transform",
+        "start_lineno": "sklearn/preprocessing/_encoders.py::585",
+        "end": "sklearn/preprocessing/_encoders.py::OneHotEncoder._transform",
+        "end_lineno": "sklearn/preprocessing/_encoders.py::91",
+        "length": 2,
+        "path": [
+            "/testbed/sklearn/preprocessing/_encoders.py::585::OneHotEncoder.transform",
+            "/testbed/sklearn/preprocessing/_encoders.py::555::OneHotEncoder._transform_new",
+            "/testbed/sklearn/preprocessing/_encoders.py::91::OneHotEncoder._transform"
+        ]
+    }
+]

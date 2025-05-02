@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/decorators.py::MutableDenseMatrix.binary_op_wrapper", "text": "What method implements the matrix multiplication operator (@) in Python by delegating to the `__mul__` method?"}

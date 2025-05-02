@@ -1,0 +1,1 @@
+{"start_fn": "sympy/printing/latex.py::latex", "text": "What method is responsible for rendering mathematical functions into proper LaTeX notation?"}

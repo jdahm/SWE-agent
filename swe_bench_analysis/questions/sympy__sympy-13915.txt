@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/singleton.py::SingletonRegistry.__getattr__", "text": "What function is responsible for collecting and combining terms with common bases during multiplication operations?"}

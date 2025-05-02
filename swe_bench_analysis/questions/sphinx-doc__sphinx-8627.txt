@@ -1,0 +1,1 @@
+{"start_fn": "sphinx/util/typing.py::stringify", "text": "What function is designed to convert Python type annotations into human-readable string representations for Python 3.7 and newer versions?"}

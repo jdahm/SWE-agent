@@ -1,0 +1,1 @@
+{"start_fn": "sympy/printing/pretty/pretty.py::pretty_print", "text": "What function is responsible for creating a visually appealing representation of mathematical product expressions (like \u03a0 notation) in SymPy?"}

@@ -1,0 +1,1 @@
+{"start_fn": "seaborn/_core/plot.py::Plot.plot", "text": "What method is responsible for applying polynomial regression to data within the plotting pipeline?"}

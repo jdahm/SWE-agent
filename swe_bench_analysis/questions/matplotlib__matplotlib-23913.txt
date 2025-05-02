@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/axes/_axes.py::AxesSubplot.legend", "text": "What function serves as a utility that returns either the explicitly provided parameter value (if not None) or falls back to the corresponding value from runtime configuration parameters?"}

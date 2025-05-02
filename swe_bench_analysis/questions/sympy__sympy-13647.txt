@@ -1,0 +1,1 @@
+{"start_fn": "sympy/matrices/common.py::MutableDenseMatrix.col_insert", "text": "What function determines the appropriate value for each position in the new matrix when inserting columns?"}

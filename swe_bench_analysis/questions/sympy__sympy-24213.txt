@@ -1,0 +1,1 @@
+{"start_fn": "sympy/physics/units/unitsystem.py::UnitSystem._collect_factor_and_dimension", "text": "What function recursively analyzes mathematical expressions containing physical quantities and extracts two components: the scale factor (numerical part) and the dimension (unit part)?"}

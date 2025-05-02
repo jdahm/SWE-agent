@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/preprocessing/label.py::LabelEncoder.transform", "text": "What method converts categorical labels into numerical indices based on the encoder's learned mapping?"}

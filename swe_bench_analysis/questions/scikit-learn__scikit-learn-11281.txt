@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/mixture/base.py::GaussianMixture.fit", "text": "What method implements the Expectation-Maximization (EM) algorithm to estimate the parameters of a Gaussian mixture model?"}

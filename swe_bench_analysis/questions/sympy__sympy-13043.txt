@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/basic.py::Add.__repr__", "text": "What function decomposes a power expression into a symbolic base and an integer exponent, which is crucial in the string representation of expressions?"}

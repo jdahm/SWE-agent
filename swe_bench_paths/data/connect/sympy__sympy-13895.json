@@ -1,0 +1,368 @@
+[
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::385",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::385::simplify",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/core/expr.py::1961::Add.normal",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::179::Integer.__rdiv__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::bottom_up",
+        "start_lineno": "sympy/simplify/simplify.py::1033",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/core/expr.py::1961::Pow.normal",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Pow.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::174::Pow.__div__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/power.py::258::Pow._eval_power",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::Pow._subs",
+        "start_lineno": "sympy/core/basic.py::925",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::925::Pow._subs",
+            "/testbed/sympy/core/basic.py::997::Pow.fallback",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::1671::Rational._eval_power",
+            "/testbed/sympy/core/expr.py::152::Integer.__pow__",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::147::Integer._pow",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/power.py::__new__",
+        "start_lineno": "sympy/core/power.py::187",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::1671::Rational._eval_power",
+            "/testbed/sympy/core/expr.py::152::Integer.__pow__",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::147::Integer._pow",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/expr.py::Integer._pow",
+        "start_lineno": "sympy/core/expr.py::147",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/expr.py::147::Integer._pow",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Pow.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::142::Pow.__rmul__",
+            "/testbed/sympy/core/operations.py::28::__new__",
+            "/testbed/sympy/core/mul.py::97::flatten",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/decorators.py::Rational.binary_op_wrapper",
+        "start_lineno": "sympy/core/decorators.py::122",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/decorators.py::122::Rational.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::147::Rational._pow",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::1671::Rational._eval_power",
+            "/testbed/sympy/core/expr.py::152::Integer.__pow__",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::147::Integer._pow",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/decorators.py::__sympifyit_wrapper",
+        "start_lineno": "sympy/core/decorators.py::84",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Rational.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::147::Rational._pow",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::1671::Rational._eval_power",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::174::Mul.__div__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/powsimp.py::powsimp",
+        "start_lineno": "sympy/simplify/powsimp.py::17",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/simplify/powsimp.py::104::recurse",
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/simplify/powsimp.py::104::recurse",
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::179::Integer.__rdiv__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/powsimp.py::recurse",
+        "start_lineno": "sympy/simplify/powsimp.py::104",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/powsimp.py::104::recurse",
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/simplify/powsimp.py::104::recurse",
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/functions/elementary/miscellaneous.py::181::root",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::179::Integer.__rdiv__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/powsimp.py::powsimp",
+        "start_lineno": "sympy/simplify/powsimp.py::17",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/simplify/powsimp.py::104::recurse",
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/simplify/powsimp.py::104::recurse",
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/simplify/powsimp.py::104::recurse",
+            "/testbed/sympy/simplify/powsimp.py::17::powsimp",
+            "/testbed/sympy/functions/elementary/miscellaneous.py::181::root",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::Mul._subs",
+        "start_lineno": "sympy/core/basic.py::925",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::925::Mul._subs",
+            "/testbed/sympy/core/basic.py::997::Mul.fallback",
+            "/testbed/sympy/core/basic.py::925::Add._subs",
+            "/testbed/sympy/core/basic.py::997::Add.fallback",
+            "/testbed/sympy/core/basic.py::925::Mul._subs",
+            "/testbed/sympy/core/basic.py::997::Mul.fallback",
+            "/testbed/sympy/core/basic.py::925::Pow._subs",
+            "/testbed/sympy/core/basic.py::997::Pow.fallback",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::Add._subs",
+        "start_lineno": "sympy/core/basic.py::925",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::925::Add._subs",
+            "/testbed/sympy/core/basic.py::997::Add.fallback",
+            "/testbed/sympy/core/basic.py::925::Mul._subs",
+            "/testbed/sympy/core/basic.py::997::Mul.fallback",
+            "/testbed/sympy/core/basic.py::925::Pow._subs",
+            "/testbed/sympy/core/basic.py::997::Pow.fallback",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::Pow.fallback",
+        "start_lineno": "sympy/core/basic.py::997",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/core/basic.py::997::Pow.fallback",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Pow.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::142::Pow.__rmul__",
+            "/testbed/sympy/core/operations.py::28::__new__",
+            "/testbed/sympy/core/mul.py::97::flatten",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::385",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::385::simplify",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/core/expr.py::1961::Mul.normal",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::179::Integer.__rdiv__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/polys/polytools.py::cancel",
+        "start_lineno": "sympy/polys/polytools.py::6517",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 9,
+        "path": [
+            "/testbed/sympy/polys/polytools.py::6517::cancel",
+            "/testbed/sympy/polys/polytools.py::4307::parallel_poly_from_expr",
+            "/testbed/sympy/polys/polytools.py::4314::_parallel_poly_from_expr",
+            "/testbed/sympy/core/expr.py::3052::Mul.expand",
+            "/testbed/sympy/core/expr.py::3022::_expand_hint",
+            "/testbed/sympy/core/mul.py::848::Mul._eval_expand_mul",
+            "/testbed/sympy/core/operations.py::28::__new__",
+            "/testbed/sympy/core/mul.py::97::flatten",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::385",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 8,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::385::simplify",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/core/expr.py::1961::Mul.normal",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::179::Integer.__rdiv__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::385",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 7,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::385::simplify",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/core/expr.py::1961::Mul.normal",
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Integer.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::179::Integer.__rdiv__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/simplify/simplify.py::simplify",
+        "start_lineno": "sympy/simplify/simplify.py::385",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 6,
+        "path": [
+            "/testbed/sympy/simplify/simplify.py::385::simplify",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/simplify/simplify.py::1033::bottom_up",
+            "/testbed/sympy/core/expr.py::1961::Pow.normal",
+            "/testbed/sympy/core/power.py::1163::Pow.as_numer_denom",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/basic.py::Mul.subs",
+        "start_lineno": "sympy/core/basic.py::727",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 6,
+        "path": [
+            "/testbed/sympy/core/basic.py::727::Mul.subs",
+            "/testbed/sympy/core/basic.py::925::Mul._subs",
+            "/testbed/sympy/core/basic.py::997::Mul.fallback",
+            "/testbed/sympy/core/basic.py::925::Pow._subs",
+            "/testbed/sympy/core/basic.py::997::Pow.fallback",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    },
+    {
+        "start": "sympy/core/decorators.py::__sympifyit_wrapper",
+        "start_lineno": "sympy/core/decorators.py::84",
+        "end": "sympy/core/numbers.py::Integer._eval_power",
+        "end_lineno": "sympy/core/numbers.py::2182",
+        "length": 4,
+        "path": [
+            "/testbed/sympy/core/decorators.py::84::__sympifyit_wrapper",
+            "/testbed/sympy/core/decorators.py::122::Mul.binary_op_wrapper",
+            "/testbed/sympy/core/expr.py::174::Mul.__div__",
+            "/testbed/sympy/core/power.py::187::__new__",
+            "/testbed/sympy/core/numbers.py::2182::Integer._eval_power"
+        ]
+    }
+]

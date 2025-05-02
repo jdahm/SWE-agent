@@ -1,0 +1,1 @@
+{"start_fn": "sympy/polys/factortools.py::dup_zz_mignotte_bound", "text": "What function calculates the Mignotte bound for univariate polynomials in Z[x], which provides an upper bound on the size of coefficients in any factor of a polynomial?"}

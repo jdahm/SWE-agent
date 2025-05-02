@@ -1,0 +1,32 @@
+[
+    {
+        "start": "astropy/table/connect.py::TableWrite.__call__",
+        "start_lineno": "astropy/table/connect.py::127",
+        "end": "astropy/io/ascii/rst.py::RST.__init__",
+        "end_lineno": "astropy/io/ascii/rst.py::60",
+        "length": 6,
+        "path": [
+            "/testbed/astropy/table/connect.py::127::TableWrite.__call__",
+            "/testbed/astropy/io/registry/core.py::342::UnifiedIORegistry.write",
+            "/testbed/astropy/io/ascii/connect.py::22::io_write",
+            "/testbed/astropy/io/ascii/ui.py::921::write",
+            "/testbed/astropy/io/ascii/ui.py::864::get_writer",
+            "/testbed/astropy/io/ascii/core.py::1793::_get_writer",
+            "/testbed/astropy/io/ascii/rst.py::60::RST.__init__"
+        ]
+    },
+    {
+        "start": "astropy/table/connect.py::TableWrite.__call__",
+        "start_lineno": "astropy/table/connect.py::127",
+        "end": "astropy/io/ascii/rst.py::RST.write",
+        "end_lineno": "astropy/io/ascii/rst.py::63",
+        "length": 4,
+        "path": [
+            "/testbed/astropy/table/connect.py::127::TableWrite.__call__",
+            "/testbed/astropy/io/registry/core.py::342::UnifiedIORegistry.write",
+            "/testbed/astropy/io/ascii/connect.py::22::io_write",
+            "/testbed/astropy/io/ascii/ui.py::921::write",
+            "/testbed/astropy/io/ascii/rst.py::63::RST.write"
+        ]
+    }
+]

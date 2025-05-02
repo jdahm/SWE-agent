@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/utils/multiclass.py::unique_labels", "text": "What function determines whether a target array represents multilabel data (where each sample can have multiple labels) by checking if it's a 2D array with specific characteristics?"}

@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/decorators.py::im.binary_op_wrapper", "text": "What method is responsible for evaluating the absolute value (Abs) of an expression?"}

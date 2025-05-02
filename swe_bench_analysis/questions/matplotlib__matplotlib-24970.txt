@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/colors.py::ListedColormap.__call__", "text": "What method converts input data values (X) to RGBA colors based on a predefined list of colors?"}

@@ -1,0 +1,14 @@
+[
+    {
+        "start": "astropy/wcs/wcs.py::WCS.wcs_pix2world",
+        "start_lineno": "astropy/wcs/wcs.py::1349",
+        "end": "astropy/wcs/wcs.py::WCS._return_list_of_arrays",
+        "end_lineno": "astropy/wcs/wcs.py::1214",
+        "length": 2,
+        "path": [
+            "/testbed/astropy/wcs/wcs.py::1349::WCS.wcs_pix2world",
+            "/testbed/astropy/wcs/wcs.py::1208::WCS._array_converter",
+            "/testbed/astropy/wcs/wcs.py::1214::WCS._return_list_of_arrays"
+        ]
+    }
+]

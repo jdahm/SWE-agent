@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/basic.py::Add.atoms", "text": "What method returns a set of atomic components that make up an addition expression?"}

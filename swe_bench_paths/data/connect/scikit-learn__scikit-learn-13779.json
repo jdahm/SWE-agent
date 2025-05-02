@@ -1,0 +1,13 @@
+[
+    {
+        "start": "sklearn/ensemble/voting.py::VotingClassifier.fit",
+        "start_lineno": "sklearn/ensemble/voting.py::240",
+        "end": "sklearn/ensemble/voting.py::VotingClassifier.fit",
+        "end_lineno": "sklearn/ensemble/voting.py::63",
+        "length": 1,
+        "path": [
+            "/testbed/sklearn/ensemble/voting.py::240::VotingClassifier.fit",
+            "/testbed/sklearn/ensemble/voting.py::63::VotingClassifier.fit"
+        ]
+    }
+]

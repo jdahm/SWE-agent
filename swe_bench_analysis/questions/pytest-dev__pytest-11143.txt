@@ -1,0 +1,1 @@
+{"start_fn": "src/_pytest/config/__init__.py::PytestPluginManager.consider_pluginarg", "text": "What function is responsible for finding all assert statements in a Python module and rewriting them to provide more detailed failure information?"}

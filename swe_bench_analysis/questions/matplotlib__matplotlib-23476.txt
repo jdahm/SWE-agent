@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/figure.py::Figure.__getstate__", "text": "What method is responsible for preparing a Figure object for pickling (serialization)?"}

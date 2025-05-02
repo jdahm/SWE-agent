@@ -1,0 +1,1 @@
+{"start_fn": "lib/mpl_toolkits/axes_grid1/axes_grid.py::ImageGrid.__init__", "text": "What function controls the visibility of tick labels and axis labels for a given matplotlib axis?"}

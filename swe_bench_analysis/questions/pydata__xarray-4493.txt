@@ -1,0 +1,1 @@
+{"start_fn": "xarray/core/dataset.py::Dataset.update", "text": "What function serves as a conversion utility that transforms various input types (DataArrays, tuples, scalars, pandas Indexes, etc.) into Variable objects?"}

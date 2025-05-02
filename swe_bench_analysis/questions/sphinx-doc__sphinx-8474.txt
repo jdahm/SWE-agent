@@ -1,0 +1,1 @@
+{"start_fn": "sphinx/builders/__init__.py::SingleFileHTMLBuilder.build", "text": "What method resolves numeric references (`:numref:`) in Sphinx documentation by finding the target node, retrieving its figure number, and formatting it according to the configured numfig format?"}

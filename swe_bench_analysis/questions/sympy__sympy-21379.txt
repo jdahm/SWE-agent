@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/assumptions.py::_ask", "text": "What function attempts to compute the modulo operation (p % q) when possible, handling special cases like zero divisors, non-finite values, and cases where the result is known?"}

@@ -1,0 +1,1 @@
+{"start_fn": "astropy/table/connect.py::TableWrite.__call__", "text": "What method initializes a writer for reStructuredText simple tables by setting up the fixed-width table formatting with specific parameters?"}

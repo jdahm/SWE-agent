@@ -1,0 +1,15 @@
+[
+    {
+        "start": "src/_pytest/config/__init__.py::main",
+        "start_lineno": "src/_pytest/config/__init__.py::46",
+        "end": "src/_pytest/junitxml.py::LogXML.pytest_sessionfinish",
+        "end_lineno": "src/_pytest/junitxml.py::643",
+        "length": 3,
+        "path": [
+            "/testbed/src/_pytest/config/__init__.py::46::main",
+            "/testbed/src/_pytest/main.py::227::pytest_cmdline_main",
+            "/testbed/src/_pytest/main.py::180::wrap_session",
+            "/testbed/src/_pytest/junitxml.py::643::LogXML.pytest_sessionfinish"
+        ]
+    }
+]

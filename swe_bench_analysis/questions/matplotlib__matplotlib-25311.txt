@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/legend.py::Legend.set_draggable", "text": "What function is actually a parent class initialization that serves as the base functionality for making objects draggable?"}

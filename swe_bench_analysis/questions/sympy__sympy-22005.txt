@@ -1,0 +1,1 @@
+{"start_fn": "sympy/solvers/polysys.py::solve_poly_system", "text": "What recursive helper function implements the core algorithm for solving polynomial systems using Groebner basis?"}

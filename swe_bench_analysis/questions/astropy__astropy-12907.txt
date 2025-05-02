@@ -1,0 +1,1 @@
+{"start_fn": "astropy/modeling/separable.py::separability_matrix", "text": "What function implements the matrix representation of the '&' (concatenation) operator for compound models?"}

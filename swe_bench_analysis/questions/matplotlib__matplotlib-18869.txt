@@ -1,0 +1,1 @@
+{"start_fn": "lib/matplotlib/__init__.py::_rc_params_in_file", "text": "What function serves as a lazy loader for the `__version__` attribute, dynamically determining the version from git metadata or a fallback version when the attribute is first accessed?"}

@@ -1,0 +1,1 @@
+{"start_fn": "src/_pytest/config/__init__.py::Config._preparse", "text": "What method is responsible for rewriting function calls in assert statements for Python 3.5 and later versions?"}

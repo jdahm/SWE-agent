@@ -1,0 +1,1 @@
+{"start_fn": "sympy/parsing/sympy_parser.py::eval_expr", "text": "What function determines whether a multiplication expression evaluates to an integer?"}

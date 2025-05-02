@@ -1,0 +1,1 @@
+{"start_fn": "sympy/polys/monomials.py::itermonomials", "text": "What function generates all possible monomials (products of variables raised to powers) with specified degree constraints?"}

@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/metrics/cluster/_supervised.py::mutual_info_score", "text": "What function serves as a validation utility that ensures the input label arrays are properly formatted before computing metrics?"}

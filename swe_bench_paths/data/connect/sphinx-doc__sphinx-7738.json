@@ -1,0 +1,18 @@
+[
+    {
+        "start": "sphinx/ext/napoleon/docstring.py::NumpyDocstring.__init__",
+        "start_lineno": "sphinx/ext/napoleon/docstring.py::873",
+        "end": "sphinx/ext/napoleon/docstring.py::NumpyDocstring._escape_args_and_kwargs",
+        "end_lineno": "sphinx/ext/napoleon/docstring.py::320",
+        "length": 6,
+        "path": [
+            "/testbed/sphinx/ext/napoleon/docstring.py::873::NumpyDocstring.__init__",
+            "/testbed/sphinx/ext/napoleon/docstring.py::109::NumpyDocstring.__init__",
+            "/testbed/sphinx/ext/napoleon/docstring.py::532::NumpyDocstring._parse",
+            "/testbed/sphinx/ext/napoleon/docstring.py::578::NumpyDocstring._parse_attributes_section",
+            "/testbed/sphinx/ext/napoleon/docstring.py::250::NumpyDocstring._consume_fields",
+            "/testbed/sphinx/ext/napoleon/docstring.py::879::NumpyDocstring._consume_field",
+            "/testbed/sphinx/ext/napoleon/docstring.py::320::NumpyDocstring._escape_args_and_kwargs"
+        ]
+    }
+]

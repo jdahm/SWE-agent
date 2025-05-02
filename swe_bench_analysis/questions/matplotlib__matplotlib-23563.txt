@@ -1,0 +1,1 @@
+{"start_fn": "lib/mpl_toolkits/mplot3d/axes3d.py::Axes3DSubplot.plot", "text": "What function takes 2D line data and transforms it into 3D by adding z-coordinates and determining the orientation?"}

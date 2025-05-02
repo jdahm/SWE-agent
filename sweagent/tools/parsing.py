@@ -308,6 +308,7 @@ class FunctionCallingParser(AbstractParseFunction, BaseModel):
         if extra_args:
             msg = f"Unexpected argument(s): {', '.join(extra_args)}"
             raise FunctionCallingFormatError(msg, "unexpected_arg")
+        # print(arg for arg in command.arguments)
         formatted_args = {
             arg.name: Template(arg.argument_format).render(
                 value=quote(values[arg.name]) if _should_quote(values[arg.name], command) else values[arg.name]

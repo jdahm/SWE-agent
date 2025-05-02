@@ -1,0 +1,1 @@
+{"start_fn": "sklearn/linear_model/logistic.py::LogisticRegressionCV.fit", "text": "What method trains a logistic regression model with cross-validation to automatically select the optimal regularization strength (C parameter) and, if using elasticnet penalty, the optimal l1_ratio?"}

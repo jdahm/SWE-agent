@@ -1,0 +1,59 @@
+[
+    {
+        "start": "lib/matplotlib/axes/_base.py::AxesSubplot.draw",
+        "start_lineno": "lib/matplotlib/axes/_base.py::3042",
+        "end": "lib/matplotlib/backends/backend_ps.py::RendererPS.draw_text",
+        "end_lineno": "lib/matplotlib/backends/backend_ps.py::616",
+        "length": 9,
+        "path": [
+            "/testbed/lib/matplotlib/axes/_base.py::3042::AxesSubplot.draw",
+            "/testbed/lib/matplotlib/image.py::113::_draw_list_compositing_images",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/axis.py::1299::XAxis.draw",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/axis.py::298::XTick.draw",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/text.py::706::Text.draw",
+            "/testbed/lib/matplotlib/backends/backend_ps.py::244::RendererPS.wrapper",
+            "/testbed/lib/matplotlib/backends/backend_ps.py::616::RendererPS.draw_text"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/axes/_base.py::AxesSubplot.draw",
+        "start_lineno": "lib/matplotlib/axes/_base.py::3042",
+        "end": "lib/matplotlib/backends/backend_ps.py::RendererPS.draw_text",
+        "end_lineno": "lib/matplotlib/backends/backend_ps.py::616",
+        "length": 9,
+        "path": [
+            "/testbed/lib/matplotlib/axes/_base.py::3042::AxesSubplot.draw",
+            "/testbed/lib/matplotlib/image.py::113::_draw_list_compositing_images",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/axis.py::1299::YAxis.draw",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/axis.py::298::YTick.draw",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/text.py::706::Text.draw",
+            "/testbed/lib/matplotlib/backends/backend_ps.py::244::RendererPS.wrapper",
+            "/testbed/lib/matplotlib/backends/backend_ps.py::616::RendererPS.draw_text"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/image.py::_draw_list_compositing_images",
+        "start_lineno": "lib/matplotlib/image.py::113",
+        "end": "lib/matplotlib/backends/backend_ps.py::RendererPS.draw_text",
+        "end_lineno": "lib/matplotlib/backends/backend_ps.py::616",
+        "length": 9,
+        "path": [
+            "/testbed/lib/matplotlib/image.py::113::_draw_list_compositing_images",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/axes/_base.py::3042::AxesSubplot.draw",
+            "/testbed/lib/matplotlib/image.py::113::_draw_list_compositing_images",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/text.py::2010::Annotation.draw",
+            "/testbed/lib/matplotlib/artist.py::33::draw_wrapper",
+            "/testbed/lib/matplotlib/text.py::706::Annotation.draw",
+            "/testbed/lib/matplotlib/backends/backend_ps.py::244::RendererPS.wrapper",
+            "/testbed/lib/matplotlib/backends/backend_ps.py::616::RendererPS.draw_text"
+        ]
+    }
+]

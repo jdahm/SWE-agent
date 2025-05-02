@@ -1,0 +1,1 @@
+{"start_fn": "sphinx/application.py::Sphinx.build", "text": "What function serves as a sorting key function that prioritizes main index entries over secondary ones when generating the HTML documentation's general index?"}

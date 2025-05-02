@@ -1,0 +1,12 @@
+[
+    {
+        "start": "sympy/physics/units/prefixes.py::Prefix.__mul__",
+        "start_lineno": "sympy/physics/units/prefixes.py::81",
+        "end": "sympy/physics/units/prefixes.py::Prefix.__mul__",
+        "end_lineno": "sympy/physics/units/prefixes.py::81",
+        "length": 0,
+        "path": [
+            "/testbed/sympy/physics/units/prefixes.py::81::Prefix.__mul__"
+        ]
+    }
+]

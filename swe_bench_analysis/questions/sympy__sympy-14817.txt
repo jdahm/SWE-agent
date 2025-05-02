@@ -1,0 +1,1 @@
+{"start_fn": "sympy/printing/pretty/pretty.py::pretty_print", "text": "What function is responsible for formatting matrix addition expressions in a visually appealing way for console output?"}

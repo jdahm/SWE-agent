@@ -1,0 +1,1 @@
+{"start_fn": "src/_pytest/config/__init__.py::main", "text": "What function is a hook implementation that processes test reports to handle various test skipping and xfail scenarios?"}

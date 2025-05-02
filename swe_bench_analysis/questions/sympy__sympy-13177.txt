@@ -1,0 +1,1 @@
+{"start_fn": "sympy/core/function.py::__new__", "text": "What function attempts to evaluate the modulo operation (p % q) when possible, by handling various special cases such as numeric values, known relationships between p and q, and ratio-based simplifications?"}

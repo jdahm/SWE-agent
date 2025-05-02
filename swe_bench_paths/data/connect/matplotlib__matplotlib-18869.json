@@ -1,0 +1,36 @@
+[
+    {
+        "start": "lib/matplotlib/__init__.py::_rc_params_in_file",
+        "start_lineno": "lib/matplotlib/__init__.py::724",
+        "end": "lib/matplotlib/__init__.py::__getattr__",
+        "end_lineno": "lib/matplotlib/__init__.py::133",
+        "length": 3,
+        "path": [
+            "/testbed/lib/matplotlib/__init__.py::724::_rc_params_in_file",
+            "/testbed/lib/matplotlib/__init__.py::586::RcParams.__setitem__",
+            "/testbed/lib/matplotlib/rcsetup.py::150::_validate_date_converter",
+            "/testbed/lib/matplotlib/__init__.py::133::__getattr__"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/__init__.py::_check_versions",
+        "start_lineno": "lib/matplotlib/__init__.py::154",
+        "end": "lib/matplotlib/__init__.py::__getattr__",
+        "end_lineno": "lib/matplotlib/__init__.py::133",
+        "length": 1,
+        "path": [
+            "/testbed/lib/matplotlib/__init__.py::154::_check_versions",
+            "/testbed/lib/matplotlib/__init__.py::133::__getattr__"
+        ]
+    },
+    {
+        "start": "lib/matplotlib/__init__.py::__getattr__",
+        "start_lineno": "lib/matplotlib/__init__.py::133",
+        "end": "lib/matplotlib/__init__.py::__getattr__",
+        "end_lineno": "lib/matplotlib/__init__.py::133",
+        "length": 0,
+        "path": [
+            "/testbed/lib/matplotlib/__init__.py::133::__getattr__"
+        ]
+    }
+]

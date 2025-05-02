@@ -1,0 +1,1 @@
+{"start_fn": "src/_pytest/main.py::pytest_cmdline_main", "text": "What function is responsible for setting up logging capture for the test setup phase?"}
