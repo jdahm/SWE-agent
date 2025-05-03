@@ -8,6 +8,9 @@ tasks:
     command: ["/bin/sh", "-c"]
     arguments:
       - cd /weka/oe-adapt-default/ethans/easyapi && pip install -r requirements.txt && bash install.sh && bash start_server.sh
+    envVars:
+      - name: BEAKER_TOKEN
+        secret: BEAKER_TOKEN
     datasets:
       - mountPath: /weka/oe-adapt-default
         source:
