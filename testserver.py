@@ -20,13 +20,13 @@ while True:
     try:
         # Create OpenAI-compatible client
         client = OpenAI(
-            base_url=f"http://ceres-cs-aus-447.reviz.ai2.in:29994/v1",
+            base_url=f"http://jupiter-cs-aus-206.reviz.ai2.in:23347/v1",
             api_key="not-needed"
         )
 
         # Make a request
         completion = client.chat.completions.create(
-            model="openai/Qwen3-8B",
+            model="Qwen3-8B",
             messages=[
                 {"role": "user", "content": "Hello!"}
             ]
