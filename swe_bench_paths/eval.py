@@ -252,6 +252,7 @@ def main() -> None:
     score_solved = [i["score"] for i in outputs if i["solved"]]
     score_unsolved = [i["score"] for i in outputs if not i["solved"]]
     trace_samples = [i for i in outputs if i["instance_id"] in trace_ids]
+    print("Accuracy:", len(score_solved) / (len(score_solved) + len(score_unsolved)))
     print("Solved:", len(score_solved))
     print("\tMean Exploration Score:", sum(score_solved) / len(score_solved))
     print("\tMedian Exploration Score:", statistics.median(score_solved))

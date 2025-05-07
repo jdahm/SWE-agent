@@ -242,6 +242,7 @@ def dedup(call_path):
             element = call_path[i]
             seen_calls.add(element)
 
+### Checking for whether the call path to function has been hit
 def check_path_located(call_path_file, view_seq, call_def, context):
     """
     For every target function in `call_path_file`, find how many have had
@@ -326,6 +327,33 @@ def main_locate_path():
             }
     print(f"Avg Path Recall ({len(predictions)}): {sum([v["path_recall"] for k, v in predictions.items()]) / len(predictions)}")
 
+### Full eval on whether target patch has been seen
+def check_response(response_one, response_two):
+    r1_set = set(response_one.split())
+    r2_set = set(response_two.split())
+    return len(r1_set & r2_set) / len(r2_set) > 0.9
+
+def find_repetition(formatted_steps):
+    longest = 1
+    cur_count = 0
+    cur_action = None
+    cur_response = None
+    for step in formatted_steps:
+        if cur_action is None and cur_response is None:
+            cur_action = step.get("action")
+            cur_response = step.get("response")
+            cur_count += 1
+        elif step.get("action") == cur_action and check_response(cur_response, step.get("response")):
+            cur_count += 1
+        else:
+            if cur_count > longest:
+                longest = cur_count
+            cur_count = 0
+            cur_action = step.get("action")
+            cur_response = step.get("response")
+    return longest
+
+
 def main_patch_recall() -> None:
     """
     args.gold_patch is output.jsonl here
@@ -347,10 +375,12 @@ def main_patch_recall() -> None:
     ### Get dictionary of model's explored files for every instance
     with open(args.gold_patch, "r") as f:
         gold_patches = json.load(f)
+    i = 0
     for instance_id in subfolders:
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
         if not os.path.isfile(traj_path):
             continue
+        print(instance_id)
         # Parse trajectory
         formatted_steps = parse_trajectory(traj_path)
         # Get exploration results
@@ -360,7 +390,13 @@ def main_patch_recall() -> None:
         predictions[instance_id] = {
             "recall": sum([res["recall"] for filename, res in patch_recall.items()]) / len(patch_recall),
             "recall_dict": patch_recall,
+            "length": len(formatted_steps),
+            "repetition": find_repetition(formatted_steps),
         }
+        print(f"\t{predictions[instance_id]['recall']}")
+        # i += 1
+        # if i == 100:
+        #     break
     print(f"Total Predictions:", len(predictions))
     print(f'Recall: {sum([res["recall"] for instance, res in predictions.items()]) / len(predictions)}')
     print(f"Total Instances with Trace:", len([instance for instance in predictions if instance in trace_ids]))
@@ -475,7 +511,13 @@ def verify(client, gold, traj_path):
     formatted_steps = parse_trajectory(traj_path)
     if len(formatted_steps) < 2:
         return None
-    response = formatted_steps[-2]["response"]
+    response = ""
+    for i in range(len(formatted_steps)-1, -1, -1):
+        cur_response = re.findall(r"<think>(.*?)</think>", formatted_steps[i]["response"], re.DOTALL)
+        if len(cur_response) > 0 and cur_response[0].strip() != "":
+            response = cur_response[0]
+            break
+    print("\t", response)
     message = client.messages.create(
         model="claude-3-7-sonnet-20250219",
         temperature=0.0,
@@ -487,7 +529,7 @@ def verify(client, gold, traj_path):
                         "content": [
                             {
                                 "type": "text",
-                                "text": f"Your task is to grade whether an LLM identified the right code function based on a description. The correct answer is {gold}. The response was {response}. Respond with yes or no only."
+                                "text": f"A model was asked to find the name of a function in a repository given its description. Your task is to grade whether an LLM identified the right code function. The correct answer is {gold}. The response was {response}. Respond with yes or no only."
                             }
                         ]
                     }
@@ -496,17 +538,30 @@ def verify(client, gold, traj_path):
     output = message.content[0].text
     # print(response, gold, output)
     return "yes" in output.lower()
+    
+    return gold.split("::")[-1].split(".")[-1] in response
 
 def main_find():
+    """
+    args.directory is trajectories
+    args.labels is swe_bench_paths/data/connect
+    """
     args = get_args()
     subfolders = sorted(os.listdir(args.directory))
     client = anthropic.Anthropic()
     predictions = {}
     for instance_id in subfolders:
-        print(instance_id)
-        traj_path = os.path.join(args.directory, instance_id, f"{instance_id}_traj.md")
+        print(instance_id, "===================")
+
+        ### Changes
+        # traj_path = os.path.join(args.directory, instance_id, f"{instance_id}_traj.md")
+        # if not os.path.isfile(traj_path):
+        #     continue
+        traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
         if not os.path.isfile(traj_path):
             continue
+        ### Changes
+
         label_path = os.path.join(args.labels, f"{instance_id}.json")
         if not os.path.isfile(label_path):
             continue
@@ -515,31 +570,38 @@ def main_find():
             gold_answer = labels[0]["end"]
         # Eval
         result = {"formatted": False, "solved": False}
-        with open(traj_path, "r") as f:
-            output = f.read()
-            response = re.findall(r"<output>(.*?)</output>", output, re.DOTALL)
-            if len(response) > 0:
-                response[0] = response[0].strip()
-                result["formatted"] = True
-                if gold_answer.endswith(response[0]):
-                    result["solved"] = 1
-                else:
-                    print(f"\tWrong: {instance_id} for {gold_answer} and {response[0]}")
-            else:
-                print(f"\tBad format: {instance_id}, running string comparison anywhere in second-to-last message")
-                result["solved"] = verify(client, gold_answer, os.path.join(args.directory, instance_id, f"{instance_id}.traj")) # check_trajectory(os.path.join(args.directory, instance_id, f"{instance_id}.traj"), gold_answer)
-                if not result["solved"]:
-                    print(f"\tWrong: {instance_id}, verify failed")
-                if result["solved"] is None:
-                    print("\tError in trajectory:", instance_id)
-                    continue # Do not save then
-            predictions[instance_id] = result
-                
+
+        ### Changes
+        # with open(traj_path, "r") as f:
+        #     output = f.read()
+        #     response = re.findall(r"<output>(.*?)</output>", output, re.DOTALL)
+        #     if len(response) > 0:
+        #         response[0] = response[0].strip()
+        #         result["formatted"] = True
+        #         if gold_answer.endswith(response[0]):
+        #             result["solved"] = 1
+        #         else:
+        #             print(f"\tWrong: {instance_id} for {gold_answer} and {response[0]}")
+        #     else:
+        #         print(f"\tBad format: {instance_id}, running string comparison anywhere in second-to-last message")
+        # Previously this was in the else
+        result["solved"] = verify(client, gold_answer, os.path.join(args.directory, instance_id, f"{instance_id}.traj")) # check_trajectory(os.path.join(args.directory, instance_id, f"{instance_id}.traj"), gold_answer)
+        if not result["solved"]:
+            print(f"\tWrong: {instance_id}, verify failed")
+        else:
+            print(f"\tCorrect")
+        if result["solved"] is None:
+            print("\tError in trajectory:", instance_id)
+            continue # Do not save then
+        ### Changes
+
+        predictions[instance_id] = result
     print(f'Solved: {sum([v["solved"] for k, v in predictions.items()])} / {len(predictions)}')
     print(f'Format: {sum([v["formatted"] for k, v in predictions.items()])} / {len(predictions)}')
+    # print(f'')
 
 
 if __name__ == "__main__":
     # main_locate_path()
-    # main_find()
-    main_patch_recall()
+    main_find()
+    # main_patch_recall()

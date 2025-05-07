@@ -305,6 +305,7 @@ def main() -> None:
         # break
     # for k in edge_counts:
     #     print(f'{k}: {edge_counts[k]}, {k in report["resolved_ids"]}')
+    print(len(edge_counts))
     print("Accuracy:", len([i for i in edge_counts if i in report["resolved_ids"]]) / len(edge_counts))
     print("Max Depth:")
     print("\tNET AVG", sum(edge_counts[k]["max_depth"] for k in edge_counts) / len(edge_counts))
