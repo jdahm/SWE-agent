@@ -6,7 +6,7 @@ echo "Search Model name: $3"
 
 sweagent run-batch custom \
     --config config/agent_v1.yaml \
-    --num_workers 1 \
+    --num_workers 10 \
     --instances.type swe_bench \
     --instances.subset lite \
     --instances.split test  \

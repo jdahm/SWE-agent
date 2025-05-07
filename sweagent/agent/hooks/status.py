@@ -15,7 +15,7 @@ class SetStatusAgentHook(AbstractAgentHook):
 
     def on_setup_attempt(self):
         self._i_attempt += 1
-        self._i_step = 0
+        # self._i_step = 0
         # Costs will be reset for the next attempt
         self._previous_cost += self._cost
 

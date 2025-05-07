@@ -671,7 +671,6 @@ class RunBatch:
             env=instance.env,
         )
         agent.replay_config = replay_config
-        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
         return agent
     
     def _process_search(self, history, trajectory):
@@ -704,6 +703,7 @@ class RunBatch:
         output_dir.mkdir(parents=True, exist_ok=True)
         ### Agent Creation
         search_agent = self._initialize_agent(instance, "search", self.search_agent_config)
+        search_agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
         edit_agent = self._initialize_agent(instance, "edit", self.edit_agent_config)
         ###
         self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
@@ -724,9 +724,13 @@ class RunBatch:
                 env=env,
                 output_dir=output_dir,
             )
-            # print("BEFORE:", len(search_result.agent_history))
+            
             search_results = self._process_search(search_result.agent_history, search_result.trajectory)
-            # print("AFTER", len(search_history))
+            # Manually set step count of next agent progress counter
+            edit_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+            edit_status_hook._i_step = len(search_results[1])
+            edit_agent.add_hook(edit_status_hook)
+
             # We technically only need to pass in the previous history but we also set the previous
             # trajectory so that the agent state is consistent
             result = edit_agent.run(
