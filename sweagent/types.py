@@ -95,3 +95,4 @@ class AgentInfo(TypedDict, total=False):
 class AgentRunResult(BaseModel):
     info: AgentInfo
     trajectory: Trajectory
+    agent_history: list

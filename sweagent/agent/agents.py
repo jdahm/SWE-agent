@@ -524,6 +524,8 @@ class DefaultAgent(AbstractAgent):
         output_dir: Path = Path("."),
         fn_pair: Optional[dict] = None,
         question: Optional[dict] = None,
+        prev_history: list = [],
+        prev_trajectory: list = [],
     ) -> None:
         """Setup the agent for a new instance. This includes
         formatting the system message and adding demonstrations to the history.
@@ -552,8 +554,17 @@ class DefaultAgent(AbstractAgent):
         assert self._env is not None
         assert self._problem_statement is not None
         self._env.set_env_variables({"PROBLEM_STATEMENT": self._problem_statement.get_problem_statement()})
-        self.add_system_message_to_history()
-        self.add_demonstrations_to_history()
+
+        ### Changes
+        if len(prev_history) > 0:
+            self.add_prev_to_history(prev_history)
+            self._trajectory = prev_trajectory
+            self.add_demonstrations_to_history()
+        else:
+            self.add_system_message_to_history()
+            self.add_demonstrations_to_history()
+        ### Changes
+
         # Explanation: What happens is on self.tools.install() all the specified tools are installed
         # and as part of it, it creates a /root/state.json and adds select env variables to that file.
         # Then, get_state() fetches those environment variables.
@@ -571,6 +582,12 @@ class DefaultAgent(AbstractAgent):
         ### Changes
         self.add_instance_template_to_history(state=env_state) # TODO: Can pass in another kwarg here?
         self._chook.on_setup_done()
+
+    ### Changes
+    def add_prev_to_history(self, prev_history) -> None:
+        for message in prev_history:
+            self._append_history(message)
+    ### Changes
 
     def add_system_message_to_history(self) -> None:
         """Add system message to history"""
@@ -730,7 +747,8 @@ class DefaultAgent(AbstractAgent):
         """
         templates: list[str] = []
         # Determine observation template based on what prior observation was
-        assert self.history[-1]["role"] == "system" or self.history[-1].get("is_demo", False)
+        # Removed this check so that can not add the system template for chained agents
+        # assert self.history[-1]["role"] == "system" or self.history[-1].get("is_demo", False)
         # Show instance template if prev. obs. was initial system message
         templates = [self.templates.instance_template]
         if self.templates.strategy_template is not None:
@@ -1205,7 +1223,6 @@ class DefaultAgent(AbstractAgent):
 
         assert self._env is not None
         self._chook.on_step_start()
-
         n_step = len(self.trajectory) + 1
         self.logger.info("=" * 25 + f" STEP {n_step} " + "=" * 25)
         step_output = self.forward_with_handling(self.messages)
@@ -1228,6 +1245,8 @@ class DefaultAgent(AbstractAgent):
         output_dir: Path = Path("."),
         fn_pair: Optional[dict] = None, # For subtask of connecting two functions
         question: Optional[dict] = None, # For subtask of finding function based on description
+        prev_history: list = [],
+        prev_trajectory: list = []
     ) -> AgentRunResult:
         """Run the agent on a problem instance. This method contains the
         main loop that repeatedly calls `self._step` until the problem is solved.
@@ -1238,7 +1257,9 @@ class DefaultAgent(AbstractAgent):
             traj_dir: Directory to save the trajectory to
         """
         ### Changes
-        self.setup(env=env, problem_statement=problem_statement, output_dir=output_dir, fn_pair=fn_pair, question=question)
+        self.setup(env=env, problem_statement=problem_statement, 
+                   output_dir=output_dir, fn_pair=fn_pair,
+                   question=question, prev_history=prev_history, prev_trajectory=prev_trajectory)
         ### Changes
 
         # Run action/observation loop
@@ -1254,4 +1275,7 @@ class DefaultAgent(AbstractAgent):
         # Here we want to return the "global" information (e.g., submission should
         # be the best submission instead of the last one, etc.), so we get it from the traj file
         data = self.get_trajectory_data()
-        return AgentRunResult(info=data["info"], trajectory=data["trajectory"])
+
+        ### Changes
+        return AgentRunResult(info=data["info"], trajectory=data["trajectory"], agent_history=self.history)
+        ### Changes

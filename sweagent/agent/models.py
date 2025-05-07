@@ -661,6 +661,7 @@ class LiteLLMModel(AbstractModel):
         if self.lm_provider == "anthropic":
             completion_kwargs["max_tokens"] = self.model_max_output_tokens
         try:
+            # print(temperature)
             response: litellm.types.utils.ModelResponse = litellm.completion(  # type: ignore
                 model=self.config.name,
                 messages=messages,
@@ -669,6 +670,7 @@ class LiteLLMModel(AbstractModel):
                 api_version=self.config.api_version,
                 api_key=self.config.choose_api_key(),
                 fallbacks=self.config.fallbacks,
+                # extra_body={"chat_template_kwargs": {"enable_thinking": False}},
                 **completion_kwargs,
                 **extra_args,
                 n=n,
