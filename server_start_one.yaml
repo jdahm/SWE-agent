@@ -9,7 +9,7 @@ tasks:
     command: ["/bin/sh", "-c"]
     arguments:
       [
-        "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && \
+        "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
           vllm serve $MODEL_NAME --port $SERVING_PORT \
             --tensor-parallel-size 8 \
             --max-model-len 32768 \

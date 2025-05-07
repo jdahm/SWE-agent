@@ -4,10 +4,20 @@ shift
 PORT=$1
 shift
 
+DO_SAMPLE=$1
+shift
+
 echo "MODEL_NAME=$MODEL_NAME"
 echo "PORT=$PORT, should be >20000, note will be served in 8000 externally"
 
 export MODEL_NAME=$MODEL_NAME
 export SERVING_PORT=$PORT
+if [[ -n "$DO_SAMPLE" ]]; then
+    export DO_SAMPLE=$DO_SAMPLE
+    echo "DO_SAMPLE=$DO_SAMPLE"
+else
+    export DO_SAMPLE="True"
+    echo "DO_SAMPLE=True"
+fi
 
-cat server_start_one.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT}' | beaker experiment create --workspace ai2/ethans -
+cat server_start_one.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE}' | beaker experiment create --workspace ai2/ethans -

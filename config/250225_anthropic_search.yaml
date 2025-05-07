@@ -1,0 +1,53 @@
+# This template is heavily inspired by anthropic and openhands
+# For running on lite:
+# sweagent run-batch --num_workers=20 --instances.type=swe_bench --instances.subset=lite --instances.split=test --instances.shuffle=True --instances.evaluate=True --instances.deployment.docker_args='--memory=10g' --config config/250225_anthropic_filemap_simple_review.yaml
+# For running on test:
+
+agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a python code repository in the directory {{working_dir}}. Consider the following PR description:
+
+      <pr_description>
+      {{problem_statement}}
+      </pr_description>
+
+      Can you help me find and read code relevant to <pr_description>?
+      Be brief and precise.
+      When you are done, submit immediately.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: claude-3-5-sonnet-20240620
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 5
+    per_instance_call_limit: 50
+    total_cost_limit: 1200.0
+    temperature: 0.0
+    delay: 0.0

@@ -22,9 +22,8 @@ sweagent run-batch \
     --output_dir="trajectories/ethans/$RUN_ID" \
     --agent.model.api_base $API_BASE \
     --agent.model.name $MODEL_NAME \
-    --get_call_paths False \
-    --skip_id django,pylint
-        # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
+    --get_call_paths False
+    # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
 
 sb-cli submit swe-bench_lite test \
     --predictions_path trajectories/ethans/$RUN_ID/preds.json \

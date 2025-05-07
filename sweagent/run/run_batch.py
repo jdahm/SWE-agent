@@ -29,6 +29,7 @@ All instance specifications support the [green]filter[/green], [green]slice[/gre
 With [green]filter[/green], you can select specific instances, e.g., [green]--instances.filter='instance_id_1|instance_id_2'[/green].
 """
 
+import copy
 import getpass
 import json
 import logging
@@ -73,6 +74,79 @@ from sweagent.utils.log import (
     set_stream_handler_levels,
 )
 
+class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
+    instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
+    search_agent: AgentConfig = Field(description="Agent options.")
+    edit_agent: AgentConfig = Field(description="Agent options.")
+    output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
+    suffix: str = ""
+    """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
+    raise_exceptions: bool = False
+    """Raise exceptions instead of skipping instances."""
+    redo_existing: bool = False
+    """Do not skip instances that already have a trajectory."""
+    env_var_path: Path | None = None
+    """Path to a .env file to load environment variables from."""
+    num_workers: int = Field(default=1)
+    """Number of parallel workers to use."""
+    random_delay_multiplier: float = 0.3
+    """We will wait for a random amount of time between 0 and `random_delay_multiplier`
+    times the number of workers at the start of each instance. This is to avoid any
+    potential race conditions.
+    """
+    progress_bar: bool = True
+    """Whether to show a progress bar. Progress bar is never shown for human models.
+    Progress bar is always shown for multi-worker runs.
+    """
+    ### Changes
+    keep_id: str = ""
+    skip_id: str = ""
+    """
+    Comma separated strings of instance ids/subids to keep or skip
+    """
+    connect_fns: bool = False
+    """
+    Objective is to connect two given functions
+    """
+    get_call_paths: bool = False
+    """
+    Get call paths of each instance
+    """
+    find_task: bool = False
+    """
+    Subtask of finding function name based on description
+    """
+    # pydantic config
+    model_config = SettingsConfigDict(extra="forbid", env_prefix="SWE_AGENT_")
+
+    def set_default_output_dir(self) -> None:
+        # Needs to be called explicitly, because self._config_files will be setup
+        # post-init.
+        if self.output_dir == Path("DEFAULT"):
+            user_id = getpass.getuser()
+            source_id = self.instances.id
+            try:
+                model_id = self.agent.model.id  # type: ignore[attr-defined]
+            except AttributeError:
+                model_id = "unknown"
+            config_file = getattr(self, "_config_files", ["no_config"])[0]
+            if config_file != "no_config":
+                config_file = Path(config_file).stem
+            suffix = f"__{self.suffix}" if self.suffix else ""
+            self.output_dir = Path.cwd() / "trajectories" / user_id / f"{config_file}__{model_id}___{source_id}{suffix}"
+
+    @model_validator(mode="after")
+    def evaluate_and_redo_existing(self) -> Self:
+        if not isinstance(self.instances, SWEBenchInstances):
+            return self
+        if self.instances.evaluate and self.redo_existing:
+            msg = (
+                "Cannot evaluate and redo existing at the same time. This would cause invalid results, because "
+                "after the first merge_preds gives you a preds.json, this file would be submitted to SB-CLI, causing"
+                "evaluation of old instances, which could then not be overwritten by the new ones."
+            )
+            raise ValueError(msg)
+        return self
 
 class RunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
@@ -158,7 +232,7 @@ class RunBatch:
     def __init__(
         self,
         instances: list[BatchInstance],
-        agent_config: AgentConfig,
+        agent_config: AgentConfig | None,
         *,
         output_dir: Path = Path("."),
         hooks: list[RunHook] | None = None,
@@ -168,6 +242,8 @@ class RunBatch:
         progress_bar: bool = True,
         random_delay_multiplier: float = 0.3,
         ### Changes
+        search_agent_config: AgentConfig | None = None,
+        edit_agent_config: AgentConfig | None = None,
         keep_id: str = "",
         skip_id: str = "",
         connect_fns: bool = False,
@@ -198,7 +274,13 @@ class RunBatch:
             filter=lambda name: "swea-run" in name or "config" in name,
         )
         self.instances = instances
+        ### Changes
         self.agent_config = agent_config
+        if agent_config is None and search_agent_config is not None and edit_agent_config is not None:
+            self.logger.info("Using custom search agent and edit agent...")
+            self.search_agent_config = search_agent_config
+            self.edit_agent_config = edit_agent_config
+        ### Changes
         self.output_dir = output_dir
         self._raise_exceptions = raise_exceptions
         self._chooks = CombinedRunHooks()
@@ -227,7 +309,7 @@ class RunBatch:
             return "unknown"
 
     @classmethod
-    def from_config(cls, config: RunBatchConfig) -> Self:
+    def from_config(cls, config: RunBatchConfig | CustomRunBatchConfig) -> Self:
         load_environment_variables(config.env_var_path)
         config.set_default_output_dir()
         config.output_dir.mkdir(parents=True, exist_ok=True)
@@ -244,23 +326,46 @@ class RunBatch:
             )
             raise ValueError(msg)
         logger.debug("The first instance is %s", f"{instances[0]!r}")
-        rb = cls(
-            instances=instances,
-            agent_config=config.agent,
-            output_dir=config.output_dir,
-            raise_exceptions=config.raise_exceptions,
-            redo_existing=config.redo_existing,
-            num_workers=config.num_workers,
-            progress_bar=config.progress_bar,
-            random_delay_multiplier=config.random_delay_multiplier,
-            ### Changes
-            keep_id=config.keep_id,
-            skip_id=config.skip_id,
-            connect_fns=config.connect_fns,
-            get_call_paths=config.get_call_paths,
-            find_task=config.find_task,
-            ### Changes
-        )
+        ### Changes
+        if isinstance(config, RunBatchConfig):
+            rb = cls(
+                instances=instances,
+                agent_config=config.agent,
+                output_dir=config.output_dir,
+                raise_exceptions=config.raise_exceptions,
+                redo_existing=config.redo_existing,
+                num_workers=config.num_workers,
+                progress_bar=config.progress_bar,
+                random_delay_multiplier=config.random_delay_multiplier,
+                ### Changes
+                keep_id=config.keep_id,
+                skip_id=config.skip_id,
+                connect_fns=config.connect_fns,
+                get_call_paths=config.get_call_paths,
+                find_task=config.find_task,
+                ### Changes
+            )
+        else:
+            rb = cls(
+                instances=instances,
+                agent_config=None,
+                search_agent_config=config.search_agent,
+                edit_agent_config=config.edit_agent,
+                output_dir=config.output_dir,
+                raise_exceptions=config.raise_exceptions,
+                redo_existing=config.redo_existing,
+                num_workers=config.num_workers,
+                progress_bar=config.progress_bar,
+                random_delay_multiplier=config.random_delay_multiplier,
+                ### Changes
+                keep_id=config.keep_id,
+                skip_id=config.skip_id,
+                connect_fns=config.connect_fns, # From here down is unused for now
+                get_call_paths=config.get_call_paths,
+                find_task=config.find_task,
+                ### Changes
+            )
+        ### Changes
         if isinstance(config.instances, SWEBenchInstances) and config.instances.evaluate:
             from sweagent.run.hooks.swe_bench_evaluate import SweBenchEvaluate
 
@@ -357,6 +462,8 @@ class RunBatch:
                     result = self._run_instance_connect(instance)
                 elif self._find_task:
                     result = self._run_instance_find(instance)
+                elif self.agent_config is None:
+                    result = self._custom_run_instance(instance)
                 else:
                     result = self._run_instance(instance)
             ### Changes
@@ -554,6 +661,93 @@ class RunBatch:
         save_predictions(self.output_dir, instance.problem_statement.id, result)
         self._chooks.on_instance_completed(result=result)
         return result
+
+    def _initialize_agent(self, instance, agent_name, agent_config):
+        agent_config.name = f"{agent_name}_{instance.problem_statement.id}"
+        agent = get_agent_from_config(agent_config)
+        replay_config = RunSingleConfig(
+            agent=agent_config,
+            problem_statement=instance.problem_statement,
+            env=instance.env,
+        )
+        agent.replay_config = replay_config
+        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
+        return agent
+    
+    def _process_search(self, history, trajectory):
+        last_view = 0
+        history = copy.deepcopy(history)
+        for i, step in enumerate(history):
+            # Remove thinking tokens
+            if step['role'] == 'assistant' and '<think>' in step['content']:
+                content = step['content'].strip()
+                if content.startswith("<think>\n"):
+                    content = content[len("<think>\n"):]
+                if content.endswith("\n</think>"):
+                    content = content[:-len("\n</think>"):]
+                step['content'] = content
+            # Track latest view
+            if step['role'] == 'assistant' and 'str_replace_editor view' in step['action']:
+                last_view = i
+        # Return up to and including last view for clean transition, and then its output observation, so slice to +2
+        t_history = history[:last_view+2]
+
+        last_view = 0
+        for i, step in enumerate(trajectory):
+            if 'str_replace_editor view' in step['action']:
+                last_view = i
+        t_trajectory = trajectory[:last_view+1] # Trajectory steps do not differentiate action/observation so slice to +1
+        return t_history, t_trajectory
+
+    def _custom_run_instance(self, instance: BatchInstance) -> AgentRunResult:
+        output_dir = Path(self.output_dir) / instance.problem_statement.id
+        output_dir.mkdir(parents=True, exist_ok=True)
+        ### Agent Creation
+        search_agent = self._initialize_agent(instance, "search", self.search_agent_config)
+        edit_agent = self._initialize_agent(instance, "edit", self.edit_agent_config)
+        ###
+        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
+        instance.env.name = f"{instance.problem_statement.id}"
+        env = SWEEnv.from_config(instance.env)
+        env.add_hook(
+            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        env.deployment.add_hook(
+            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        try:
+            env.start()
+            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
+            ### Changes
+            search_result = search_agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir,
+            )
+            # print("BEFORE:", len(search_result.agent_history))
+            search_results = self._process_search(search_result.agent_history, search_result.trajectory)
+            # print("AFTER", len(search_history))
+            # We technically only need to pass in the previous history but we also set the previous
+            # trajectory so that the agent state is consistent
+            result = edit_agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir,
+                prev_history=search_results[0],
+                prev_trajectory=search_results[1]
+            )            
+            ### Changes
+        except Exception:
+            # The actual handling is happening in `run_instance`, but we need to make sure that
+            # we log it to the agent specific logger as well
+            search_agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
+            edit_agent.logger.error(traceback.format_exc())
+            raise
+        finally:
+            env.close()
+        save_predictions(self.output_dir, instance.problem_statement.id, result)
+        self._chooks.on_instance_completed(result=result)
+        return result
     ### Changes
 
     ### Changes
@@ -670,25 +864,22 @@ class RunBatch:
 
 
 def run_from_config(config: RunBatchConfig):
-    ### Changes
-    # server_process = None
-    # if config.agent.model.name.startswith("local"):
-    #     logging.info("Starting server...")
-    #     server_process = start_server(config.agent.model.name, 12193)
     RunBatch.from_config(config).main()
-    # if server_process is not None:
-    #     close_server(server_process=server_process)
-    ### Changes
 
 def run_from_cli(args: list[str] | None = None):
     if args is None:
         args = sys.argv[1:]
+    ### Changes
     assert __doc__ is not None
     help_text = (  # type: ignore
         __doc__ + "\n[cyan][bold]=== ALL THE OPTIONS ===[/bold][/cyan]\n\n" + ConfigHelper().get_help(RunBatchConfig)
     )
-    run_from_config(BasicCLI(RunBatchConfig, help_text=help_text).get_config(args))  # type: ignore
-
+    if args[0] == "custom":
+        args = args[1:]
+        run_from_config(BasicCLI(CustomRunBatchConfig, help_text=help_text).get_config(args))
+    else:
+        run_from_config(BasicCLI(RunBatchConfig, help_text=help_text).get_config(args))  # type: ignore
+    ### Changes
 
 if __name__ == "__main__":
     run_from_cli()

@@ -1,0 +1,61 @@
+# This template is heavily inspired by anthropic and openhands
+# For running on lite:
+# sweagent run-batch --num_workers=20 --instances.type=swe_bench --instances.subset=lite --instances.split=test --instances.shuffle=True --instances.evaluate=True --instances.deployment.docker_args='--memory=10g' --config config/250225_anthropic_filemap_simple_review.yaml
+# For running on test:
+
+agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a python code repository in the directory {{working_dir}}.
+
+      <start_function>
+      {{start_fn}}
+      </start_function>
+
+      <end_function>
+      {{end_fn}}
+      </end_function>
+
+      Can you search through the repository to help me find a call path from <start_function> to <end_function>?
+      Follow these steps to resolve the issue:
+      1. As a first step, it might be a good idea to find and read code relevant to <start_function> and <end_function>
+      2. View <start_function> and step through its function calls until you reach <end_function> or cannot explore anymore
+      Your thinking should be thorough and so it's fine if it's very long.
+      Once you are done, write the call path if it exists and submit immediately.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work on this issue. If you are certain that you have read all relevant files and identified the issue, run the submit command again to confirm.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: openai/Qwen2.5-7B-Instruct
+    api_base: http://ceres-cs-aus-443.reviz.ai2.in:12193/v1
+    api_key: not-needed
+    per_instance_cost_limit: 0
+    per_instance_call_limit: 150
+    total_cost_limit: 0
+    temperature: 0.0
+    delay: 0.0
