@@ -522,8 +522,7 @@ class DefaultAgent(AbstractAgent):
         env: SWEEnv,
         problem_statement: ProblemStatement | ProblemStatementConfig,
         output_dir: Path = Path("."),
-        fn_pair: Optional[dict] = None,
-        question: Optional[dict] = None,
+        metadata: Optional[dict] = None,
         prev_history: list = [],
         prev_trajectory: list = [],
     ) -> None:
@@ -572,13 +571,9 @@ class DefaultAgent(AbstractAgent):
         # outputs. instance template is first observation. system template is self explanatory.
         ### Changes
         env_state = self.tools.get_state(self._env)
-        if fn_pair:
-            env_state["start_fn"] = fn_pair["start"]
-            env_state["end_fn"] = fn_pair["end"]
-            env_state["call_path"] = fn_pair["path"]
-        elif question:
-            env_state["start_fn"] = question["start_fn"]
-            env_state["question"] = question["text"]
+        if metadata is not None:
+            for key in metadata:
+                env_state[key] = metadata[key]
         ### Changes
         self.add_instance_template_to_history(state=env_state) # TODO: Can pass in another kwarg here?
         self._chook.on_setup_done()
@@ -1243,8 +1238,7 @@ class DefaultAgent(AbstractAgent):
         env: SWEEnv,
         problem_statement: ProblemStatement | ProblemStatementConfig,
         output_dir: Path = Path("."),
-        fn_pair: Optional[dict] = None, # For subtask of connecting two functions
-        question: Optional[dict] = None, # For subtask of finding function based on description
+        metadata: Optional[dict] = None, # For subtask of finding function based on description
         prev_history: list = [],
         prev_trajectory: list = []
     ) -> AgentRunResult:
@@ -1258,8 +1252,7 @@ class DefaultAgent(AbstractAgent):
         """
         ### Changes
         self.setup(env=env, problem_statement=problem_statement, 
-                   output_dir=output_dir, fn_pair=fn_pair,
-                   question=question, prev_history=prev_history, prev_trajectory=prev_trajectory)
+                   output_dir=output_dir, metadata=metadata, prev_history=prev_history, prev_trajectory=prev_trajectory)
         ### Changes
 
         # Run action/observation loop

@@ -37,6 +37,23 @@ class BatchInstance(BaseModel):
     env: EnvironmentConfig
     problem_statement: ProblemStatementConfig
 
+class FindFunctionInstance(BaseModel):
+    """A single instance for function finding.
+    """
+    env: EnvironmentConfig
+    repo_name: str
+    commit_id: str
+    start_fn: str
+    question: str
+    id: str
+    path: Path
+
+    type: Literal["find"] = "find"
+
+    def get_instance_configs(self) -> list[BatchInstance]:
+        instance_dicts = load_file(self.path)
+        instances = [BatchInstance.model_validate(instance_dict) for instance_dict in instance_dicts]
+        return _filter_batch_items(instances, filter_=self.filter, slice_=self.slice, shuffle=self.shuffle)
 
 def _slice_spec_to_slice(slice_spec: str) -> slice:
     if slice_spec == "":
@@ -309,4 +326,4 @@ class ExpertInstancesFromFile(BaseModel, AbstractInstanceSource):
         return self.path.stem
 
 
-BatchInstanceSourceConfig = InstancesFromHuggingFace | InstancesFromFile | SWEBenchInstances | ExpertInstancesFromFile
+BatchInstanceSourceConfig = InstancesFromHuggingFace | InstancesFromFile | SWEBenchInstances | ExpertInstancesFromFile | FindFunctionInstance

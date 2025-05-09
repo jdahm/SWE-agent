@@ -615,41 +615,41 @@ class RunBatch:
         return result
 
     def _run_instance_find(self, instance: BatchInstance) -> AgentRunResult:
-        output_dir = Path(self.output_dir) / instance.problem_statement.id
+        output_dir = Path(self.output_dir) / instance.id
         output_dir.mkdir(parents=True, exist_ok=True)
-        self.agent_config.name = f"{instance.problem_statement.id}"
+        self.agent_config.name = f"{instance.id}"
         agent = get_agent_from_config(self.agent_config)
         single_run_replay_config = RunSingleConfig(
             agent=self.agent_config,
             problem_statement=instance.problem_statement,
             env=instance.env,
         )
-        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
+        (output_dir / f"{instance.id}.config.yaml").write_text(
             yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
         )
         agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
-        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
-        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
-        instance.env.name = f"{instance.problem_statement.id}"
+        agent.add_hook(SetStatusAgentHook(instance.id, self._progress_manager.update_instance_status))
+        self._progress_manager.update_instance_status(instance.id, "Starting environment")
+        instance.env.name = f"{instance.id}"
         env = SWEEnv.from_config(instance.env)
         env.add_hook(
-            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+            SetStatusEnvironmentHook(instance.id, self._progress_manager.update_instance_status)
         )
         env.deployment.add_hook(
-            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+            SetStatusDeploymentHook(instance.id, self._progress_manager.update_instance_status)
         )
         try:
+            # TODO: Modify the working dir (whats plugged into the prompt)
+            # TODO: instantiate env to not be a swebench
             env.start()
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
-            with open(f"swe_bench_analysis/questions/{instance.problem_statement.id}.txt", "r") as f:
-                question = json.load(f)
-                if question["text"][0] == "W": # Make lowercase question (depends on prompt template)
-                    question["text"] = "w" + question["text"][1:]
+            env.communicate(f"git pull {instance.repo_name} && git checkout {instance.commit_id}", timeout=1200)
+            metadata = {"question": instance.question, "start_fn": instance.start_fn, "working_dir": instance.repo_name.split("/")[-1]}
             result = agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
                 output_dir=output_dir,
-                question=question, # Take first one, with max length
+                metadata=metadata, # Take first one, with max length
             )
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that
@@ -658,7 +658,7 @@ class RunBatch:
             raise
         finally:
             env.close()
-        save_predictions(self.output_dir, instance.problem_statement.id, result)
+        save_predictions(self.output_dir, instance.id, result)
         self._chooks.on_instance_completed(result=result)
         return result
 
