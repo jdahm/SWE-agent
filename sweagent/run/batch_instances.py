@@ -37,7 +37,7 @@ class BatchInstance(BaseModel):
     env: EnvironmentConfig
     problem_statement: ProblemStatementConfig
 
-class FindFunctionInstance(BaseModel):
+class FindFunctionInstance(BaseModel, AbstractInstanceSource):
     """A single instance for function finding.
     """
     env: EnvironmentConfig
@@ -46,14 +46,43 @@ class FindFunctionInstance(BaseModel):
     start_fn: str
     question: str
     id: str
-    path: Path
 
-    type: Literal["find"] = "find"
+    extra_fields: dict[str, Any] = Field(default_factory=dict)
+    """Any additional data to be added to the instance.
+    This data will be available when formatting prompt templates.
+    """
 
-    def get_instance_configs(self) -> list[BatchInstance]:
-        instance_dicts = load_file(self.path)
-        instances = [BatchInstance.model_validate(instance_dict) for instance_dict in instance_dicts]
-        return _filter_batch_items(instances, filter_=self.filter, slice_=self.slice, shuffle=self.shuffle)
+    def to_full_batch_instance(self, deployment: DeploymentConfig) -> BatchInstance:
+        """Merge the deployment options into the `SimpleBatchInstance` object to get a full `BatchInstance`."""
+        # Very important: Make a copy of the deployment config because it will be shared among instances!!!
+        deployment = deployment.model_copy(deep=True)
+        problem_statement = TextProblemStatement(
+            text=self.problem_statement, id=self.id, extra_fields=self.extra_fields
+        )
+        if not self.repo_name:
+            repo = None
+        elif "github" in self.repo_name:
+            repo = GithubRepoConfig(github_url=self.repo_name, base_commit=self.base_commit)
+        elif "/" not in self.repo_name:
+            repo = PreExistingRepoConfig(repo_name=self.repo_name, base_commit=self.base_commit)
+        else:
+            repo = LocalRepoConfig(path=Path(self.repo_name), base_commit=self.base_commit)
+        if isinstance(deployment, LocalDeploymentConfig):
+            if self.image_name:
+                msg = "Local deployment does not support image_name"
+                raise ValueError(msg)
+            return BatchInstance(
+                env=EnvironmentConfig(deployment=deployment, repo=repo), problem_statement=problem_statement
+            )
+        if isinstance(deployment, DummyDeploymentConfig):
+            return BatchInstance(
+                env=EnvironmentConfig(deployment=deployment, repo=repo), problem_statement=problem_statement
+            )
+        deployment.image = self.image_name  # type: ignore
+        deployment.python_standalone_dir = "/root"  # type: ignore
+        return BatchInstance(
+            env=EnvironmentConfig(deployment=deployment, repo=repo), problem_statement=problem_statement
+        )
 
 def _slice_spec_to_slice(slice_spec: str) -> slice:
     if slice_spec == "":

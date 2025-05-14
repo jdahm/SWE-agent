@@ -499,10 +499,12 @@ class DefaultAgent(AbstractAgent):
         """Return the history of the agent for this attempt since the last reset,
         processed through all history processors.
         """
-        # Explanation: self.messages retrives from the history
+        # Explanation: self.messages retrives from the history.
         filtered_history = [entry for entry in self.history if entry["agent"] == self.name]  # type: ignore
 
         # Chain the history processors
+        # Explanation: History processors remove previous cache_control markings and add new ones to the last
+        # n_messages IN PLACE.
         messages = filtered_history
         for processor in self.history_processors:
             messages = processor(messages)
@@ -581,6 +583,8 @@ class DefaultAgent(AbstractAgent):
     ### Changes
     def add_prev_to_history(self, prev_history) -> None:
         for message in prev_history:
+            if "cache_control" in message:
+                message.pop("cache_control")
             self._append_history(message)
     ### Changes
 

@@ -16,7 +16,8 @@ tasks:
             --trust-remote-code \
             --enable-auto-tool-choice \
             --tool-call-parser hermes \
-            --enforce-eager"
+            --enforce-eager \
+            --seed 42"
       ]
     datasets:
       - mountPath: /weka/oe-adapt-default

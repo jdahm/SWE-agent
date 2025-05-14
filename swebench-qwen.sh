@@ -1,4 +1,5 @@
 #!/bin/bash
+# bash swebench-qwen.sh qwen3-8b_test1 http://jupiter-cs-aus-119.reviz.ai2.in:23388/v1 openai/Qwen3-8B
 
 echo "RUN_ID: $1"
 
@@ -14,7 +15,7 @@ echo "  Override API: $API_BASE"
 echo "  Override Model: $MODEL_NAME"
 sweagent run-batch \
     --config config/250225_qwen_filemap_simple_review.yaml \
-    --num_workers 10 \
+    --num_workers 1 \
     --instances.type swe_bench \
     --instances.subset lite \
     --instances.split test \

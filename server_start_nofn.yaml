@@ -1,0 +1,30 @@
+version: v2
+budget: ai2/allennlp
+description: "VLLM Server for evals"
+tasks:
+  - name: "vllm-job"
+    hostNetworking: true
+    image:
+      beaker: ai2/pytorch2.0.0-cuda11.8-python3.10
+    command: ["/bin/sh", "-c"]
+    arguments:
+      [
+        "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
+          vllm serve $MODEL_NAME --port $SERVING_PORT \
+            --tensor-parallel-size 8 \
+            --max-model-len 32768 \
+            --trust-remote-code \
+            --enforce-eager"
+      ]
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    constraints:
+      cluster:
+        - ai2/jupiter-cirrascale-2
+        - ai2/ceres-cirrascale
+    resources:
+      gpuCount: 8
+    context:
+      priority: high

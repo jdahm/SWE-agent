@@ -4,12 +4,8 @@ echo "Directory: $1"
 sweagent run-batch \
     --config config/250225_anthropic_call_find.yaml \
     --num_workers 32 \
-    --instances.type find \
-    --instances.path ../datagen/instances.yaml  \
+    --instances.type file \
+    --instances.path /weka/oe-adapt-default/ethans/datagen/data_find/post_instances.yaml \
     --instances.shuffle=False \
-    --output_dir="../datagen/synthetic/find/$1" \
-    --find_task True \
+    --output_dir="../datagen/synthetic/find/distill/$1" \
     --agent.model.api_key $ANTHROPIC_API_KEY:::$ANTHROPIC_API_KEY1:::$ANTHROPIC_API_KEY2:::$ANTHROPIC_API_KEY3:::$ANTHROPIC_API_KEY4
-
-cd analysis && bash traj_runner.sh ../datagen/synthetic/find/$1
-cd ..

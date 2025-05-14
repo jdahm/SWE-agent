@@ -615,36 +615,37 @@ class RunBatch:
         return result
 
     def _run_instance_find(self, instance: BatchInstance) -> AgentRunResult:
-        output_dir = Path(self.output_dir) / instance.id
+        output_dir = Path(self.output_dir) / instance.problem_statement.id
         output_dir.mkdir(parents=True, exist_ok=True)
-        self.agent_config.name = f"{instance.id}"
+        self.agent_config.name = f"{instance.problem_statement.id}"
         agent = get_agent_from_config(self.agent_config)
         single_run_replay_config = RunSingleConfig(
             agent=self.agent_config,
             problem_statement=instance.problem_statement,
             env=instance.env,
         )
-        (output_dir / f"{instance.id}.config.yaml").write_text(
+        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
             yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
         )
         agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
-        agent.add_hook(SetStatusAgentHook(instance.id, self._progress_manager.update_instance_status))
-        self._progress_manager.update_instance_status(instance.id, "Starting environment")
-        instance.env.name = f"{instance.id}"
+        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
+        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
+        instance.env.name = f"{instance.problem_statement.id}"
         env = SWEEnv.from_config(instance.env)
         env.add_hook(
-            SetStatusEnvironmentHook(instance.id, self._progress_manager.update_instance_status)
+            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
         )
         env.deployment.add_hook(
-            SetStatusDeploymentHook(instance.id, self._progress_manager.update_instance_status)
+            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
         )
         try:
-            # TODO: Modify the working dir (whats plugged into the prompt)
-            # TODO: instantiate env to not be a swebench
             env.start()
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
-            env.communicate(f"git pull {instance.repo_name} && git checkout {instance.commit_id}", timeout=1200)
-            metadata = {"question": instance.question, "start_fn": instance.start_fn, "working_dir": instance.repo_name.split("/")[-1]}
+            extra_fields = instance.problem_statement.get_extra_fields()
+            # env.communicate(f"git clone git@github.com:{extra_fields['repo_name']}.git && cd {extra_fields['repo_name'].split('/')[-1]}", timeout=1200)
+            # env.communicate(f"git checkout {extra_fields['base_commit']} && cd ..", timeout=1200)
+            metadata = {"working_dir": "/testbed"} # working_dir is loaded during tool install so need to have involved override
+            
             result = agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
@@ -658,7 +659,7 @@ class RunBatch:
             raise
         finally:
             env.close()
-        save_predictions(self.output_dir, instance.id, result)
+        save_predictions(self.output_dir, instance.problem_statement.id, result)
         self._chooks.on_instance_completed(result=result)
         return result
 
@@ -806,11 +807,10 @@ class RunBatch:
             env.start()
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
             ### Changes
-            # Added conditionals to include relevant fns or not, and some handling logic
             result = agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
-                output_dir=output_dir,
+                output_dir=output_dir
             )
             ### Changes
         except Exception:
