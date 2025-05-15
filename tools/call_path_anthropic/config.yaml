@@ -9,7 +9,6 @@ tools:
       * State is persistent across command calls and discussions with the user
       * If `path` is a file, `view` displays the result of applying `cat -n`. If `path` is a directory, `view` lists non-hidden files and directories up to 2 levels deep
       * If a `command` generates a long output, it will be truncated and marked with `<response clipped>`
-
     arguments:
       - name: command
         type: string

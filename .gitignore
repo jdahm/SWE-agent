@@ -10,6 +10,7 @@ data/**
 trajectories/*
 Qwen2.5-7B-Instruct
 Qwen2.5-72B-Instruct
+Qwen3-8B
 azure.sh
 
 # -------- automatically generated files --------

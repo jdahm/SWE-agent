@@ -725,7 +725,9 @@ class RunBatch:
                 env=env,
                 output_dir=output_dir,
             )
-            
+            search_agent_save = output_dir / "search_agent.traj"
+            search_agent_save.write_text(search_agent.get_trajectory_data(), indent=2)
+
             search_results = self._process_search(search_result.agent_history, search_result.trajectory)
             # Manually set step count of next agent progress counter
             edit_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
@@ -740,7 +742,9 @@ class RunBatch:
                 output_dir=output_dir,
                 prev_history=search_results[0],
                 prev_trajectory=search_results[1]
-            )            
+            )
+            edit_agent_save = output_dir / "edit_agent.traj"
+            edit_agent_save.write_text(edit_agent.get_trajectory_data(), indent=2)
             ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that

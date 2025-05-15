@@ -770,6 +770,13 @@ class DefaultAgent(AbstractAgent):
         )
         attempt_data["replay_config"] = self.replay_config.model_dump_json() if self.replay_config is not None else None
         attempt_data["environment"] = self._env.name
+        ### Changes
+        if hasattr(self.tools, "config") and hasattr(self.tools.config, "tools"):
+            attempt_data["tool_config"] = {
+                "tools": self.tools.config.tools,
+                "use_function_calling": self.tools.config.use_function_calling
+            }
+        ### Changes
         return attempt_data
 
     def save_trajectory(
@@ -1274,5 +1281,5 @@ class DefaultAgent(AbstractAgent):
         data = self.get_trajectory_data()
 
         ### Changes
-        return AgentRunResult(info=data["info"], trajectory=data["trajectory"], agent_history=self.history)
+        return AgentRunResult(info=data["info"], trajectory=data["trajectory"], agent_history=self.history, tools=self.model.tools.tools)
         ### Changes

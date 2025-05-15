@@ -14,10 +14,9 @@ sweagent run-batch custom \
     --output_dir="trajectories/ethans/$1" \
     --get_call_paths False \
     --search_agent.model.api_base $2 \
-    --search_agent.model.name $3 \
-    --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
+    --search_agent.model.name $3
 
-export SWEBENCH_API_KEY=swb_4P8I_Z6tg6j9VgyQQFw3Pe82ATwI_hqwt9mWL3_tujg_681676c3
+export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
 
 sb-cli submit swe-bench_lite test \
     --predictions_path trajectories/ethans/$1/preds.json \

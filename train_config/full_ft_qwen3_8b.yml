@@ -1,11 +1,11 @@
-exp_name: qwen3-coder-8b-full-lr5e-5-warmup5
+exp_name: qwen3-8b-full-lr5e-5-warmup5
 output_dir: /weka/oe-adapt-default/ethans/llm-weights/outputs/${exp_name}
 
 # Model Arguments
 model:
-  _component_: torchtune.models.qwen2_5.qwen2_5_7b_instruct
+  _component_: 
 
-tokenizer:
+tokenizer: 
   _component_: torchtune.models.qwen2_5.qwen2_5_tokenizer
   path: /weka/oe-adapt-default/ethans/llm-weights/Qwen3-8B/vocab.json
   merges_file: /weka/oe-adapt-default/ethans/llm-weights/Qwen3-8B/vocab.json/merges.txt
