@@ -10,6 +10,7 @@ import json
 import re
 import os
 from typing import Dict, Any, List
+from tqdm import tqdm
 
 def get_args():
     parser = argparse.ArgumentParser()
@@ -360,6 +361,7 @@ def main_patch_recall() -> None:
     args.directory is generation directory
     """
     args = get_args()
+    print("Loaded args...")
     ### Pull trace instances to analyze as well
     trace_ids = set()
     with open("../swe_bench_traces/labels.jsonl", "r") as f:
@@ -376,6 +378,7 @@ def main_patch_recall() -> None:
     with open(args.gold_patch, "r") as f:
         gold_patches = json.load(f)
     i = 0
+    print("Loaded gold patches...")
     for instance_id in subfolders:
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
         if not os.path.isfile(traj_path):
@@ -391,7 +394,7 @@ def main_patch_recall() -> None:
             "recall": sum([res["recall"] for filename, res in patch_recall.items()]) / len(patch_recall),
             "recall_dict": patch_recall,
             "length": len(formatted_steps),
-            "repetition": find_repetition(formatted_steps),
+            # "repetition": find_repetition(formatted_steps),
         }
         print(f"\t{predictions[instance_id]['recall']}")
         # i += 1
@@ -603,5 +606,5 @@ def main_find():
 
 if __name__ == "__main__":
     # main_locate_path()
-    main_find()
-    # main_patch_recall()
+    # main_find()
+    main_patch_recall()

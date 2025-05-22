@@ -375,29 +375,29 @@ class EditTool:
         self.validate_path(command, _path)
         if command == "view":
             return self.view(_path, view_range)
-        elif command == "create":
-            if file_text is None:
-                print("Parameter `file_text` is required for command: create")
-                sys.exit(1)
-            self.create_file(_path, file_text)
-            return None
-        elif command == "str_replace":
-            if old_str is None:
-                print("Parameter `old_str` is required for command: str_replace")
-                sys.exit(2)
-            return self.str_replace(_path, old_str, new_str)
-        elif command == "insert":
-            if insert_line is None:
-                print("Parameter `insert_line` is required for command: insert")
-                sys.exit(3)
-            if new_str is None:
-                print("Parameter `new_str` is required for command: insert")
-                sys.exit(4)
-            return self.insert(_path, insert_line, new_str)
-        elif command == "undo_edit":
-            return self.undo_edit(_path)
+        # elif command == "create":
+        #     if file_text is None:
+        #         print("Parameter `file_text` is required for command: create")
+        #         sys.exit(1)
+        #     self.create_file(_path, file_text)
+        #     return None
+        # elif command == "str_replace":
+        #     if old_str is None:
+        #         print("Parameter `old_str` is required for command: str_replace")
+        #         sys.exit(2)
+        #     return self.str_replace(_path, old_str, new_str)
+        # elif command == "insert":
+        #     if insert_line is None:
+        #         print("Parameter `insert_line` is required for command: insert")
+        #         sys.exit(3)
+        #     if new_str is None:
+        #         print("Parameter `new_str` is required for command: insert")
+        #         sys.exit(4)
+        #     return self.insert(_path, insert_line, new_str)
+        # elif command == "undo_edit":
+        #     return self.undo_edit(_path)
         print(
-            f'Unrecognized command {command}. The allowed commands for the {self.name} tool are: "view", "create", "str_replace", "insert", "undo_edit"'
+            f'Unrecognized command {command}. The allowed commands for the {self.name} tool are: "view"'
         )
         sys.exit(5)
 

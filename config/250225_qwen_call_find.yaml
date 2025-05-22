@@ -16,6 +16,9 @@ agent:
 
       I have a script calling {{start_fn}}. In the subsequent call stack, {{question}}
       Your task is to find the name of the function that is responsible for the specified behavior.
+      Follow these steps to solve the task:
+      1. As a first step, it might be a good idea to explore and understand the functions called as a result of {{start_fn}}. 
+      2. Once you have found the function, write its name in <output> tags.
       The target function may be many levels down, so your thinking should be thorough and it's fine if it's very long.
       When you are done, submit immediately.
     next_step_template: |-

@@ -726,7 +726,9 @@ class RunBatch:
                 output_dir=output_dir,
             )
             search_agent_save = output_dir / "search_agent.traj"
-            search_agent_save.write_text(search_agent.get_trajectory_data(), indent=2)
+            search_agent_save.write_text(json.dumps(search_agent.get_trajectory_data(), indent=2))
+            if "litellm.APIError" in search_agent.get_trajectory_data()["trajectory"][0]["response"]:
+                raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
 
             search_results = self._process_search(search_result.agent_history, search_result.trajectory)
             # Manually set step count of next agent progress counter
@@ -734,6 +736,7 @@ class RunBatch:
             edit_status_hook._i_step = len(search_results[1])
             edit_agent.add_hook(edit_status_hook)
 
+            env.hard_reset()
             # We technically only need to pass in the previous history but we also set the previous
             # trajectory so that the agent state is consistent
             result = edit_agent.run(
@@ -744,7 +747,7 @@ class RunBatch:
                 prev_trajectory=search_results[1]
             )
             edit_agent_save = output_dir / "edit_agent.traj"
-            edit_agent_save.write_text(edit_agent.get_trajectory_data(), indent=2)
+            edit_agent_save.write_text(json.dumps(edit_agent.get_trajectory_data(), indent=2))
             ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that
@@ -850,6 +853,17 @@ class RunBatch:
         if exit_status == "early_exit" or exit_status is None:
             self.logger.warning(f"Found existing trajectory with no exit status: {log_path}. Removing.")
             log_path.unlink()
+            return False
+        
+        if exit_status == "exit_error":
+            self.logger.warning(f"Found existing trajectory with exit error: {log_path}. Removing.")
+            log_path.unlink()
+            return False
+        
+        search_agent_path = self.output_dir / instance.problem_statement.id / "search_agent.traj"
+        edit_agent_path = self.output_dir / instance.problem_statement.id / "edit_agent.traj"
+        if search_agent_path.exists() and not edit_agent_path.exists():
+            self.logger.warning("Found search but no edit")
             return False
 
         self.logger.info(f"⏭️ Skipping existing trajectory: {log_path}")

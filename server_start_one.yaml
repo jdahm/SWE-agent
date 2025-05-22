@@ -11,7 +11,7 @@ tasks:
       [
         "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
           vllm serve $MODEL_NAME --port $SERVING_PORT \
-            --tensor-parallel-size 8 \
+            --tensor-parallel-size $TPS \
             --max-model-len 32768 \
             --trust-remote-code \
             --enable-auto-tool-choice \
@@ -28,6 +28,6 @@ tasks:
         - ai2/jupiter-cirrascale-2
         - ai2/ceres-cirrascale
     resources:
-      gpuCount: 8
+      gpuCount: $TPS
     context:
       priority: high

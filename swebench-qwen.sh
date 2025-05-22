@@ -15,7 +15,7 @@ echo "  Override API: $API_BASE"
 echo "  Override Model: $MODEL_NAME"
 sweagent run-batch \
     --config config/250225_qwen_filemap_simple_review.yaml \
-    --num_workers 1 \
+    --num_workers 10 \
     --instances.type swe_bench \
     --instances.subset lite \
     --instances.split test \
