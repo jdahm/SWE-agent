@@ -678,14 +678,24 @@ class RunBatch:
         last_view = 0
         history = copy.deepcopy(history)
         for i, step in enumerate(history):
-            # Remove thinking tokens
-            if step['role'] == 'assistant' and '<think>' in step['content']:
-                content = step['content'].strip()
-                if content.startswith("<think>\n"):
-                    content = content[len("<think>\n"):]
-                if content.endswith("\n</think>"):
-                    content = content[:-len("\n</think>"):]
-                step['content'] = content
+            # Add thinking tokens
+            if step['role'] == 'assistant': # and '<think>' in step['content']:
+                if "Qwen3" not in self.search_agent_config.model.name and "Qwen3" in self.edit_agent_config.model.name:
+                    # Add in <think> tokens if Qwen3 is the editor but not the searcher
+                    # content = step['content'].strip()
+                    # content = "\n".join(["<think>", content, "</think>"])
+                    # step['content'] = content
+                    # step['thought'] = content
+                    pass
+                elif "Qwen3" in self.search_agent_config.model.name and "Qwen3" not in self.edit_agent_config.model.name:
+                    # Remove <think> tokens if Qwen3 is the searcher but not editor
+                    content = step['content'].strip()
+                    if content.startswith("<think>\n"):
+                        content = content[len("<think>\n"):]
+                    if content.endswith("\n</think>"):
+                        content = content[:-len("\n</think>"):]
+                    step['content'] = content
+                    step['thought'] = content
             # Track latest view
             if step['role'] == 'assistant' and 'str_replace_editor view' in step['action']:
                 last_view = i
@@ -698,6 +708,8 @@ class RunBatch:
                 last_view = i
         t_trajectory = trajectory[:last_view+1] # Trajectory steps do not differentiate action/observation so slice to +1
         return t_history, t_trajectory
+    
+    # def _preprocess_edit(self, history, trajectory):
 
     def _custom_run_instance(self, instance: BatchInstance) -> AgentRunResult:
         output_dir = Path(self.output_dir) / instance.problem_statement.id
@@ -855,7 +867,7 @@ class RunBatch:
             log_path.unlink()
             return False
         
-        if exit_status == "exit_error":
+        if "exit_error" in exit_status:
             self.logger.warning(f"Found existing trajectory with exit error: {log_path}. Removing.")
             log_path.unlink()
             return False

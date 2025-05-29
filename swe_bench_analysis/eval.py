@@ -15,7 +15,7 @@ from tqdm import tqdm
 def get_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('-d','--directory', help='directory of generated trajectories using model')
-    parser.add_argument('-g', '--gold_patch', help="gold patches", default="../swe_bench_analysis/output.jsonl")
+    parser.add_argument('-g', '--gold_patch', help="gold patches", default="../swe_bench_analysis/patch_line_ranges.jsonl")
     parser.add_argument('-o','--output', help='output file name', default="output.jsonl")
     parser.add_argument('-l', '--labels', default="../swe_bench_paths/data/labelled_calls_fixed/")
     parser.add_argument('-c', '--call_path_dir', default="../swe_bench_paths/data/labelled_calls_fixed/")
@@ -603,8 +603,36 @@ def main_find():
     print(f'Format: {sum([v["formatted"] for k, v in predictions.items()])} / {len(predictions)}')
     # print(f'')
 
+### Based on hunk count
+def get_hunk_args():
+    parser = argparse.ArgumentParser()
+    # To extract edited lines in ground truth patches for each instance
+    parser.add_argument('-f', '--hunk_counts', default="hunk_counts.json")
+    parser.add_argument('-r', '--report')
+    parser.add_argument('-n', '--number', type=int, default=1)
+    return parser.parse_args()
+
+def main_eval_hunk_limit():
+    args = get_hunk_args()
+    with open(args.hunk_counts, "r") as f:
+        hunk_counts = json.load(f)
+    with open(args.report, 'r') as f:
+        report = json.load(f)
+    total = 0
+    submitted = len(report["submitted_ids"])
+    resolved = 0
+    for instance_id in report["submitted_ids"]:
+        if hunk_counts[instance_id] <= args.number:
+            total += 1
+            if instance_id in report["resolved_ids"]:
+                resolved += 1
+    print(args.report, "=====")
+    print("Total:", f"{resolved}/300")
+    print("Submitted:", f"{resolved}/{submitted}")
+    print("Hunk Count:", f"{resolved}/{total}")
 
 if __name__ == "__main__":
     # main_locate_path()
     # main_find()
     main_patch_recall()
+    # main_eval_hunk_limit()

@@ -1,6 +1,6 @@
 version: v2
 budget: ai2/allennlp
-description: "VLLM Server for evals"
+description: "$MODEL_NAME  $SERVING_PORT  $SEED"
 tasks:
   - name: "vllm-job"
     hostNetworking: true
@@ -17,7 +17,7 @@ tasks:
             --enable-auto-tool-choice \
             --tool-call-parser hermes \
             --enforce-eager \
-            --seed 42"
+            --seed $SEED"
       ]
     datasets:
       - mountPath: /weka/oe-adapt-default

@@ -1,0 +1,46 @@
+MODEL_NAME=$1
+shift
+
+PORT=$1
+shift
+
+DO_SAMPLE=$1
+shift
+
+TPS=$1
+shift
+
+SEED=$1
+shift
+
+echo "MODEL_NAME=$MODEL_NAME"
+echo "PORT=$PORT, should be >20000, note will be served in 8000 externally"
+
+export MODEL_NAME=$MODEL_NAME
+export SERVING_PORT=$PORT
+
+if [[ -n "$DO_SAMPLE" ]]; then
+    export DO_SAMPLE=$DO_SAMPLE
+    echo "DO_SAMPLE=$DO_SAMPLE"
+else
+    export DO_SAMPLE="True"
+    echo "DEFAULT DO_SAMPLE=True"
+fi
+
+if [[ -n "$TPS" ]]; then
+    export TPS=$TPS
+    echo "TENSOR PARALLEL SIZE=$TPS"
+else
+    export TPS="4"
+    echo "DEFAULT TENSOR PARALLEL SIZE=4"
+fi
+
+if [[ -n "$SEED" ]]; then
+    export SEED=$SEED
+    echo "SEED=$SEED"
+else
+    export SEED="42"
+    echo "SEED=42"
+fi
+
+cat server_start_parse.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace ai2/open-coding-agent -

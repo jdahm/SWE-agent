@@ -73,6 +73,55 @@ def main_patch_lines():
     with open(args.output_file, "w") as f:
         json.dump(predictions, f)
 
+### For getting number of changed fns (roughly) per patch
+def get_hunk_args():
+    parser = argparse.ArgumentParser()
+    # To extract edited lines in ground truth patches for each instance
+    parser.add_argument('-p', '--patch_dir')
+    parser.add_argument('-o', '--output')
+    return parser.parse_args()
+
+def get_hunk_count(patch_path):
+    hunk_count = 0    
+
+    with open(patch_path) as f:
+        for line in f:
+            # Mark start of hunk (reset line count)
+            if line.startswith('@@'):
+                # Searches for +{start_line}, {number of lines in hunk}
+                match = re.search(r'\-(\d+)(?:,(\d+))?', line)
+                if match:
+                    hunk_count += 1
+    return hunk_count
+
+def main_count_hunks():
+    args = get_hunk_args()
+    subfolders = sorted(os.listdir(args.patch_dir))
+    results = {}
+    for filename in subfolders:
+        instance_id, _ = os.path.splitext(filename)
+        print(instance_id)
+        hunks_by_file = get_hunk_count(os.path.join(args.patch_dir, filename))
+        results[instance_id] = hunks_by_file
+    with open(args.output, "w") as f:
+        json.dump(results, f, indent=4)
+    print("Saved to", args.output)
+
+### For checking repetition in trajectories
+
+def get_rep_args():
+    parser = argparse.ArgumentParser()
+    # To extract edited lines in ground truth patches for each instance
+    parser.add_argument('-d', '--traj_dir')
+    return parser.parse_args()
+
+def main_repetition():
+    args = get_rep_args()
+    subfolders = sorted(os.listdir(args.traj_dir))
+    for folder in subfolders:
+        traj_path = os.path.join(args.traj_dir, folder, f"{folder}.traj")
+
+
 ### For getting call pairs to for the task of finding the call path between
 
 def remove_lineno(fn):
@@ -198,4 +247,5 @@ def main_create_questions():
 
 if __name__ == "__main__":
     # main_call_pairs()
-    main_create_questions()
+    # main_create_questions()
+    main_count_hunks()
