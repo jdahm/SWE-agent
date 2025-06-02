@@ -78,6 +78,7 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
     search_agent: AgentConfig = Field(description="Agent options.")
     edit_agent: AgentConfig = Field(description="Agent options.")
+    # compress_tool: AgentConfig = Field(description="Agent options.") # TODO: Change to Tool Config
     output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
     suffix: str = ""
     """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
@@ -244,6 +245,7 @@ class RunBatch:
         ### Changes
         search_agent_config: AgentConfig | None = None,
         edit_agent_config: AgentConfig | None = None,
+        compress_tool_config: AgentConfig | None = None,
         keep_id: str = "",
         skip_id: str = "",
         connect_fns: bool = False,
@@ -280,6 +282,7 @@ class RunBatch:
             self.logger.info("Using custom search agent and edit agent...")
             self.search_agent_config = search_agent_config
             self.edit_agent_config = edit_agent_config
+            self.compress_tool_config = compress_tool_config
         ### Changes
         self.output_dir = output_dir
         self._raise_exceptions = raise_exceptions
@@ -674,6 +677,9 @@ class RunBatch:
         agent.replay_config = replay_config
         return agent
     
+    def _initialize_tool(self, instance, agent_name, agent_config):
+        pass
+    
     def _process_search(self, history, trajectory):
         last_view = 0
         history = copy.deepcopy(history)
@@ -718,6 +724,8 @@ class RunBatch:
         search_agent = self._initialize_agent(instance, "search", self.search_agent_config)
         search_agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
         edit_agent = self._initialize_agent(instance, "edit", self.edit_agent_config)
+        if self.compress_tool_config:
+            compress_tool = self._initialize_tool(instance, "compress", self.compress_tool_config)
         ###
         self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
         instance.env.name = f"{instance.problem_statement.id}"
@@ -732,6 +740,7 @@ class RunBatch:
             env.start()
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
             ### Changes
+            ## Search agent
             search_result = search_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
@@ -748,9 +757,16 @@ class RunBatch:
             edit_status_hook._i_step = len(search_results[1])
             edit_agent.add_hook(edit_status_hook)
 
+            ## Compression agent
+            # if self.compress_tool_config:
+            #     if tokens > compress_threshold * max_tokens:
+            #         compress_history, compress_traj = self._create_compression(compress_tool, search_result)
+
+            ## Edit agent
             env.hard_reset()
             # We technically only need to pass in the previous history but we also set the previous
             # trajectory so that the agent state is consistent
+            edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
@@ -772,7 +788,6 @@ class RunBatch:
         save_predictions(self.output_dir, instance.problem_statement.id, result)
         self._chooks.on_instance_completed(result=result)
         return result
-    ### Changes
 
     ### Changes
     # Process ground truth files into a promptable format

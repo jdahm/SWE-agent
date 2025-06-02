@@ -573,19 +573,19 @@ class EditTool:
             if len(matches) == 0:
                 print(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.") # only original line
                 sys.exit(15)
+            # else:
+            #     dmp = dmp_module.diff_match_patch()
+            #     patches = dmp.patch_make(old_str, new_str)
+            #     correct_old_str = matches[0][0]
+            #     correct_new_str, patch_results = dmp.patch_apply(patches, correct_old_str)
+            #     # If fail to automatically create a good command
+            #     if all(patch_results):
+            #         old_str = correct_old_str
+            #         new_str = correct_new_str
             else:
-                dmp = dmp_module.diff_match_patch()
-                patches = dmp.patch_make(old_str, new_str)
-                correct_old_str = matches[0][0]
-                correct_new_str, patch_results = dmp.patch_apply(patches, correct_old_str)
-                # If fail to automatically create a good command
-                if all(patch_results):
-                    old_str = correct_old_str
-                    new_str = correct_new_str
-                else:
-                    print(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.\nYou probably meant to set old_str to the following string, which IS CONFIRMED to be verbatim:\n{matches[0][0]}")
-                    ### Changes
-                    sys.exit(15)
+                print(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.\nYou probably meant to set old_str to the following string, which IS CONFIRMED to be verbatim:\n{matches[0][0]}")
+                ### Changes
+                sys.exit(15)
         elif occurrences > 1:
             file_content_lines = file_content.split("\n")
             lines = [idx + 1 for idx, line in enumerate(file_content_lines) if old_str in line]
