@@ -1,0 +1,3 @@
+bash swebench-custom-open-fuzzy.sh qwen3-v1v2-14b-nothink-qwen3-14b-fuzzy_custom_run1 http://saturn-cs-aus-230.reviz.ai2.in:23124/v1 openai/Qwen3-v1v2-14B-nothink http://saturn-cs-aus-231.reviz.ai2.in:23014/v1 openai/Qwen3-14B
+bash swebench-custom-claude-fuzzy.sh anthropic-qwen3-14b-fuzzy_custom_run1 anthropic anthropic http://saturn-cs-aus-231.reviz.ai2.in:23014/v1 openai/Qwen3-14B
+bash swebench-custom-claude-fuzzy.sh anthropic-qwen3-8b-fuzzy_custom_run1 anthropic anthropic http://saturn-cs-aus-247.reviz.ai2.in:23880/v1 openai/Qwen3-8B

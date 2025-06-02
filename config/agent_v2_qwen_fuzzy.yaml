@@ -1,0 +1,146 @@
+### Search agent
+search_agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a python code repository in the directory {{working_dir}}. Consider the following PR description:
+
+      <pr_description>
+      {{problem_statement}}
+      </pr_description>
+
+      Can you help me find and read code relevant to <pr_description>?
+      Be brief and precise.
+      When you are done, submit immediately.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 2
+    per_instance_call_limit: 25
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0
+
+### Edit agent
+edit_agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to solve tasks.
+    instance_template: |-
+      Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+      I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
+      Your task is to make the minimal changes to non-tests files in the {{working_dir}} directory to ensure the <pr_description> is satisfied.
+      Follow these steps to resolve the issue:
+      1. Look at the viewed files and edit the sourcecode of the repo to resolve the issue.
+      2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to verify the fix
+      Your thinking should be thorough and so it's fine if it's very long.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    filter:
+      blocklist_error_template: Operation '{{action}}' is not supported by this environment.
+      blocklist:
+        - vim
+        - vi
+        - emacs
+        - nano
+        - nohup
+        - git
+        - gdb
+        - less
+        - tail -f
+        - python -m venv
+        - grep
+        - cat
+        - tail
+        - head
+        - nl
+        - tac
+        - more
+      blocklist_standalone:
+        - python
+        - python3
+        - ipython
+        - bash
+        - sh
+        - /bin/bash
+        - /bin/sh
+        - nohup
+        - vi
+        - vim
+        - emacs
+        - nano
+        - su
+      block_unless_regex:
+        radare2: \b(?:radare2)\b.*\s+-c\s+.*
+        r2: \b(?:radare2)\b.*\s+-c\s+.*
+    bundles:
+      - path: tools/registry
+      - path: tools/no_view_anthropic_fuzzy
+      - path: tools/review_on_submit_m
+      - path: tools/diff_state
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+          1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+            If the reproduction script is failing, please revisit your changes and make sure they are correct.
+            If you have already removed your reproduction script, please ignore this step.
+          2. Remove your reproduction script (if you haven't done so already).
+          3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+            You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+          4. Run the submit command again to confirm.
+
+          Here is a list of all of your changes:
+
+          <diff>
+          {{diff}}
+          </diff>
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 2
+    per_instance_call_limit: 100
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0

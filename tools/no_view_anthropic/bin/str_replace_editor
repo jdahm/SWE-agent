@@ -17,6 +17,7 @@ import io
 
 from registry import registry as REGISTRY
 
+from fuzzywuzzy import fuzz, process
 
 # There are some super strange "ascii can't decode x" errors,
 # that can be solved with setting the default encoding for stdout
@@ -522,7 +523,7 @@ class EditTool:
         # Check if old_str is unique in the file
         occurrences = file_content.count(old_str)
         if occurrences == 0:
-            print(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.")
+            print(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.") # only original line
             sys.exit(15)
         elif occurrences > 1:
             file_content_lines = file_content.split("\n")

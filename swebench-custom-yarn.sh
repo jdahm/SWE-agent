@@ -8,7 +8,7 @@ echo "Edit Model name: $5"
 
 sweagent run-batch custom \
     --config config/agent_v2_qwen.yaml \
-    --num_workers 64 \
+    --num_workers 32 \
     --instances.type swe_bench \
     --instances.subset lite \
     --instances.split test  \
@@ -24,7 +24,8 @@ sweagent run-batch custom \
     --edit_agent.model.name $5 \
     --edit_agent.model.per_instance_cost_limit 0.0 \
     --edit_agent.model.per_instance_call_limit 60 \
-    --edit_agent.model.total_cost_limit 0.0
+    --edit_agent.model.total_cost_limit 0.0 \
+    --skip_id django__django-12284,py-14995,go-11999,go-11848,go-13158,rn-13142,rn-15512,x-11445,x-8801,py-14024,py-15609,py-20639,py-19487,py-24909,go-23299,ib-23299
 
 # export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
 
