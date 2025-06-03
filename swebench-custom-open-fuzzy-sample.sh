@@ -7,7 +7,7 @@ echo "Edit Model API: $4"
 echo "Edit Model name: $5"
 
 sweagent run-batch custom \
-    --config config/agent_v2.1_qwen_fuzzy.yaml \
+    --config config/agent_v2_qwen_fuzzy.yaml \
     --num_workers 50 \
     --instances.type swe_bench \
     --instances.subset lite \

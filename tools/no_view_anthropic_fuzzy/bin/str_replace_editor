@@ -6,6 +6,7 @@ However, we made it python 3.6 compatible and stateless (all state is saved in a
 """
 
 import argparse
+import collections
 import json
 import re
 import subprocess
@@ -563,6 +564,85 @@ class EditTool:
             matches = process.extract(target_string, all_text_chunks, limit=10, scorer=fuzz.ratio)
             
             return matches
+        
+        def find_unique_blocks(old_str, long_text):
+            match_indices = []
+            start_search_idx = 0
+            while True:
+                idx = long_text.find(old_str, start_search_idx)
+                if idx == -1:
+                    break
+                match_indices.append(idx)
+                # Move search start to after the beginning of the current match
+                start_search_idx = idx + 1
+            if not match_indices:
+                return []
+            file_lines_for_processing = long_text.splitlines()
+            
+            # Determine how many lines old_str itself spans
+            num_lines_in_old_str = len(old_str.splitlines())
+            candidate_info_list = []
+            for match_idx in match_indices:
+                # Find the start line number of this match
+                start_line_num = long_text[:match_idx].count('\n')
+                # Find the end line number of this match
+                end_line_num = start_line_num + num_lines_in_old_str
+                # Get the string slice
+                block_lines = file_lines_for_processing[start_line_num : end_line_num + 1]
+                block_str = "\n".join(block_lines) # Reconstruct the string from its lines
+                candidate_info_list.append({
+                    'orig_start_line_idx': start_line_num, # For sorting final output
+                    'current_start_line_idx': start_line_num, # Current start line of expanded block
+                    'current_end_line_idx': end_line_num, # Current end line of expanded block
+                    'text': block_str, # The string content
+                    'is_stuck': False  # True if this candidate can no longer be expanded
+                })
+            # Iteratively expand non-unique candidates
+            max_file_line_idx = len(file_lines_for_processing) - 1
+
+            max_iterations = len(file_lines_for_processing) 
+            iteration_count = 0
+            while iteration_count < max_iterations:
+                iteration_count += 1
+                # Count how many times each current 'text' appears
+                text_counts = collections.Counter(info['text'] for info in candidate_info_list)
+                all_unique = True
+                num_non_unique_and_expandable = 0 # Count items that are duplicates AND can still be expanded
+                for candidate in candidate_info_list:
+                    if text_counts[candidate['text']] > 1:
+                        all_unique = False # Found at least one duplicate
+                        if not candidate['is_stuck']:
+                            num_non_unique_and_expandable += 1
+                if all_unique:
+                    break # All candidates are unique, expansion is complete.
+                if num_non_unique_and_expandable == 0 and not all_unique:
+                    break # All remaining non-unique items are stuck (cannot be expanded further), so we stop.
+
+                made_expansion_in_this_iteration = False
+                for candidate in candidate_info_list:
+                    # Only try to expand if it's part of a non-unique group and not already stuck
+                    if text_counts[candidate['text']] > 1 and not candidate['is_stuck']:
+                        prev_s_idx = candidate['current_start_line_idx']
+                        prev_e_idx = candidate['current_end_line_idx']
+                        # Attempt to expand by one line up and one line down
+                        new_s_idx = max(0, prev_s_idx - 1) # Don't go before line 0
+                        new_e_idx = min(max_file_line_idx, prev_e_idx + 1) # Don't go past last line
+                        if new_s_idx == prev_s_idx and new_e_idx == prev_e_idx:
+                            candidate['is_stuck'] = True # Cannot expand further in any direction
+                        else:
+                            # Update candidate with new expanded boundaries and text
+                            candidate['current_start_line_idx'] = new_s_idx
+                            candidate['current_end_line_idx'] = new_e_idx
+                            expanded_lines = file_lines_for_processing[new_s_idx : new_e_idx + 1]
+                            candidate['text'] = "\n".join(expanded_lines)
+                            made_expansion_in_this_iteration = True # Record that an expansion occurred
+                
+                if not made_expansion_in_this_iteration and not all_unique:
+                    # If no expansion happened in the whole pass (e.g., all were stuck), then stop
+                    break                  
+            # Sort final results by their original appearance order in the file
+            candidate_info_list.sort(key=lambda x: x['orig_start_line_idx'])
+            return candidate_info_list
         ### Changes
 
         # Check if old_str is unique in the file
@@ -573,15 +653,6 @@ class EditTool:
             if len(matches) == 0:
                 print(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.") # only original line
                 sys.exit(15)
-            # else:
-            #     dmp = dmp_module.diff_match_patch()
-            #     patches = dmp.patch_make(old_str, new_str)
-            #     correct_old_str = matches[0][0]
-            #     correct_new_str, patch_results = dmp.patch_apply(patches, correct_old_str)
-            #     # If fail to automatically create a good command
-            #     if all(patch_results):
-            #         old_str = correct_old_str
-            #         new_str = correct_new_str
             else:
                 print(f"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}.\nYou probably meant to set old_str to the following string, which IS CONFIRMED to be verbatim:\n{matches[0][0]}")
                 ### Changes
@@ -592,6 +663,14 @@ class EditTool:
             print(
                 f"No replacement was performed. Multiple occurrences of old_str `{old_str}` in lines {lines}. Please ensure it is unique"
             )
+            ### Changes
+            blocks = find_unique_blocks(old_str, file_content)
+            if len(blocks) > 0:
+                print("Please pick ONE of the following occurrences as the old_str. For more than one replacement, you will need to use str_replace_editor multiple times.")
+                for block in blocks:
+                    print(f"Lines [{block['current_start_line_idx']+1}, {block['current_end_line_idx']+1}]:")
+                    print(block["text"])
+            ### Changes
             sys.exit(16)
 
         if new_str == old_str:
