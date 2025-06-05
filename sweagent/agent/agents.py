@@ -210,7 +210,13 @@ def get_agent_from_config(config: AgentConfig) -> AbstractAgent:
     else:
         msg = f"Unknown agent type: {config.type}"
         raise ValueError(msg)
-
+    
+def get_tool_from_config(config: AgentConfig):
+    if config.type == "default":
+        return CompressTool.from_config(config)
+    else:
+        msg = f"Unknown tool type: {config.type}"
+        raise ValueError(msg)
 
 class RetryAgent(AbstractAgent):
     def __init__(self, config: RetryAgentConfig):
@@ -1052,7 +1058,7 @@ class DefaultAgent(AbstractAgent):
             e.step = step  # type: ignore
             raise
 
-    def forward_with_handling(self, history: list[dict[str, str]]) -> StepOutput:
+    def forward_with_handling(self, history: list[dict[str, str],]) -> StepOutput:
         """Forward the model and handle errors, requerying the model if we can.
         For example, if the model outputs a bash command that has syntax errors,
         we will not execute it but requery the model for a corrected command.
@@ -1200,6 +1206,155 @@ class DefaultAgent(AbstractAgent):
             "Exit due to repeated format/blocklist/bash syntax errors",
         )
 
+    def forward_with_compression(self, history: list[dict[str, str],], compress_tools: None) -> StepOutput:
+        """Forward the model and handle errors, requerying the model if we can.
+        For example, if the model outputs a bash command that has syntax errors,
+        we will not execute it but requery the model for a corrected command.
+
+        Note: This will update the trajectory, but not the history.
+
+        Args:
+            history: history to forward
+
+        Returns:
+            step_output: step output
+        """
+
+        def handle_error_with_autosubmission(exit_status: str, message: str) -> StepOutput:
+            """Attempts to autosubmit (extract patch from the environment) and stops the loop."""
+            self.logger.warning(message)
+            return self.attempt_autosubmission_after_error(
+                StepOutput(
+                    thought=message,
+                    exit_status=exit_status,
+                    output=message,
+                    done=True,
+                )
+            )
+
+        def handle_error_with_retry(exception: Exception, template: str, n_requeries: int) -> list[dict[str, str]]:
+            """Requeries the model if the error is a format/blocklist/bash syntax error."""
+            self.logger.warning("Requerying model after %s (%dth requery)", type(exception).__name__, n_requeries)
+            step: StepOutput = getattr(exception, "step", StepOutput())
+            self.add_step_to_trajectory(step)
+            exception_message = getattr(exception, "message", "")
+            if not exception_message:
+                try:
+                    exception_message = exception.args[0]
+                except (IndexError, AttributeError):
+                    pass
+            return self.get_model_requery_history(
+                error_template=template,
+                **step.to_template_format_dict(),
+                **getattr(exception, "extra_info", {}),
+                exception_message=exception_message,
+            )
+
+        n_format_fails = 0
+        while n_format_fails < self.max_requeries:
+            try:
+                return self.forward(history)
+
+            except ContextWindowExceededError:
+                n_format_fails += 1
+                self.logger.error("Context Window Error - Compressing...") # Same reason
+                compressed_results = compress_tools.run(history, self.trajectory)
+                self.history = compressed_results[0] # procsseed history
+                self._trajectory = compressed_results[1] # raw trajectory
+                return self.forward_with_handling(self.messages) # Processed history
+            # Errors that are raised
+
+            except KeyboardInterrupt:
+                raise
+
+            # Errors that cause requery
+
+            except FormatError as e:
+                n_format_fails += 1
+                history = handle_error_with_retry(
+                    exception=e, template=self.tools.config.format_error_template, n_requeries=n_format_fails
+                )
+            except _BlockedActionError as e:
+                n_format_fails += 1
+                history = handle_error_with_retry(
+                    exception=e, template=self.tools.config.filter.blocklist_error_template, n_requeries=n_format_fails
+                )
+            except ContentPolicyViolationError:
+                self.logger.warning("Content policy violation, trying to resample")
+                n_format_fails += 1
+                # Try if simply resampling helps here
+                pass
+            except BashIncorrectSyntaxError as e:
+                n_format_fails += 1
+                history = handle_error_with_retry(
+                    exception=e,
+                    template=self.templates.shell_check_error_template,
+                    n_requeries=n_format_fails,
+                )
+            except _RetryWithOutput as e:
+                history = handle_error_with_retry(
+                    exception=e,
+                    template=self.templates.next_step_template,
+                    n_requeries=n_format_fails,
+                )
+            except _RetryWithoutOutput:
+                pass
+                # Requery with the same template as the last step
+
+            # Errors that cause exit
+            except _TotalExecutionTimeExceeded:
+                self.logger.exception("Exiting due to total execution time exceeded", exc_info=True)
+                return handle_error_with_autosubmission(
+                    "exit_total_execution_time",
+                    "Exit due to total execution time exceeded",
+                )
+
+            except CommandTimeoutError:
+                self.logger.exception("Exiting due to multiple consecutive command timeouts", exc_info=True)
+                return handle_error_with_autosubmission(
+                    "exit_command_timeout",
+                    "Exit due to multiple consecutive command timeouts",
+                )
+            except TotalCostLimitExceededError:
+                raise
+            except CostLimitExceededError:
+                return handle_error_with_autosubmission(
+                    "exit_cost",
+                    "Exit due to cost limit",
+                )
+            except RetryError as e:
+                self.logger.exception(f"Exiting due to retry error: {e}", exc_info=True)
+                return handle_error_with_autosubmission(
+                    "exit_api",
+                    f"Exit due to retry error: {e}",
+                )
+            except SwerexException as e:
+                self.logger.exception(f"Exiting due to environment error: {e}", exc_info=True)
+                return handle_error_with_autosubmission(
+                    "exit_environment_error",
+                    f"Exit due to environment error: {e}",
+                )
+            except RuntimeError as e:
+                self.logger.exception(f"Exiting due to runtime error: {e}", exc_info=True)
+                return handle_error_with_autosubmission(
+                    "exit_error",
+                    f"Exit due to runtime error: {e}",
+                )
+            except Exception as e:
+                self.logger.exception(f"Exiting due to unknown error: {e}", exc_info=True)
+                return handle_error_with_autosubmission(
+                    "exit_error",
+                    f"Exit due to unknown error: {e}",
+                )
+        self.logger.exception(
+            "Exit due to repeated format/blocklist/bash syntax errors",
+            exc_info=True,
+        )
+        return handle_error_with_autosubmission(
+            "exit_format",
+            "Exit due to repeated format/blocklist/bash syntax errors",
+        )
+
     def add_step_to_trajectory(self, step: StepOutput) -> None:
         trajectory_step = TrajectoryStep(
             {
@@ -1215,7 +1370,7 @@ class DefaultAgent(AbstractAgent):
         )
         self.trajectory.append(trajectory_step)
 
-    def step(self) -> StepOutput:
+    def step(self, compress_tool) -> StepOutput:
         """Run a step of the agent. This is a wrapper around `self.forward_with_handling`
         with additional bookkeeping:
 
@@ -1231,7 +1386,10 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_step_start()
         n_step = len(self.trajectory) + 1
         self.logger.info("=" * 25 + f" STEP {n_step} " + "=" * 25)
-        step_output = self.forward_with_handling(self.messages)
+        if compress_tool:
+            step_output = self.forward_with_compression(self.messages, compress_tool)
+        else:
+            step_output = self.forward_with_handling(self.messages)
         self.add_step_to_history(step_output)
 
         self.info["submission"] = step_output.submission
@@ -1251,7 +1409,8 @@ class DefaultAgent(AbstractAgent):
         output_dir: Path = Path("."),
         metadata: Optional[dict] = None, # For subtask of finding function based on description
         prev_history: list = [],
-        prev_trajectory: list = []
+        prev_trajectory: list = [],
+        compress_tool: Any = None
     ) -> AgentRunResult:
         """Run the agent on a problem instance. This method contains the
         main loop that repeatedly calls `self._step` until the problem is solved.
@@ -1270,7 +1429,7 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_run_start()
         step_output = StepOutput()
         while not step_output.done:
-            step_output = self.step()
+            step_output = self.step(compress_tool=compress_tool)
             self.save_trajectory()
         self._chook.on_run_done(trajectory=self.trajectory, info=self.info)
 
@@ -1283,3 +1442,93 @@ class DefaultAgent(AbstractAgent):
         ### Changes
         return AgentRunResult(info=data["info"], trajectory=data["trajectory"], agent_history=self.history, tools=self.model.tools.tools)
         ### Changes
+
+class CompressTool():
+    def __init__(
+        self,
+        model: AbstractModel,
+        config: DefaultAgentConfig,
+        name: str = "main",
+    ):
+        self.name = name
+        self.model = model
+        self.max_requeries = config.max_requeries
+        self.config = config
+        self.logger = get_logger("swea-agent", emoji="🤠")
+        self.history_processors = config.history_processors
+
+        #: Count how many timeout errors have occurred consecutively. Kills agent
+        #: after 5 of them.
+        self._n_consecutive_timeouts = 0
+        self._total_execution_time = 0.0
+
+    @classmethod
+    def from_config(cls, config: DefaultAgentConfig) -> Self:
+        # To ensure that all models stay completely independent, we deepcopy the
+        # model config, because it lives on as a property in the model, tools, etc.
+        config = config.model_copy(deep=True)
+        model = get_model(config.model, config.tools)
+        return cls(
+            model=model,
+            config=config,
+        )
+    
+    def run(self, history, trajectory):
+        """
+        Replaces history, adds to trajectory.
+        History should be pre history processors.
+        """
+        trajectory = copy.deepcopy(trajectory)
+        history = copy.deepcopy(history)
+        self._add_user_message_to_history(history, self.config.templates.instance_template)
+        messages = self._process_history(history)
+        self._update_trajectory(trajectory, self.config.templates.instance_template, messages)
+        result = self.model.query(messages)["message"]
+        new_history = history[:2] # [history[0]]
+        self._add_user_message_to_history(new_history, result)
+        self._add_user_message_to_history(new_history, self.config.templates.next_step_template)
+
+        return new_history, trajectory
+    
+    def _process_history(self, history):
+        filtered_history = [entry for entry in history if entry["agent"] == self.name]  # type: ignore
+        # Chain the history processors
+        messages = filtered_history
+        for processor in self.history_processors:
+            messages = processor(messages)
+        return messages  # type: ignore
+    
+    def _update_trajectory(
+        self, trajectory, model_output, messages     
+    ):
+        trajectory_step = TrajectoryStep(
+            {
+                "action": "",
+                "observation": "",
+                "response": model_output,
+                "thought": model_output,
+                "execution_time": 0.0,
+                "state": {},
+                "messages": messages,
+                "extra_info": {},
+            },
+        )
+        trajectory.append(trajectory_step)
+
+    def _create_new_history(
+        self, history, message
+    ):
+        history = [history[0], history[-1]]
+        return history
+
+    def _add_user_message_to_history(
+        self, history, message: str,
+    ):
+        self.logger.info(f"🤖 MODEL INPUT\n{message}", extra={"highlighter": None})
+        history_item: dict[str, Any] = {
+            "role": "user",
+            "content": message,
+            "agent": "main",
+            "message_type": "observation",
+        } 
+        history.append(history_item)

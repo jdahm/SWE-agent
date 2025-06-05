@@ -108,7 +108,7 @@ edit_agent:
         r2: \b(?:radare2)\b.*\s+-c\s+.*
     bundles:
       - path: tools/registry
-      - path: tools/no_view_anthropic
+      - path: tools/no_view_anthropic_fuzzy
       - path: tools/review_on_submit_m
       - path: tools/diff_state
     enable_bash_tool: true
@@ -146,7 +146,7 @@ edit_agent:
     delay: 0.0
 
 ### Compress agent
-compress_agent:
+compress_tool:
   type: default
   templates:
     system_template: |-
@@ -211,8 +211,8 @@ compress_agent:
       6. Current Work:
         [Precise description of current work]
 
-      7. Optional Next Step:
-        [Optional Next step to take]
+      7. Next Step:
+        [Next step to take]
 
       </summary>
       </example>
@@ -229,11 +229,30 @@ compress_agent:
       # Summary instructions
       When you are using compact - please focus on test output and code changes. Include file reads verbatim.
       </example>
+    next_step_template: |-
+      Can you continue helping me with the coding task described above? Your work was interrupted earlier. I have provided you with a summary of your work so far.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
   model:
-    name: anthropic/claude-3-7-sonnet-20250219
+    name: anthropic/claude-opus-4-20250514
     api_key: $ANTHROPIC_API_KEY
-    per_instance_cost_limit: 2
-    per_instance_call_limit: 25
+    per_instance_cost_limit: 10
+    per_instance_call_limit: 3
     total_cost_limit: 1000.0
     temperature: 0.0
     delay: 0.0

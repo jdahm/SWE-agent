@@ -50,7 +50,7 @@ from openai import APIConnectionError
 from rich.live import Live
 from swerex.deployment.hooks.status import SetStatusDeploymentHook
 
-from sweagent.agent.agents import AgentConfig, get_agent_from_config
+from sweagent.agent.agents import AgentConfig, get_agent_from_config, get_tool_from_config
 from sweagent.agent.hooks.status import SetStatusAgentHook
 from sweagent.environment.hooks.status import SetStatusEnvironmentHook
 from sweagent.environment.swe_env import SWEEnv
@@ -78,7 +78,7 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
     search_agent: AgentConfig = Field(description="Agent options.")
     edit_agent: AgentConfig = Field(description="Agent options.")
-    # compress_tool: AgentConfig = Field(description="Agent options.") # TODO: Change to Tool Config
+    compress_tool: AgentConfig = None # TODO: Change to Tool Config
     output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
     suffix: str = ""
     """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
@@ -354,6 +354,7 @@ class RunBatch:
                 agent_config=None,
                 search_agent_config=config.search_agent,
                 edit_agent_config=config.edit_agent,
+                compress_tool_config=config.compress_tool,
                 output_dir=config.output_dir,
                 raise_exceptions=config.raise_exceptions,
                 redo_existing=config.redo_existing,
@@ -418,8 +419,8 @@ class RunBatch:
         add_logger_names_to_stream_handlers()
         # Set all stream handlers to WARNING and set everything where we want to have
         # more verbosity explicitly
-        set_stream_handler_levels(logging.WARNING)
-        self.logger.setLevel(logging.TRACE)  # type: ignore
+        set_stream_handler_levels(logging.ERROR)
+        self.logger.setLevel(logging.ERROR)  # type: ignore
 
         with Live(self._progress_manager.render_group):
             with ThreadPoolExecutor(max_workers=self._num_workers) as executor:
@@ -677,8 +678,9 @@ class RunBatch:
         agent.replay_config = replay_config
         return agent
     
-    def _initialize_tool(self, instance, agent_name, agent_config):
-        pass
+    def _initialize_tool(self, tool_config):
+        tool = get_tool_from_config(tool_config)
+        return tool
     
     def _process_search(self, history, trajectory):
         last_view = 0
@@ -725,7 +727,7 @@ class RunBatch:
         search_agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
         edit_agent = self._initialize_agent(instance, "edit", self.edit_agent_config)
         if self.compress_tool_config:
-            compress_tool = self._initialize_tool(instance, "compress", self.compress_tool_config)
+            compress_tool = self._initialize_tool(self.compress_tool_config)
         ###
         self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
         instance.env.name = f"{instance.problem_statement.id}"
@@ -757,10 +759,10 @@ class RunBatch:
             edit_status_hook._i_step = len(search_results[1])
             edit_agent.add_hook(edit_status_hook)
 
-            ## Compression agent
+            # ## Compression agent
             # if self.compress_tool_config:
-            #     if tokens > compress_threshold * max_tokens:
-            #         compress_history, compress_traj = self._create_compression(compress_tool, search_result)
+            #     if search_agent.model.stats._total_tokens > 0.9 * 32768:
+            #         search_results = compress_tool.run(search_results[0], search_results[1])
 
             ## Edit agent
             env.hard_reset()
@@ -772,7 +774,8 @@ class RunBatch:
                 env=env,
                 output_dir=output_dir,
                 prev_history=search_results[0],
-                prev_trajectory=search_results[1]
+                prev_trajectory=search_results[1],
+                compress_tool=compress_tool if self.compress_tool_config else None
             )
             edit_agent_save = output_dir / "edit_agent.traj"
             edit_agent_save.write_text(json.dumps(edit_agent.get_trajectory_data(), indent=2))

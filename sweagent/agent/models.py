@@ -286,7 +286,10 @@ class InstanceStats(PydanticBaseModel):
         return InstanceStats(
             **{field: getattr(self, field) - getattr(other, field) for field in self.model_fields.keys()},
         )
-
+    
+    @property
+    def _total_tokens(self):
+        return self.tokens_received + self.tokens_sent
 
 class AbstractModel(ABC):
     def __init__(self, config: ModelConfig, tools: ToolConfig):
