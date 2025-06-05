@@ -148,6 +148,8 @@ edit_agent:
 ### Compress agent
 compress_tool:
   type: default
+  max_calls: 3
+  tool_name: compress
   templates:
     system_template: |-
       You are a helpful assistant that can interact with a computer to analyze code.

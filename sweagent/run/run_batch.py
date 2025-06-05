@@ -50,7 +50,7 @@ from openai import APIConnectionError
 from rich.live import Live
 from swerex.deployment.hooks.status import SetStatusDeploymentHook
 
-from sweagent.agent.agents import AgentConfig, get_agent_from_config, get_tool_from_config
+from sweagent.agent.agents import AgentConfig, AgentToolConfig, get_agent_from_config, get_tool_from_config
 from sweagent.agent.hooks.status import SetStatusAgentHook
 from sweagent.environment.hooks.status import SetStatusEnvironmentHook
 from sweagent.environment.swe_env import SWEEnv
@@ -78,7 +78,7 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
     search_agent: AgentConfig = Field(description="Agent options.")
     edit_agent: AgentConfig = Field(description="Agent options.")
-    compress_tool: AgentConfig = None # TODO: Change to Tool Config
+    compress_tool: AgentToolConfig = Field(description="Agent options.") # TODO: Change to Tool Config
     output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
     suffix: str = ""
     """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
@@ -245,7 +245,7 @@ class RunBatch:
         ### Changes
         search_agent_config: AgentConfig | None = None,
         edit_agent_config: AgentConfig | None = None,
-        compress_tool_config: AgentConfig | None = None,
+        compress_tool_config: AgentToolConfig | None = None,
         keep_id: str = "",
         skip_id: str = "",
         connect_fns: bool = False,
@@ -768,6 +768,10 @@ class RunBatch:
             env.hard_reset()
             # We technically only need to pass in the previous history but we also set the previous
             # trajectory so that the agent state is consistent
+            if self.compress_tool_config:
+                tools = {"compress": compress_tool}
+            else:
+                tools = {}
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
@@ -775,7 +779,7 @@ class RunBatch:
                 output_dir=output_dir,
                 prev_history=search_results[0],
                 prev_trajectory=search_results[1],
-                compress_tool=compress_tool if self.compress_tool_config else None
+                tools=tools
             )
             edit_agent_save = output_dir / "edit_agent.traj"
             edit_agent_save.write_text(json.dumps(edit_agent.get_trajectory_data(), indent=2))

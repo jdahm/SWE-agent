@@ -152,6 +152,23 @@ class DefaultAgentConfig(BaseModel):
     # pydantic config
     model_config = ConfigDict(extra="forbid")
 
+class DefaultToolConfig(BaseModel):
+    """This configuration object specifies the behavior of an agent."""
+
+    name: str = "main"
+    tool_name: str = ""
+    templates: TemplateConfig = Field(default_factory=TemplateConfig)
+    tools: ToolConfig = Field(default_factory=ToolConfig)
+    history_processors: list[HistoryProcessor] = Field(default_factory=lambda: [DefaultHistoryProcessor()])
+    model: ModelConfig = Field(description="Model options.")
+
+    max_requeries: int = 3
+    max_calls: int = 1
+
+    type: Literal["default"] = "default"
+
+    # pydantic config
+    model_config = ConfigDict(extra="forbid")
 
 class RetryAgentConfig(BaseModel):
     name: str = "retry_main"
@@ -162,7 +179,7 @@ class RetryAgentConfig(BaseModel):
 
 
 AgentConfig = Annotated[DefaultAgentConfig | RetryAgentConfig, Field(union_mode="left_to_right")]
-
+AgentToolConfig = DefaultToolConfig
 
 class _BlockedActionError(Exception):
     """Raised when the agent's action is blocked"""
@@ -211,9 +228,9 @@ def get_agent_from_config(config: AgentConfig) -> AbstractAgent:
         msg = f"Unknown agent type: {config.type}"
         raise ValueError(msg)
     
-def get_tool_from_config(config: AgentConfig):
+def get_tool_from_config(config: AgentToolConfig):
     if config.type == "default":
-        return CompressTool.from_config(config)
+        return DefaultTool.from_config(config)
     else:
         msg = f"Unknown tool type: {config.type}"
         raise ValueError(msg)
@@ -461,6 +478,7 @@ class DefaultAgent(AbstractAgent):
         #: after 5 of them.
         self._n_consecutive_timeouts = 0
         self._total_execution_time = 0.0
+        self._n_context_window_failures = 0
 
     @classmethod
     def from_config(cls, config: DefaultAgentConfig) -> Self:
@@ -705,6 +723,17 @@ class DefaultAgent(AbstractAgent):
             history_item["role"] = "tool"
             history_item["tool_call_ids"] = tool_call_ids
         self._append_history(history_item)
+
+    def _add_user_message_to_history(
+            self, message: str,
+        ):
+            history_item: dict[str, Any] = {
+                "role": "user",
+                "content": message,
+                "agent": "main",
+                "message_type": "observation",
+            } 
+            self._append_history(history_item)
 
     def add_step_to_history(self, step: StepOutput) -> None:
         """Adds a step (command that was run and output) to the model history"""
@@ -1206,7 +1235,7 @@ class DefaultAgent(AbstractAgent):
             "Exit due to repeated format/blocklist/bash syntax errors",
         )
 
-    def forward_with_compression(self, history: list[dict[str, str],], compress_tools: None) -> StepOutput:
+    def forward_with_tools(self, history: list[dict[str, str],], tools: dict = {}) -> StepOutput:
         """Forward the model and handle errors, requerying the model if we can.
         For example, if the model outputs a bash command that has syntax errors,
         we will not execute it but requery the model for a corrected command.
@@ -1256,12 +1285,28 @@ class DefaultAgent(AbstractAgent):
                 return self.forward(history)
 
             except ContextWindowExceededError:
-                n_format_fails += 1
-                self.logger.error("Context Window Error - Compressing...") # Same reason
-                compressed_results = compress_tools.run(history, self.trajectory)
-                self.history = compressed_results[0] # procsseed history
-                self._trajectory = compressed_results[1] # raw trajectory
-                return self.forward_with_handling(self.messages) # Processed history
+                if tools.get("compress", "") != "" and self._n_context_window_failures < tools.get("compress").max_calls:
+                    self._n_context_window_failures += 1
+                    self.logger.error("Context Window Error - Compressing...") # Same reason
+                    compressed_result = tools.get("compress").run(history, self.trajectory)
+                    # Add step to trajectory, so we can see what leads up to it
+                    step = StepOutput()
+                    step.thought = compressed_result
+                    step.output = compressed_result
+                    self.add_step_to_trajectory(step)
+                    # Reset message history and add the compressed output
+                    self._reset_history()
+                    self._add_user_message_to_history(compressed_result)
+                    self.logger.info(f"🤖 MODEL INPUT\n{compressed_result}", extra={"highlighter": None})
+                    self._add_user_message_to_history(tools.get("compress").config.templates.next_step_template)
+                    self.logger.info(f"🤖 MODEL INPUT\n{tools.get('compress').config.templates.next_step_template}", extra={"highlighter": None})
+                    return self.forward_with_handling(self.messages) # Processed history
+                else:
+                    n_format_fails += 1
+                    return handle_error_with_autosubmission(
+                        "exit_context",
+                        "Exit due to context window",
+                    )
             # Errors that are raised
 
             except KeyboardInterrupt:
@@ -1370,7 +1415,7 @@ class DefaultAgent(AbstractAgent):
         )
         self.trajectory.append(trajectory_step)
 
-    def step(self, compress_tool) -> StepOutput:
+    def step(self, tools = {}) -> StepOutput:
         """Run a step of the agent. This is a wrapper around `self.forward_with_handling`
         with additional bookkeeping:
 
@@ -1386,8 +1431,8 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_step_start()
         n_step = len(self.trajectory) + 1
         self.logger.info("=" * 25 + f" STEP {n_step} " + "=" * 25)
-        if compress_tool:
-            step_output = self.forward_with_compression(self.messages, compress_tool)
+        if len(tools) > 0:
+            step_output = self.forward_with_tools(self.messages, tools)
         else:
             step_output = self.forward_with_handling(self.messages)
         self.add_step_to_history(step_output)
@@ -1410,7 +1455,7 @@ class DefaultAgent(AbstractAgent):
         metadata: Optional[dict] = None, # For subtask of finding function based on description
         prev_history: list = [],
         prev_trajectory: list = [],
-        compress_tool: Any = None
+        tools: dict = {}
     ) -> AgentRunResult:
         """Run the agent on a problem instance. This method contains the
         main loop that repeatedly calls `self._step` until the problem is solved.
@@ -1429,7 +1474,7 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_run_start()
         step_output = StepOutput()
         while not step_output.done:
-            step_output = self.step(compress_tool=compress_tool)
+            step_output = self.step(tools=tools)
             self.save_trajectory()
         self._chook.on_run_done(trajectory=self.trajectory, info=self.info)
 
@@ -1443,19 +1488,25 @@ class DefaultAgent(AbstractAgent):
         return AgentRunResult(info=data["info"], trajectory=data["trajectory"], agent_history=self.history, tools=self.model.tools.tools)
         ### Changes
 
-class CompressTool():
+    def _reset_history(
+        self
+    ):
+        self.history = self.history[:2]
+
+class DefaultTool:
     def __init__(
         self,
         model: AbstractModel,
-        config: DefaultAgentConfig,
-        name: str = "main",
+        config: AgentToolConfig,
     ):
-        self.name = name
+        self.name = "main"
         self.model = model
         self.max_requeries = config.max_requeries
         self.config = config
         self.logger = get_logger("swea-agent", emoji="🤠")
         self.history_processors = config.history_processors
+        self.tool_name = config.tool_name
+        self.max_calls = config.max_calls
 
         #: Count how many timeout errors have occurred consecutively. Kills agent
         #: after 5 of them.
@@ -1463,7 +1514,7 @@ class CompressTool():
         self._total_execution_time = 0.0
 
     @classmethod
-    def from_config(cls, config: DefaultAgentConfig) -> Self:
+    def from_config(cls, config: DefaultToolConfig) -> Self:
         # To ensure that all models stay completely independent, we deepcopy the
         # model config, because it lives on as a property in the model, tools, etc.
         config = config.model_copy(deep=True)
@@ -1482,13 +1533,8 @@ class CompressTool():
         history = copy.deepcopy(history)
         self._add_user_message_to_history(history, self.config.templates.instance_template)
         messages = self._process_history(history)
-        self._update_trajectory(trajectory, self.config.templates.instance_template, messages)
         result = self.model.query(messages)["message"]
-        new_history = history[:2] # [history[0]]
-        self._add_user_message_to_history(new_history, result)
-        self._add_user_message_to_history(new_history, self.config.templates.next_step_template)
-
-        return new_history, trajectory
+        return result
     
     def _process_history(self, history):
         filtered_history = [entry for entry in history if entry["agent"] == self.name]  # type: ignore
@@ -1497,29 +1543,6 @@ class CompressTool():
         for processor in self.history_processors:
             messages = processor(messages)
         return messages  # type: ignore
-    
-    def _update_trajectory(
-        self, trajectory, model_output, messages     
-    ):
-        trajectory_step = TrajectoryStep(
-            {
-                "action": "",
-                "observation": "",
-                "response": model_output,
-                "thought": model_output,
-                "execution_time": 0.0,
-                "state": {},
-                "messages": messages,
-                "extra_info": {},
-            },
-        )
-        trajectory.append(trajectory_step)
-
-    def _create_new_history(
-        self, history, message
-    ):
-        history = [history[0], history[-1]]
-        return history
 
     def _add_user_message_to_history(
         self, history, message: str,

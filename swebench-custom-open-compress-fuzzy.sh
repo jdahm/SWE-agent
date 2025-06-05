@@ -25,18 +25,18 @@ sweagent run-batch custom \
     --edit_agent.model.per_instance_cost_limit 0.0 \
     --edit_agent.model.per_instance_call_limit 100 \
     --edit_agent.model.total_cost_limit 0.0 \
-    --skip_id go-11848,learn-13142
+    --skip_id go-12184,x-11445
     
 
 # export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
 
-# sb-cli submit swe-bench_lite test \
-#     --predictions_path trajectories/ethans/$1/preds.json \
-#     --run_id $1
+sb-cli submit swe-bench_lite test \
+    --predictions_path trajectories/ethans/$1/preds.json \
+    --run_id $1
 
-# sb-cli submit swe-bench_lite test \
-#     --predictions_path trajectories/ethans/$1/preds.json \
-#     --run_id $1
+sb-cli submit swe-bench_lite test \
+    --predictions_path trajectories/ethans/$1/preds.json \
+    --run_id $1
 
 python swe_bench_analysis/classify_status.py -d trajectories/ethans/$1
 
