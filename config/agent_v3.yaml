@@ -148,7 +148,8 @@ edit_agent:
 ### Compress agent
 compress_tool:
   type: default
-  max_calls: 3
+  use: true
+  max_calls: 1
   tool_name: compress
   templates:
     system_template: |-

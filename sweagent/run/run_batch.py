@@ -41,7 +41,7 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import ExitStack
 from pathlib import Path
-from typing import Self
+from typing import Self, Optional
 
 import yaml
 from pydantic import Field, model_validator
@@ -78,7 +78,8 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
     search_agent: AgentConfig = Field(description="Agent options.")
     edit_agent: AgentConfig = Field(description="Agent options.")
-    compress_tool: AgentToolConfig = Field(description="Agent options.") # TODO: Change to Tool Config
+    compress_tool: Optional[AgentToolConfig] = None # TODO: Change to Tool Config
+    solve_tool: Optional[AgentToolConfig] = None
     output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
     suffix: str = ""
     """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
@@ -246,6 +247,7 @@ class RunBatch:
         search_agent_config: AgentConfig | None = None,
         edit_agent_config: AgentConfig | None = None,
         compress_tool_config: AgentToolConfig | None = None,
+        solve_tool_config: AgentToolConfig | None = None,
         keep_id: str = "",
         skip_id: str = "",
         connect_fns: bool = False,
@@ -283,6 +285,7 @@ class RunBatch:
             self.search_agent_config = search_agent_config
             self.edit_agent_config = edit_agent_config
             self.compress_tool_config = compress_tool_config
+            self.solve_tool_config = solve_tool_config
         ### Changes
         self.output_dir = output_dir
         self._raise_exceptions = raise_exceptions
@@ -316,7 +319,7 @@ class RunBatch:
         load_environment_variables(config.env_var_path)
         config.set_default_output_dir()
         config.output_dir.mkdir(parents=True, exist_ok=True)
-        (config.output_dir / "run_batch.config.yaml").write_text(yaml.dump(config.model_dump_json(), indent=2))
+        (config.output_dir / "run_batch.config.yaml").write_text(yaml.dump(config.model_dump(), indent=2))
         logger = get_logger("run", emoji="🏃")
         logger.debug("Loading instances from %s", f"{config.instances!r}")
         instances = config.instances.get_instance_configs()
@@ -355,6 +358,7 @@ class RunBatch:
                 search_agent_config=config.search_agent,
                 edit_agent_config=config.edit_agent,
                 compress_tool_config=config.compress_tool,
+                solve_tool_config=config.solve_tool,
                 output_dir=config.output_dir,
                 raise_exceptions=config.raise_exceptions,
                 redo_existing=config.redo_existing,
@@ -515,7 +519,7 @@ class RunBatch:
             env=instance.env,
         )
         (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
-            yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
+            yaml.dump(single_run_replay_config.model_dump(), indent=2)
         )
         agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
         agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
@@ -583,7 +587,7 @@ class RunBatch:
             env=instance.env,
         )
         (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
-            yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
+            yaml.dump(single_run_replay_config.model_dump(), indent=2)
         )
         agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
         agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
@@ -629,7 +633,7 @@ class RunBatch:
             env=instance.env,
         )
         (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
-            yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
+            yaml.dump(single_run_replay_config.model_dump(), indent=2)
         )
         agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
         agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
@@ -728,6 +732,8 @@ class RunBatch:
         edit_agent = self._initialize_agent(instance, "edit", self.edit_agent_config)
         if self.compress_tool_config:
             compress_tool = self._initialize_tool(self.compress_tool_config)
+        if self.solve_tool_config:
+            solve_tool = self._initialize_tool(self.solve_tool_config)
         ###
         self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
         instance.env.name = f"{instance.problem_statement.id}"
@@ -759,19 +765,16 @@ class RunBatch:
             edit_status_hook._i_step = len(search_results[1])
             edit_agent.add_hook(edit_status_hook)
 
-            # ## Compression agent
-            # if self.compress_tool_config:
-            #     if search_agent.model.stats._total_tokens > 0.9 * 32768:
-            #         search_results = compress_tool.run(search_results[0], search_results[1])
-
             ## Edit agent
             env.hard_reset()
             # We technically only need to pass in the previous history but we also set the previous
             # trajectory so that the agent state is consistent
-            if self.compress_tool_config:
-                tools = {"compress": compress_tool}
-            else:
-                tools = {}
+            tools = {}
+            if self.compress_tool_config and self.compress_tool_config.use:
+                tools["compress"] = compress_tool
+            if self.solve_tool_config and self.solve_tool_config.use:
+                tools["solve"] = solve_tool
+            # print(tools)
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
@@ -831,7 +834,7 @@ class RunBatch:
             env=instance.env,
         )
         (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
-            yaml.dump(single_run_replay_config.model_dump_json(), indent=2)
+            yaml.dump(single_run_replay_config.model_dump(), indent=2)
         )
         agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
         agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))

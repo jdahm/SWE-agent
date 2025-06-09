@@ -17,8 +17,6 @@ import io
 
 from registry import registry as REGISTRY
 
-from fuzzywuzzy import fuzz, process
-
 # There are some super strange "ascii can't decode x" errors,
 # that can be solved with setting the default encoding for stdout
 # (note that python3.6 doesn't have the reconfigure method)

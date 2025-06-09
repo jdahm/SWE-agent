@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import difflib
 import json
 import logging
 import time
@@ -154,7 +155,7 @@ class DefaultAgentConfig(BaseModel):
 
 class DefaultToolConfig(BaseModel):
     """This configuration object specifies the behavior of an agent."""
-
+    use: bool = True
     name: str = "main"
     tool_name: str = ""
     templates: TemplateConfig = Field(default_factory=TemplateConfig)
@@ -478,7 +479,6 @@ class DefaultAgent(AbstractAgent):
         #: after 5 of them.
         self._n_consecutive_timeouts = 0
         self._total_execution_time = 0.0
-        self._n_context_window_failures = 0
 
     @classmethod
     def from_config(cls, config: DefaultAgentConfig) -> Self:
@@ -1234,7 +1234,77 @@ class DefaultAgent(AbstractAgent):
             "exit_format",
             "Exit due to repeated format/blocklist/bash syntax errors",
         )
+    
+    def _use_tool(self, tool, history):
+        self.logger.error(f"Using {tool.tool_name}...") # Same reason
+        result = tool.run(history, self.trajectory)
+        # Add step to trajectory, so we can see what leads up to it
+        step = StepOutput()
+        step.thought = result
+        step.output = result
+        self.add_step_to_trajectory(step)
+        # Reset message history and add the compressed output
+        self._reset_history()
+        self._add_user_message_to_history(result)
+        self.logger.info(f"🤖 MODEL INPUT\n{result}", extra={"highlighter": None})
+        self._add_user_message_to_history(tool.config.templates.next_step_template)
+        self.logger.info(f"🤖 MODEL INPUT\n{tool.config.templates.next_step_template}", extra={"highlighter": None})
+        return self.forward_with_handling(self.messages) # Processed history
 
+    def _detected_repetition(self):
+        traj = self.trajectory
+
+        def stuck_actions(traj):
+            # list of range to string
+            repeated_actions = []
+            current_action = None
+            start_idx = 0
+            for i, traj_item in enumerate(traj):
+                if current_action is None:
+                    current_action = traj_item["action"]
+                elif difflib.SequenceMatcher(None, 
+                                            traj_item["action"], 
+                                            current_action).ratio() < 0.95:
+                    end_idx = i - 1
+                    if end_idx - start_idx > 0:
+                        repeated_actions.append({"range": [start_idx, end_idx], "action": current_action[:50]})
+                    current_action = traj_item["action"]
+                    start_idx = i
+            end_idx = len(traj) - 1
+            if start_idx - end_idx > 0:
+                repeated_actions.append({"range": [start_idx, end_idx], "action": current_action})
+            return repeated_actions
+
+        def repeat_thinks(traj):
+            repeated_thoughts = []
+            current_thought = None
+            start_idx = 0
+            for i, traj_item in enumerate(traj):
+                if current_thought is None:
+                    current_thought = traj_item["thought"]
+                elif difflib.SequenceMatcher(None, traj_item["thought"], current_thought).ratio() < 0.92:
+                    end_idx = i - 1
+                    if end_idx - start_idx > 0:
+                        repeated_thoughts.append({"range": [start_idx, end_idx], "thought": current_thought[:50]})
+                    current_thought = traj_item["thought"]
+                    start_idx = i
+            end_idx = len(traj) - 1
+            if start_idx - end_idx > 0:
+                repeated_thoughts.append({"range": [start_idx, end_idx], "thought": current_thought})
+            return repeated_thoughts
+        
+        recent_action = [-1, -1]
+        repeat_actions = stuck_actions(traj)
+        if len(repeat_actions) > 0:
+            recent_action = repeat_actions[-1]["range"] # Pull out most recent repetition
+        repeat_thoughts = repeat_thinks(traj)
+        recent_thought = [-1, -1]
+        if len(repeat_thoughts) > 0:
+            recent_thought = repeat_thoughts[-1]["range"]
+        return ((recent_action[1] - recent_action[0] >= 4 and recent_action[1] == len(traj)-1) or 
+                (recent_thought[1] - recent_thought[0] >= 4 and recent_thought[1] == len(traj)-1)) # five repeats
+
+    
     def forward_with_tools(self, history: list[dict[str, str],], tools: dict = {}) -> StepOutput:
         """Forward the model and handle errors, requerying the model if we can.
         For example, if the model outputs a bash command that has syntax errors,
@@ -1282,25 +1352,14 @@ class DefaultAgent(AbstractAgent):
         n_format_fails = 0
         while n_format_fails < self.max_requeries:
             try:
+                if self._detected_repetition():
+                    if tools.get("solve", "") != "" and tools.get("solve").is_available():
+                        return self._use_tool(tools.get("solve"), history)
                 return self.forward(history)
 
             except ContextWindowExceededError:
-                if tools.get("compress", "") != "" and self._n_context_window_failures < tools.get("compress").max_calls:
-                    self._n_context_window_failures += 1
-                    self.logger.error("Context Window Error - Compressing...") # Same reason
-                    compressed_result = tools.get("compress").run(history, self.trajectory)
-                    # Add step to trajectory, so we can see what leads up to it
-                    step = StepOutput()
-                    step.thought = compressed_result
-                    step.output = compressed_result
-                    self.add_step_to_trajectory(step)
-                    # Reset message history and add the compressed output
-                    self._reset_history()
-                    self._add_user_message_to_history(compressed_result)
-                    self.logger.info(f"🤖 MODEL INPUT\n{compressed_result}", extra={"highlighter": None})
-                    self._add_user_message_to_history(tools.get("compress").config.templates.next_step_template)
-                    self.logger.info(f"🤖 MODEL INPUT\n{tools.get('compress').config.templates.next_step_template}", extra={"highlighter": None})
-                    return self.forward_with_handling(self.messages) # Processed history
+                if tools.get("compress", "") != "" and tools.get("compress").is_available():
+                    return self._use_tool(tools.get("compress"), history)
                 else:
                     n_format_fails += 1
                     return handle_error_with_autosubmission(
@@ -1315,10 +1374,15 @@ class DefaultAgent(AbstractAgent):
             # Errors that cause requery
 
             except FormatError as e:
-                n_format_fails += 1
-                history = handle_error_with_retry(
-                    exception=e, template=self.tools.config.format_error_template, n_requeries=n_format_fails
-                )
+                if tools.get("solve", "") != "" and tools.get("solve").is_available():
+                    return self._use_tool(tools.get("solve"), history)
+                elif tools.get("compress", "") != "" and tools.get("compress").is_available():
+                    return self._use_tool(tools.get("compress"), history)
+                else:
+                    n_format_fails += 1
+                    history = handle_error_with_retry(
+                        exception=e, template=self.tools.config.format_error_template, n_requeries=n_format_fails
+                    )
             except _BlockedActionError as e:
                 n_format_fails += 1
                 history = handle_error_with_retry(
@@ -1330,12 +1394,15 @@ class DefaultAgent(AbstractAgent):
                 # Try if simply resampling helps here
                 pass
             except BashIncorrectSyntaxError as e:
-                n_format_fails += 1
-                history = handle_error_with_retry(
-                    exception=e,
-                    template=self.templates.shell_check_error_template,
-                    n_requeries=n_format_fails,
-                )
+                if tools.get("solve", "") != "" and tools.get("solve").is_available():
+                    return self._use_tool(tools.get("solve"), history)
+                else:
+                    n_format_fails += 1
+                    history = handle_error_with_retry(
+                        exception=e,
+                        template=self.templates.shell_check_error_template,
+                        n_requeries=n_format_fails,
+                    )
             except _RetryWithOutput as e:
                 history = handle_error_with_retry(
                     exception=e,
@@ -1473,6 +1540,7 @@ class DefaultAgent(AbstractAgent):
         # Run action/observation loop
         self._chook.on_run_start()
         step_output = StepOutput()
+        # print(tools)
         while not step_output.done:
             step_output = self.step(tools=tools)
             self.save_trajectory()
@@ -1507,6 +1575,7 @@ class DefaultTool:
         self.history_processors = config.history_processors
         self.tool_name = config.tool_name
         self.max_calls = config.max_calls
+        self.current_calls = 0
 
         #: Count how many timeout errors have occurred consecutively. Kills agent
         #: after 5 of them.
@@ -1529,6 +1598,7 @@ class DefaultTool:
         Replaces history, adds to trajectory.
         History should be pre history processors.
         """
+        self.current_calls += 1
         trajectory = copy.deepcopy(trajectory)
         history = copy.deepcopy(history)
         self._add_user_message_to_history(history, self.config.templates.instance_template)
@@ -1555,3 +1625,6 @@ class DefaultTool:
             "message_type": "observation",
         } 
         history.append(history_item)
+
+    def is_available(self):
+        return self.current_calls < self.max_calls
