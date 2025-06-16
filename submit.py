@@ -73,14 +73,17 @@ def main():
                     print(module_name, "is ready...")
                     ids[module_name]["ready"] = True
                     ids[module_name]["hostname"] = get_hostname(ids[module_name]["id"])
-    command = f"bash {config['metadata']['script_name']} {config['metadata']['expt_name']} {" ".join(get_command('search_agent', config, ids))} {" ".join(get_command('edit_agent', config, ids))}"
+    command = f"bash {config['metadata']['script_name']} {config['metadata']['expt_name']}"
+    for module_name in ids:
+        command += " " + " ".join(get_command(module_name, config, ids))
     print(f"{config['metadata']['expt_name']}.sh:", command)
 
     # Verify things are up and running
     time.sleep(300) # Wait for servers to be setup
     print("Running test queries...")
-    test_server(get_command('search_agent', config, ids)[1], get_command('search_agent', config, ids)[0])
-    test_server(get_command('edit_agent', config, ids)[1], get_command('edit_agent', config, ids)[0])
+    for module_name in ids:
+        print(module_name + ":")
+        test_server(get_command(module_name, config, ids)[1], get_command(module_name, config, ids)[0])
     with open(f"submit_cmds/{config['metadata']['expt_name']}.sh", "w") as f:
         f.write(command)
     

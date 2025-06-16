@@ -80,6 +80,7 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     edit_agent: AgentConfig = Field(description="Agent options.")
     compress_tool: Optional[AgentToolConfig] = None # TODO: Change to Tool Config
     solve_tool: Optional[AgentToolConfig] = None
+    overthink_tool: Optional[AgentToolConfig] = None
     output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
     suffix: str = ""
     """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
@@ -248,6 +249,7 @@ class RunBatch:
         edit_agent_config: AgentConfig | None = None,
         compress_tool_config: AgentToolConfig | None = None,
         solve_tool_config: AgentToolConfig | None = None,
+        overthink_tool_config: AgentToolConfig | None = None,
         keep_id: str = "",
         skip_id: str = "",
         connect_fns: bool = False,
@@ -286,6 +288,7 @@ class RunBatch:
             self.edit_agent_config = edit_agent_config
             self.compress_tool_config = compress_tool_config
             self.solve_tool_config = solve_tool_config
+            self.overthink_tool_config = overthink_tool_config
         ### Changes
         self.output_dir = output_dir
         self._raise_exceptions = raise_exceptions
@@ -359,6 +362,7 @@ class RunBatch:
                 edit_agent_config=config.edit_agent,
                 compress_tool_config=config.compress_tool,
                 solve_tool_config=config.solve_tool,
+                overthink_tool_config=config.overthink_tool,
                 output_dir=config.output_dir,
                 raise_exceptions=config.raise_exceptions,
                 redo_existing=config.redo_existing,
@@ -734,6 +738,8 @@ class RunBatch:
             compress_tool = self._initialize_tool(self.compress_tool_config)
         if self.solve_tool_config:
             solve_tool = self._initialize_tool(self.solve_tool_config)
+        if self.overthink_tool_config:
+            overthink_tool = self._initialize_tool(self.overthink_tool_config)
         ###
         self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
         instance.env.name = f"{instance.problem_statement.id}"
@@ -774,6 +780,8 @@ class RunBatch:
                 tools["compress"] = compress_tool
             if self.solve_tool_config and self.solve_tool_config.use:
                 tools["solve"] = solve_tool
+            if self.overthink_tool_config and self.overthink_tool_config.use:
+                tools["overthink"] = overthink_tool
             # print(tools)
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
             result = edit_agent.run(

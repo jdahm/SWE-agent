@@ -59,7 +59,7 @@ edit_agent:
       I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
       Your task is to make the minimal changes to non-tests files in the {{working_dir}} directory to ensure the <pr_description> is satisfied.
       Follow these steps to resolve the issue:
-      1. Look at the viewed files and edit the sourcecode of the repo to resolve the issue.
+      1. Look at the viewed files and edit the sourcecode of the repo to resolve the issue. You will be prevented from viewing any new files.
       2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to verify the fix
       Your thinking should be thorough and so it's fine if it's very long.
     next_step_template: |-
@@ -154,7 +154,7 @@ solve_tool:
     system_template: |-
       You are a helpful assistant that can interact with a computer to analyze code.
     instance_template: |-
-      Your task is to analyze your previous actions and describe how to bypass the complication that is occurring.
+      A complication occurred (e.g. repetition, format error, etc.). Your task is to analyze your previous actions and describe how to bypass the complication that is occurring.
       To do this, you should follow the steps below.
 
       1. Chronologically analyze each message and section of the conversation. For each section thoroughly identify:
@@ -209,7 +209,7 @@ solve_tool:
     name: anthropic/claude-opus-4-20250514
     api_key: $ANTHROPIC_API_KEY
     per_instance_cost_limit: 10
-    per_instance_call_limit: 3
+    per_instance_call_limit: 10
     total_cost_limit: 1000.0
     temperature: 0.0
     delay: 0.0
@@ -324,7 +324,7 @@ compress_tool:
     name: anthropic/claude-opus-4-20250514
     api_key: $ANTHROPIC_API_KEY
     per_instance_cost_limit: 10
-    per_instance_call_limit: 3
+    per_instance_call_limit: 10
     total_cost_limit: 1000.0
     temperature: 0.0
     delay: 0.0

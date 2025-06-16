@@ -1235,9 +1235,12 @@ class DefaultAgent(AbstractAgent):
             "Exit due to repeated format/blocklist/bash syntax errors",
         )
     
-    def _use_tool(self, tool, history):
-        self.logger.error(f"Using {tool.tool_name}...") # Same reason
-        result = tool.run(history, self.trajectory)
+    def _use_tool(self, tool, history, reason="", kvs={}):
+        if not reason:
+            self.logger.error(f"Using {tool.tool_name}...") # Same reason
+        else:
+            self.logger.error(f"Using {tool.tool_name} {reason}...")
+        result = tool.run(history, self.trajectory, kvs=kvs)
         # Add step to trajectory, so we can see what leads up to it
         step = StepOutput()
         step.thought = result
@@ -1264,14 +1267,14 @@ class DefaultAgent(AbstractAgent):
                     current_action = traj_item["action"]
                 elif difflib.SequenceMatcher(None, 
                                             traj_item["action"], 
-                                            current_action).ratio() < 0.95:
+                                            current_action).ratio() < 0.90:
                     end_idx = i - 1
                     if end_idx - start_idx > 0:
                         repeated_actions.append({"range": [start_idx, end_idx], "action": current_action[:50]})
                     current_action = traj_item["action"]
                     start_idx = i
             end_idx = len(traj) - 1
-            if start_idx - end_idx > 0:
+            if end_idx - start_idx > 0:
                 repeated_actions.append({"range": [start_idx, end_idx], "action": current_action})
             return repeated_actions
 
@@ -1289,7 +1292,7 @@ class DefaultAgent(AbstractAgent):
                     current_thought = traj_item["thought"]
                     start_idx = i
             end_idx = len(traj) - 1
-            if start_idx - end_idx > 0:
+            if end_idx - start_idx > 0:
                 repeated_thoughts.append({"range": [start_idx, end_idx], "thought": current_thought})
             return repeated_thoughts
         
@@ -1299,8 +1302,10 @@ class DefaultAgent(AbstractAgent):
             recent_action = repeat_actions[-1]["range"] # Pull out most recent repetition
         repeat_thoughts = repeat_thinks(traj)
         recent_thought = [-1, -1]
+        # print(len(self.trajectory))
         if len(repeat_thoughts) > 0:
             recent_thought = repeat_thoughts[-1]["range"]
+        # print(json.dumps(repeat_actions, indent=4))
         return ((recent_action[1] - recent_action[0] >= 4 and recent_action[1] == len(traj)-1) or 
                 (recent_thought[1] - recent_thought[0] >= 4 and recent_thought[1] == len(traj)-1)) # five repeats
 
@@ -1358,8 +1363,12 @@ class DefaultAgent(AbstractAgent):
                 return self.forward(history)
 
             except ContextWindowExceededError:
+                # If total before failure was small, then this means think was likely very significant
+                print(self.model.stats._total_tokens)
+                if self.model.stats._total_tokens < 28000 and tools.get("overthink", "") != "" and tools.get("overthink").is_available():
+                    return self._use_tool(tools.get("overthink"), history, reason="")
                 if tools.get("compress", "") != "" and tools.get("compress").is_available():
-                    return self._use_tool(tools.get("compress"), history)
+                    return self._use_tool(tools.get("compress"), history, reason="context")
                 else:
                     n_format_fails += 1
                     return handle_error_with_autosubmission(
@@ -1375,9 +1384,9 @@ class DefaultAgent(AbstractAgent):
 
             except FormatError as e:
                 if tools.get("solve", "") != "" and tools.get("solve").is_available():
-                    return self._use_tool(tools.get("solve"), history)
+                    return self._use_tool(tools.get("solve"), history, reason="format")
                 elif tools.get("compress", "") != "" and tools.get("compress").is_available():
-                    return self._use_tool(tools.get("compress"), history)
+                    return self._use_tool(tools.get("compress"), history, reason="format")
                 else:
                     n_format_fails += 1
                     history = handle_error_with_retry(
@@ -1593,7 +1602,7 @@ class DefaultTool:
             config=config,
         )
     
-    def run(self, history, trajectory):
+    def run(self, history, trajectory, kvs={}):
         """
         Replaces history, adds to trajectory.
         History should be pre history processors.
@@ -1601,7 +1610,10 @@ class DefaultTool:
         self.current_calls += 1
         trajectory = copy.deepcopy(trajectory)
         history = copy.deepcopy(history)
-        self._add_user_message_to_history(history, self.config.templates.instance_template)
+        if len(kvs) > 0:
+            self._add_user_message_to_history(history, Template(self.config.templates.instance_template).render(**kvs))
+        else:
+            self._add_user_message_to_history(history, self.config.templates.instance_template)
         messages = self._process_history(history)
         result = self.model.query(messages)["message"]
         return result
