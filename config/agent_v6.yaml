@@ -1,0 +1,535 @@
+### Search agent
+search_agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a python code repository in the directory {{working_dir}}. Consider the following PR description:
+
+      <pr_description>
+      {{problem_statement}}
+      </pr_description>
+
+      Can you help me find and read code relevant to <pr_description>?
+      Be brief and precise.
+      When you are done, submit immediately.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 2
+    per_instance_call_limit: 25
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0
+
+### Edit agent
+edit_agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to solve tasks.
+    instance_template: |-
+      Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+      I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
+      Your task is to make the minimal changes to non-tests files in the {{working_dir}} directory to ensure the <pr_description> is satisfied.
+      Follow these steps to resolve the issue:
+      1. Look at the viewed files and edit the sourcecode of the repo to resolve the issue.
+      2. Create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to verify the fix
+      Your thinking should be thorough and so it's fine if it's very long.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    filter:
+      blocklist_error_template: Operation '{{action}}' is not supported by this environment.
+      blocklist:
+        - vim
+        - vi
+        - emacs
+        - nano
+        - nohup
+        - git
+        - gdb
+        - less
+        - tail -f
+        - python -m venv
+        - grep
+        - cat
+        - tail
+        - head
+        - nl
+        - tac
+        - more
+      blocklist_standalone:
+        - python
+        - python3
+        - ipython
+        - bash
+        - sh
+        - /bin/bash
+        - /bin/sh
+        - nohup
+        - vi
+        - vim
+        - emacs
+        - nano
+        - su
+      block_unless_regex:
+        radare2: \b(?:radare2)\b.*\s+-c\s+.*
+        r2: \b(?:radare2)\b.*\s+-c\s+.*
+    bundles:
+      - path: tools/registry
+      - path: tools/no_view_anthropic_fuzzy
+      - path: tools/review_on_submit_m
+      - path: tools/diff_state
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+          1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+            If the reproduction script is failing, please revisit your changes and make sure they are correct.
+            If you have already removed your reproduction script, please ignore this step.
+          2. Remove your reproduction script (if you haven't done so already).
+          3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+            You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+          4. Run the submit command again to confirm.
+
+          Here is a list of all of your changes:
+
+          <diff>
+          {{diff}}
+          </diff>
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 2
+    per_instance_call_limit: 100
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0
+
+overthink_tool:
+  type: default
+  max_calls: 1
+  tool_name: overthink
+  use: false
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      Your last message could not fit in your context. Please try again.
+      Follow the steps below.
+      1. Chronologically analyze each message and section of the conversation. For each section thoroughly identify:
+        - The user's explicit requests and intents
+        - Your approach to addressing the user's requests
+        - Key decisions, technical concepts and code patterns
+        - Specific details like file names, full code snippets, function signatures, file edits, etc
+      2. Describe the specific next steps to take to solve the issue.
+
+      Here's an example of how your output should be structured:
+
+      <analysis>
+      1. Primary Request and Intent:
+        [Detailed description]
+
+      2. Files and Code Sections:
+        - [File Name 1]
+            - [Summary of why this file is important]
+            - [Summary of the changes made to this file, if any]
+            - [Important Code Snippet]
+        - [File Name 2]
+            - [Important Code Snippet]
+        - [...]
+
+      3. Next Step:
+        [Next step to take]
+      </analysis>
+    next_step_template: |-
+      After completing your analysis, can you continue helping me with the coding task?
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-opus-4-20250514
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 10
+    per_instance_call_limit: 10
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0
+
+solve_tool:
+  type: default
+  max_calls: 5
+  tool_name: solve
+  use: true
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      A complication occurred. Your task is to analyze your previous actions and describe how to bypass the complication that is occurring.
+      To do this, you should follow the steps below.
+
+      1. Chronologically analyze each message and section of the conversation. For each section thoroughly identify:
+        - The user's explicit requests and intents
+        - Your approach to addressing the user's requests
+        - Key decisions, technical concepts and code patterns
+        - Specific details like file names, full code snippets, function signatures, file edits, etc
+      2. Double-check for technical accuracy and completeness, addressing each required element thoroughly.
+      3. Identify the complication and how to solve it.
+
+      Here's an example of how your output should be structured:
+
+      <analysis>
+      1. Primary Request and Intent:
+        [Detailed description]
+
+      2. Files and Code Sections:
+        - [File Name 1]
+            - [Summary of why this file is important]
+            - [Summary of the changes made to this file, if any]
+            - [Important Code Snippet]
+        - [File Name 2]
+            - [Important Code Snippet]
+        - [...]
+
+      3. Current Work:
+        [Description of solved problems and ongoing complication]
+
+      4. Next Step:
+        [Next step to take]
+      </analysis>
+    next_step_template: |-
+      After completing your analysis, can you continue helping me with the coding task?
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-opus-4-20250514
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 10
+    per_instance_call_limit: 10
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0
+
+### Compress agent
+compress_tool:
+  use: true
+  type: default
+  max_calls: 3
+  tool_name: compress
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      Your task is to create a detailed summary of the conversation so far, paying close attention to the user's explicit requests and your previous actions.
+      This summary should be thorough in capturing technical details, code patterns, and architectural decisions that would be essential for continuing development work without losing context.
+
+      Before providing your final summary, wrap your analysis in <analysis> tags to organize your thoughts and ensure you've covered all necessary points. In your analysis process:
+
+      1. Chronologically analyze each message and section of the conversation. For each section thoroughly identify:
+        - The user's explicit requests and intents
+        - Your approach to addressing the user's requests
+        - Key decisions, technical concepts and code patterns
+        - Specific details like file names, full code snippets, function signatures, file edits, etc
+      2. Double-check for technical accuracy and completeness, addressing each required element thoroughly.
+
+      Your summary should include the following sections:
+
+      1. Primary Request and Intent: Capture all of the user's explicit requests and intents in detail
+      2. Key Technical Concepts: List all important technical concepts, technologies, and frameworks discussed.
+      3. Files and Code Sections: Enumerate specific files and code sections examined, modified, or created. Pay special attention to the most recent messages and include full code snippets where applicable and include a summary of why this file read or edit is important.
+      4. Problem Solving: Document problems solved and any ongoing troubleshooting efforts.
+      5. Pending Tasks: Outline any pending tasks that you have explicitly been asked to work on.
+      6. Current Work: Describe in detail precisely what was being worked on immediately before this summary request, paying special attention to the most recent messages from both user and assistant. Include file names and code snippets where applicable.
+      7. Next Step: List the next step that you will take that is related to the most recent work you were doing. IMPORTANT: ensure that this step is DIRECTLY in line with the user's explicit requests, and the task you were working on immediately before this summary request. Document any unsolved errors and relevant files that have not been viewed yet.
+
+      Here's an example of how your output should be structured:
+
+      <example>
+      <analysis>
+      [Your thought process, ensuring all points are covered thoroughly and accurately]
+      </analysis>
+
+      <summary>
+      1. Primary Request and Intent:
+        [Detailed description]
+
+      2. Key Technical Concepts:
+        - [Concept 1]
+        - [Concept 2]
+        - [...]
+
+      3. Files and Code Sections:
+        - [File Name 1]
+            - [Summary of why this file is important]
+            - [Summary of the changes made to this file, if any]
+            - [Important Code Snippet]
+        - [File Name 2]
+            - [Important Code Snippet]
+        - [...]
+
+      4. Problem Solving:
+        [Description of solved problems and ongoing troubleshooting]
+
+      5. Pending Tasks:
+        - [Task 1]
+        - [Task 2]
+        - [...]
+
+      6. Current Work:
+        [Precise description of current work]
+
+      7. Next Step:
+        [Next step to take]
+
+      </summary>
+      </example>
+
+      Please provide your summary based on the conversation so far, following this structure and ensuring precision and thoroughness in your response. 
+    next_step_template: |-
+      Can you continue helping me with the coding task described above? Your work was interrupted earlier. I have provided you with a summary of your work so far.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-opus-4-20250514
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 10
+    per_instance_call_limit: 10
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0
+
+### Search agent
+reset_search_agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to analyze code.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a python code repository in the directory {{working_dir}}. Consider the following PR description:
+
+      <pr_description>
+      {{problem_statement}}
+      </pr_description>
+
+      Your previous work was interrupted. Here is a summary:
+
+      <summary>
+
+      </summary>
+
+      Can you first help me find and read code relevant to <pr_description>? 
+      Be brief and precise.
+      When you are done, submit immediately.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/call_path_anthropic
+      - path: tools/call_path_review_on_submit_m
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work.
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 2
+    per_instance_call_limit: 25
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0
+
+### Edit agent
+reset_edit_agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to solve tasks.
+    instance_template: |-
+      Can you continue helping me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+      I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
+      Your task is to make the minimal changes to non-tests files in the {{working_dir}} directory to ensure the <pr_description> is satisfied.
+      Follow these steps to resolve the issue:
+      1. Look at the viewed files and edit the sourcecode of the repo to resolve the issue.
+      2. If a reproduction script has not been created yet, create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to verify the fix
+      Your thinking should be thorough and so it's fine if it's very long.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    filter:
+      blocklist_error_template: Operation '{{action}}' is not supported by this environment.
+      blocklist:
+        - vim
+        - vi
+        - emacs
+        - nano
+        - nohup
+        - git
+        - gdb
+        - less
+        - tail -f
+        - python -m venv
+        - grep
+        - cat
+        - tail
+        - head
+        - nl
+        - tac
+        - more
+      blocklist_standalone:
+        - python
+        - python3
+        - ipython
+        - bash
+        - sh
+        - /bin/bash
+        - /bin/sh
+        - nohup
+        - vi
+        - vim
+        - emacs
+        - nano
+        - su
+      block_unless_regex:
+        radare2: \b(?:radare2)\b.*\s+-c\s+.*
+        r2: \b(?:radare2)\b.*\s+-c\s+.*
+    bundles:
+      - path: tools/registry
+      - path: tools/no_view_anthropic_fuzzy
+      - path: tools/review_on_submit_m
+      - path: tools/diff_state
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+          1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+            If the reproduction script is failing, please revisit your changes and make sure they are correct.
+            If you have already removed your reproduction script, please ignore this step.
+          2. Remove your reproduction script (if you haven't done so already).
+          3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+            You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+          4. Run the submit command again to confirm.
+
+          Here is a list of all of your changes:
+
+          <diff>
+          {{diff}}
+          </diff>
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 2
+    per_instance_call_limit: 100
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0

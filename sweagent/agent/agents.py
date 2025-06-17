@@ -1247,7 +1247,8 @@ class DefaultAgent(AbstractAgent):
         step.output = result
         self.add_step_to_trajectory(step)
         # Reset message history and add the compressed output
-        self._reset_history()
+        if tool.tool_name == "compress":
+            self._reset_history()
         self._add_user_message_to_history(result)
         self.logger.info(f"🤖 MODEL INPUT\n{result}", extra={"highlighter": None})
         self._add_user_message_to_history(tool.config.templates.next_step_template)
