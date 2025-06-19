@@ -565,6 +565,7 @@ class DefaultAgent(AbstractAgent):
         self.logger.info("Setting up agent for instance %s", iid)
 
         # Save/reset some attributes
+        self.output_dir = output_dir
         self.traj_path = output_dir / (self._problem_statement.id + ".traj")
         self.logger.info("Trajectory will be saved to %s", self.traj_path)
 
@@ -1310,6 +1311,13 @@ class DefaultAgent(AbstractAgent):
         return ((recent_action[1] - recent_action[0] >= 4 and recent_action[1] == len(traj)-1) or 
                 (recent_thought[1] - recent_thought[0] >= 4 and recent_thought[1] == len(traj)-1)) # five repeats
 
+    def _save_diff(self):
+        repo_name = "/"
+        if self._env.repo is not None:
+            repo_name = f"/{self._env.repo.repo_name}"
+        diff = self._env.execute_command("git diff", cwd=repo_name)
+        diff_file = Path(self.output_dir) / "edit.diff"
+        diff_file.write_text(diff)
     
     def forward_with_tools(self, history: list[dict[str, str],], tools: dict = {}) -> StepOutput:
         """Forward the model and handle errors, requerying the model if we can.
@@ -1365,13 +1373,28 @@ class DefaultAgent(AbstractAgent):
 
             except ContextWindowExceededError:
                 # If total before failure was small, then this means think was likely very significant
-                print(self.model.stats._total_tokens)
-                if self.model.stats._total_tokens < 28000 and tools.get("overthink", "") != "" and tools.get("overthink").is_available():
-                    return self._use_tool(tools.get("overthink"), history, reason="")
-                if tools.get("compress", "") != "" and tools.get("compress").is_available():
-                    return self._use_tool(tools.get("compress"), history, reason="context")
-                else:
+                if tools.get("compress", "") != "" and self.context_handle == "compress":
+                    if tools.get("compress", "") != "" and tools.get("compress").is_available():
+                        return self._use_tool(tools.get("compress"), history, reason="context")
+                    else:
+                        n_format_fails += 1
+                        return handle_error_with_autosubmission(
+                            "exit_context",
+                            "Exit due to context window",
+                        )
+                elif tools.get("compress", "") != "" and self.context_handle == "retry":
+                    assert tools.get("compress", "") != "" and tools.get("compress").is_available()
+                    # compressed = self._use_tool(tools.get("compress"), history, reason="context")
+                    compressed = tools.get("compress").run(history, self.trajectory)
+                    compressed_path = Path(self.output_dir) / "compress.txt"
+                    self._save_diff()
+                    compressed_path.write_text(compressed)
                     n_format_fails += 1
+                    return handle_error_with_autosubmission(
+                        "exit_context",
+                        "Exit due to context window",
+                    )
+                else:
                     return handle_error_with_autosubmission(
                         "exit_context",
                         "Exit due to context window",
@@ -1532,7 +1555,8 @@ class DefaultAgent(AbstractAgent):
         metadata: Optional[dict] = None, # For subtask of finding function based on description
         prev_history: list = [],
         prev_trajectory: list = [],
-        tools: dict = {}
+        tools: dict = {},
+        context_handle: str = "compress"
     ) -> AgentRunResult:
         """Run the agent on a problem instance. This method contains the
         main loop that repeatedly calls `self._step` until the problem is solved.
@@ -1545,6 +1569,7 @@ class DefaultAgent(AbstractAgent):
         ### Changes
         self.setup(env=env, problem_statement=problem_statement, 
                    output_dir=output_dir, metadata=metadata, prev_history=prev_history, prev_trajectory=prev_trajectory)
+        self.context_handle = context_handle
         ### Changes
 
         # Run action/observation loop

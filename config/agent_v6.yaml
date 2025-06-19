@@ -400,7 +400,7 @@ reset_search_agent:
       Your previous work was interrupted. Here is a summary:
 
       <summary>
-
+      {{summary}}
       </summary>
 
       Can you first help me find and read code relevant to <pr_description>? 
