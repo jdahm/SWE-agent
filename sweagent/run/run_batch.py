@@ -81,8 +81,8 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     compress_tool: Optional[AgentToolConfig] = None # TODO: Change to Tool Config
     solve_tool: Optional[AgentToolConfig] = None
     overthink_tool: Optional[AgentToolConfig] = None
-    reset_search_agent: Optional[AgentToolConfig] = None
-    reset_edit_agent: Optional[AgentToolConfig] = None
+    reset_search_agent: Optional[AgentConfig] = None
+    reset_edit_agent: Optional[AgentConfig] = None
     output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
     suffix: str = ""
     """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
