@@ -1315,7 +1315,9 @@ class DefaultAgent(AbstractAgent):
         repo_name = "/"
         if self._env.repo is not None:
             repo_name = f"/{self._env.repo.repo_name}"
-        diff = self._env.execute_command("git diff", cwd=repo_name)
+        self._env.execute_command("git diff > /temp.diff", cwd=repo_name)
+        diff = self._env.read_file("/temp.diff")
+        # print(diff)
         diff_file = Path(self.output_dir) / "edit.diff"
         diff_file.write_text(diff)
     
