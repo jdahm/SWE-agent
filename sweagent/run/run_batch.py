@@ -777,7 +777,6 @@ class RunBatch:
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
             ### Changes
             ## Search agent
-            self._set_env_state(env, os.path.join(output_dir, "edit.diff"))
             search_result = search_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
@@ -807,7 +806,7 @@ class RunBatch:
                 tools["overthink"] = overthink_tool
             # print(tools)
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
-            self._set_env_state(env, os.path.join(output_dir, "edit.diff"))
+            # self._set_env_state(env, os.path.join(output_dir, "edit.diff"))
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
@@ -827,6 +826,7 @@ class RunBatch:
                     reset_search_agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
                     with open(os.path.join(output_dir, "compress.txt"), "r") as f:
                         summary = f.read()
+                    self._set_env_state(env, diff_path)
                     search_result = reset_search_agent.run(
                         problem_statement=instance.problem_statement,
                         env=env, # TODO: Add the extra env var
@@ -857,6 +857,7 @@ class RunBatch:
                         tools["overthink"] = overthink_tool
                     # print(tools)
                     reset_edit_agent.model.stats += reset_search_agent.model.stats # Approximation because we truncate the search trajectory
+                    self._set_env_state(env, diff_path)
                     result = reset_edit_agent.run(
                         problem_statement=instance.problem_statement,
                         env=env,
