@@ -1385,6 +1385,7 @@ class DefaultAgent(AbstractAgent):
                 elif tools.get("compress", "") != "" and self.context_handle == "retry":
                     assert tools.get("compress", "") != "" and tools.get("compress").is_available()
                     # compressed = self._use_tool(tools.get("compress"), history, reason="context")
+                    self.logger.error("Using compress and retry...")
                     compressed = tools.get("compress").run(history, self.trajectory)
                     compressed_path = Path(self.output_dir) / "compress.txt"
                     self._save_diff()

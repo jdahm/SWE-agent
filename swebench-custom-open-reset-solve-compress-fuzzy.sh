@@ -8,7 +8,7 @@ echo "Edit Model name: $5"
 
 sweagent run-batch custom \
     --config config/agent_v6.yaml \
-    --num_workers 5 \
+    --num_workers 50 \
     --instances.type swe_bench \
     --instances.subset lite \
     --instances.split test  \
