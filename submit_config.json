@@ -1,15 +1,23 @@
     {
-        "agent": 
+        "search_agent": 
             {
-                "name": "gemma-3-27b-it",
-                "gpu_count": 8,
-                "port": 23657,
+                "name": "Qwen3-v1v2-14B-nothink",
+                "gpu_count": 4,
+                "port": 28924,
+                "seed": 42,
+                "sample": "false"
+            },
+        "edit_agent":
+            {
+                "name": "Qwen3-14B",
+                "gpu_count": 4,
+                "port": 26438,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-qwen.sh",
-                "expt_name": "testgemma27b"
+                "script_name": "swebench-custom-open-reset-solve-compress-fuzzy.sh",
+                "expt_name": "testreset1"
             }
     }
