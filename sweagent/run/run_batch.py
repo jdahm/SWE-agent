@@ -739,7 +739,9 @@ class RunBatch:
         repo_name = "/"
         if env.repo is not None:
             repo_name = f"/{env.repo.repo_name}"
-        env.write_file(diff_path, f"/temp.diff")
+        with open(diff_path, "r") as f:
+            diff_content = f.read()
+        env.write_file(f"/temp.diff", diff_content)
         env.execute_command("git apply /temp.diff", cwd=repo_name, check=True)
         env.execute_command("rm -f /temp.diff", check=True)
 
