@@ -81,8 +81,6 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     compress_tool: Optional[AgentToolConfig] = None # TODO: Change to Tool Config
     solve_tool: Optional[AgentToolConfig] = None
     overthink_tool: Optional[AgentToolConfig] = None
-    reset_search_agent: AgentConfig = Field(description="Agent options.")
-    reset_edit_agent: AgentConfig = Field(description="Agent options.")
     output_dir: Path = Field(default=Path("DEFAULT"), description="Output directory.")
     suffix: str = ""
     """Suffix to add to the output directory. Only used if `output_dir` is `DEFAULT`."""
@@ -252,8 +250,6 @@ class RunBatch:
         compress_tool_config: AgentToolConfig | None = None,
         solve_tool_config: AgentToolConfig | None = None,
         overthink_tool_config: AgentToolConfig | None = None,
-        reset_search_agent_config: AgentToolConfig | None = None,
-        reset_edit_agent_config: AgentToolConfig | None = None,
         keep_id: str = "",
         skip_id: str = "",
         connect_fns: bool = False,
@@ -293,8 +289,6 @@ class RunBatch:
             self.compress_tool_config = compress_tool_config
             self.solve_tool_config = solve_tool_config
             self.overthink_tool_config = overthink_tool_config
-            self.reset_search_agent_config = reset_search_agent_config
-            self.reset_edit_agent_config = reset_edit_agent_config
         ### Changes
         self.output_dir = output_dir
         self._raise_exceptions = raise_exceptions
@@ -369,8 +363,6 @@ class RunBatch:
                 compress_tool_config=config.compress_tool,
                 solve_tool_config=config.solve_tool,
                 overthink_tool_config=config.overthink_tool,
-                reset_search_agent_config=config.reset_search_agent,
-                reset_edit_agent_config=config.reset_edit_agent,
                 output_dir=config.output_dir,
                 raise_exceptions=config.raise_exceptions,
                 redo_existing=config.redo_existing,
@@ -735,17 +727,6 @@ class RunBatch:
     
     # def _preprocess_edit(self, history, trajectory):
 
-    def _set_env_state(self, env, diff_path):
-        repo_name = "/"
-        if env.repo is not None:
-            repo_name = f"/{env.repo.repo_name}"
-        with open(diff_path, "r") as f:
-            diff_content = f.read()
-        if diff_content.strip() != "":
-            env.write_file(f"/temp.diff", diff_content)
-            env.execute_command("git apply /temp.diff", cwd=repo_name, check=True)
-            env.execute_command("rm -f /temp.diff", check=True)
-
     def _custom_run_instance(self, instance: BatchInstance) -> AgentRunResult:
         output_dir = Path(self.output_dir) / instance.problem_statement.id
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -759,10 +740,6 @@ class RunBatch:
             solve_tool = self._initialize_tool(self.solve_tool_config)
         if self.overthink_tool_config:
             overthink_tool = self._initialize_tool(self.overthink_tool_config)
-        if self.reset_search_agent_config:
-            reset_search_agent = self._initialize_agent(instance, "reset_search", self.reset_search_agent_config)
-        if self.reset_edit_agent_config:
-            reset_edit_agent = self._initialize_agent(instance, "reset_edit", self.reset_edit_agent_config)
         ###
         self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
         instance.env.name = f"{instance.problem_statement.id}"
@@ -807,56 +784,17 @@ class RunBatch:
                 tools["overthink"] = overthink_tool
             # print(tools)
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
-            # self._set_env_state(env, os.path.join(output_dir, "edit.diff"))
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
                 output_dir=output_dir,
                 prev_history=search_results[0],
                 prev_trajectory=search_results[1],
-                tools=tools,
-                context_handle="retry",
+                tools=tools
             )
             edit_agent_save = output_dir / "edit_agent.traj"
             edit_agent_save.write_text(json.dumps(edit_agent.get_trajectory_data(), indent=2))
-
-            if self.reset_search_agent_config and self.reset_edit_agent_config:
-                diff_path = os.path.join(output_dir, "edit.diff")
-                if os.path.exists(diff_path):
-                    with open(os.path.join(output_dir, "compress.txt"), "r") as f:
-                        summary = f.read()
-                    # Manually set step count of next agent progress counter
-                    edit_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-                    edit_status_hook._i_step = len(search_results[1])
-                    reset_edit_agent.add_hook(edit_status_hook)
-
-                    ## Edit agent
-                    env.hard_reset()
-                    # We technically only need to pass in the previous history but we also set the previous
-                    # trajectory so that the agent state is consistent
-                    tools = {}
-                    if self.compress_tool_config and self.compress_tool_config.use:
-                        tools["compress"] = compress_tool
-                    if self.solve_tool_config and self.solve_tool_config.use:
-                        tools["solve"] = solve_tool
-                    if self.overthink_tool_config and self.overthink_tool_config.use:
-                        tools["overthink"] = overthink_tool
-                    # print(tools)
-                    reset_edit_agent.model.stats += edit_agent.model.stats # Approximation because we truncate the search trajectory
-                    self._set_env_state(env, diff_path)
-                    result = reset_edit_agent.run(
-                        problem_statement=instance.problem_statement,
-                        env=env,
-                        output_dir=output_dir,
-                        prev_history=search_results[0],
-                        prev_trajectory=search_results[1],
-                        tools=tools,
-                        metadata={"summary": summary}
-                    )
-                    edit_agent_save = output_dir / "reset_edit_agent.traj"
-                    edit_agent_save.write_text(json.dumps(reset_edit_agent.get_trajectory_data(), indent=2))
             ### Changes
-         ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that
             # we log it to the agent specific logger as well
