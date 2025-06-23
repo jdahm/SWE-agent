@@ -1315,11 +1315,12 @@ class DefaultAgent(AbstractAgent):
         repo_name = "/"
         if self._env.repo is not None:
             repo_name = f"/{self._env.repo.repo_name}"
-        self._env.execute_command("git diff > /temp.diff", cwd=repo_name)
-        diff = self._env.read_file("/temp.diff")
+        self._env.execute_command("git add -A && git diff --cached > /temp.diff", cwd=repo_name)
+        diff = self._env.read_file("/temp.diff", encoding="utf-8", errors="backslashreplace")
         # print(diff)
         diff_file = Path(self.output_dir) / "edit.diff"
         diff_file.write_text(diff)
+        self._env.execute_command("git restore --staged . && rm /temp.diff", cwd=repo_name)
     
     def forward_with_tools(self, history: list[dict[str, str],], tools: dict = {}) -> StepOutput:
         """Forward the model and handle errors, requerying the model if we can.

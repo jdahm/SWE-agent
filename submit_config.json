@@ -3,7 +3,7 @@
             {
                 "name": "Qwen3-v1v2-14B-nothink",
                 "gpu_count": 4,
-                "port": 28924,
+                "port": 28728,
                 "seed": 42,
                 "sample": "false"
             },
@@ -11,13 +11,13 @@
             {
                 "name": "Qwen3-14B",
                 "gpu_count": 4,
-                "port": 26438,
+                "port": 24895,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-reset-solve-compress-fuzzy.sh",
-                "expt_name": "testreset1"
+                "expt_name": "testreset2"
             }
     }

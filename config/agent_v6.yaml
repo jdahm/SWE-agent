@@ -163,13 +163,11 @@ reset_search_agent:
 
       Your previous work was interrupted. Here is a summary:
 
-      <summary>
       {{summary}}
-      </summary>
 
       Can you first help me find and read code relevant to <pr_description>? 
       Be brief and precise.
-      When you are done, submit immediately.
+      When you are done, submit immediately, which will move you to the editing step.
     next_step_template: |-
       OBSERVATION:
       {{observation}}
@@ -209,10 +207,14 @@ reset_edit_agent:
       You are a helpful assistant that can interact with a computer to solve tasks.
     instance_template: |-
       Can you continue helping me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+      Your previous work ran out of context. Here is a summary:
+
+      {{summary}}
+
       I've already taken care of all changes to any of the test files described in the <pr_description>. This means you DON'T have to modify the testing logic or any of the tests in any way!
       Your task is to make the minimal changes to non-tests files in the {{working_dir}} directory to ensure the <pr_description> is satisfied.
       Follow these steps to resolve the issue:
-      1. Look at the viewed files and edit the sourcecode of the repo to resolve the issue.
+      1. Look at the viewed files and continue to edit the sourcecode of the repo to resolve the issue.
       2. If a reproduction script has not been created yet, create a script to reproduce the error and execute it with `python <filename.py>` using the bash tool, to verify the fix
       Your thinking should be thorough and so it's fine if it's very long.
     next_step_template: |-

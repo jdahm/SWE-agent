@@ -1,0 +1,37 @@
+diff --git a/sweagent/agent/agents.py b/sweagent/agent/agents.py
+index 5c2841e9..9c63e520 100644
+--- a/sweagent/agent/agents.py
++++ b/sweagent/agent/agents.py
+@@ -1315,11 +1315,12 @@ class DefaultAgent(AbstractAgent):
+         repo_name = "/"
+         if self._env.repo is not None:
+             repo_name = f"/{self._env.repo.repo_name}"
+-        self._env.execute_command("git diff > /temp.diff", cwd=repo_name)
+-        diff = self._env.read_file("/temp.diff")
++        self._env.execute_command("git add -A && git diff --cached > /temp.diff", cwd=repo_name)
++        diff = self._env.read_file("/temp.diff", encoding="utf-8", errors="backslashreplace")
+         # print(diff)
+         diff_file = Path(self.output_dir) / "edit.diff"
+         diff_file.write_text(diff)
++        self._env.execute_command("git restore --staged . && rm /temp.diff", cwd=repo_name)
+     
+     def forward_with_tools(self, history: list[dict[str, str],], tools: dict = {}) -> StepOutput:
+         """Forward the model and handle errors, requerying the model if we can.
+diff --git a/sweagent/run/run_batch.py b/sweagent/run/run_batch.py
+index dbbf5657..01214743 100644
+--- a/sweagent/run/run_batch.py
++++ b/sweagent/run/run_batch.py
+@@ -741,9 +741,10 @@ class RunBatch:
+             repo_name = f"/{env.repo.repo_name}"
+         with open(diff_path, "r") as f:
+             diff_content = f.read()
+-        env.write_file(f"/temp.diff", diff_content)
+-        env.execute_command("git apply /temp.diff", cwd=repo_name, check=True)
+-        env.execute_command("rm -f /temp.diff", check=True)
++        if diff_content.strip() != "":
++            env.write_file(f"/temp.diff", diff_content)
++            env.execute_command("git apply /temp.diff", cwd=repo_name, check=True)
++            env.execute_command("rm -f /temp.diff", check=True)
+ 
+     def _custom_run_instance(self, instance: BatchInstance) -> AgentRunResult:
+         output_dir = Path(self.output_dir) / instance.problem_statement.id

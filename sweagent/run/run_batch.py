@@ -741,9 +741,10 @@ class RunBatch:
             repo_name = f"/{env.repo.repo_name}"
         with open(diff_path, "r") as f:
             diff_content = f.read()
-        env.write_file(f"/temp.diff", diff_content)
-        env.execute_command("git apply /temp.diff", cwd=repo_name, check=True)
-        env.execute_command("rm -f /temp.diff", check=True)
+        if diff_content.strip() != "":
+            env.write_file(f"/temp.diff", diff_content)
+            env.execute_command("git apply /temp.diff", cwd=repo_name, check=True)
+            env.execute_command("rm -f /temp.diff", check=True)
 
     def _custom_run_instance(self, instance: BatchInstance) -> AgentRunResult:
         output_dir = Path(self.output_dir) / instance.problem_statement.id
@@ -822,23 +823,8 @@ class RunBatch:
             if self.reset_search_agent_config and self.reset_edit_agent_config:
                 diff_path = os.path.join(output_dir, "edit.diff")
                 if os.path.exists(diff_path):
-                    env.hard_reset()
-                    reset_search_agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
                     with open(os.path.join(output_dir, "compress.txt"), "r") as f:
                         summary = f.read()
-                    self._set_env_state(env, diff_path)
-                    search_result = reset_search_agent.run(
-                        problem_statement=instance.problem_statement,
-                        env=env, # TODO: Add the extra env var
-                        output_dir=output_dir,
-                        metadata={"summary": summary}
-                    )
-                    result_search_agent_save = output_dir / "reset_search_agent.traj"
-                    result_search_agent_save.write_text(json.dumps(reset_search_agent.get_trajectory_data(), indent=2))
-                    if "litellm.APIError" in search_agent.get_trajectory_data()["trajectory"][0]["response"]:
-                        raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
-
-                    search_results = self._process_search(search_result.agent_history, search_result.trajectory)
                     # Manually set step count of next agent progress counter
                     edit_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
                     edit_status_hook._i_step = len(search_results[1])
@@ -856,7 +842,7 @@ class RunBatch:
                     if self.overthink_tool_config and self.overthink_tool_config.use:
                         tools["overthink"] = overthink_tool
                     # print(tools)
-                    reset_edit_agent.model.stats += reset_search_agent.model.stats # Approximation because we truncate the search trajectory
+                    reset_edit_agent.model.stats += edit_agent.model.stats # Approximation because we truncate the search trajectory
                     self._set_env_state(env, diff_path)
                     result = reset_edit_agent.run(
                         problem_statement=instance.problem_statement,
@@ -865,10 +851,12 @@ class RunBatch:
                         prev_history=search_results[0],
                         prev_trajectory=search_results[1],
                         tools=tools,
+                        metadata={"summary": summary}
                     )
                     edit_agent_save = output_dir / "reset_edit_agent.traj"
                     edit_agent_save.write_text(json.dumps(reset_edit_agent.get_trajectory_data(), indent=2))
             ### Changes
+         ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that
             # we log it to the agent specific logger as well
