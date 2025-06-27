@@ -54,6 +54,12 @@ def get_hostname(experiment_id):
 def get_command(module_name, config, ids):
     return [f"http://{ids[module_name]['hostname']}:{config[module_name]['port']}/v1", f"openai/{config[module_name]['name']}"]
 
+def split_extra_commands(extra_commands):
+    if extra_commands.strip() == "":
+        return None
+    else:
+        return extra_commands.split("::")
+
 def main():
     args = get_args()
     with open(args.config, "r") as f:
@@ -76,6 +82,8 @@ def main():
     command = f"bash {config['metadata']['script_name']} {config['metadata']['expt_name']}"
     for module_name in ids:
         command += " " + " ".join(get_command(module_name, config, ids))
+    if config['metadata']['extra_commands']:
+        command += " " + " ".join(split_extra_commands(config['metadata']['extra_commands']))
     print(f"{config['metadata']['expt_name']}.sh:", command)
 
     # Verify things are up and running

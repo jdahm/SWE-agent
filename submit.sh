@@ -4,6 +4,7 @@ if [ "$#" -eq 5 ]; then
     echo "Search Model: $3"
     echo "Search Seed: $4"
     echo "Edit Model: $5"
+    echo "Extra Params (separate by ::): $6"
 
     if [[ "$3" == *"32"* ]]; then
         SEARCH_GPU_COUNT=8
@@ -44,6 +45,7 @@ if [ "$#" -eq 5 ]; then
             {
                 "script_name": "$1",
                 "expt_name": "$2"
+                "extra_commands": "$6"
             }
     }
 EOF

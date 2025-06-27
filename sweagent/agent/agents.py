@@ -5,6 +5,7 @@ import copy
 import difflib
 import json
 import logging
+import re
 import time
 from pathlib import Path
 from typing import Annotated, Any, Literal, Optional
@@ -1571,6 +1572,10 @@ class DefaultAgent(AbstractAgent):
     ):
         self.history = self.history[:2]
 
+def remove_think(text):
+    pattern = r"<think>.*?</think>"
+    return re.sub(pattern, "", text, flags=re.DOTALL).strip()
+
 class DefaultTool:
     def __init__(
         self,
@@ -1626,7 +1631,7 @@ class DefaultTool:
                         print(json.dumps(message, indent=4))
                     raise RuntimeError(f"{num_tries} empty {self.tool_name} tool returns")
                 raw_result = self.model.query(messages)
-                result = raw_result["message"]
+                result = remove_think(raw_result["message"])
                 num_tries += 1
                 if result != "":
                     break

@@ -1,11 +1,16 @@
 #!/bin/bash
-mode=lite
+if [[ -n "$6" ]]; then
+    mode=$6
+else
+    mode=lite
+fi
 
 echo "Directory: $1"
 echo "Search Model API: $2"
 echo "Search Model name: $3"
 echo "Edit Model API: $4"
 echo "Edit Model name: $5"
+echo "SWE Bench Mode: $mode"
 
 sweagent run-batch custom \
     --config config/agent_v4.yaml \
@@ -25,8 +30,8 @@ sweagent run-batch custom \
     --edit_agent.model.name $5 \
     --edit_agent.model.per_instance_cost_limit 0.0 \
     --edit_agent.model.per_instance_call_limit 100 \
-    --edit_agent.model.total_cost_limit 0.0
-
+    --edit_agent.model.total_cost_limit 0.0 \
+    --skip_id mpy-15678
 # export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
 
 sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1

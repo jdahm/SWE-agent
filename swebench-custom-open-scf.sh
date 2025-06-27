@@ -28,8 +28,12 @@ sweagent run-batch custom \
     --edit_agent.model.total_cost_limit 0.0 \
     --solve_tool.model.api_base $4 \
     --solve_tool.model.name $5 \
+    --solve_tool.model.per_instance_cost_limit 0.0 \
+    --solve_tool.model.total_cost_limit 0.0 \
     --compress_tool.model.api_base $4 \
-    --compress_tool.model.name $5
+    --compress_tool.model.name $5 \
+    --compress_tool.model.per_instance_cost_limit 0.0 \
+    --compress_tool.model.total_cost_limit 0.0
 
 # export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
 
