@@ -186,6 +186,7 @@ solve_tool:
       4. Next Step:
         [Next step to take]
       </analysis>
+      DO NOT MAKE TOOL CALLS.
     next_step_template: |-
       After completing your analysis, can you continue helping me with the coding task?
   tools:
@@ -206,7 +207,7 @@ solve_tool:
     - type: cache_control
       last_n_messages: 2
   model:
-    name: anthropic/claude-opus-4-20250514
+    name: anthropic/claude-3-7-sonnet-20250219
     api_key: $ANTHROPIC_API_KEY
     per_instance_cost_limit: 10
     per_instance_call_limit: 10
@@ -301,6 +302,7 @@ compress_tool:
       # Summary instructions
       When you are using compact - please focus on test output and code changes. Include file reads verbatim.
       </example>
+      DO NOT MAKE TOOL CALLS.
     next_step_template: |-
       Can you continue helping me with the coding task described above? Your work was interrupted earlier. I have provided you with a summary of your work so far.
   tools:
@@ -321,7 +323,7 @@ compress_tool:
     - type: cache_control
       last_n_messages: 2
   model:
-    name: anthropic/claude-opus-4-20250514
+    name: anthropic/claude-3-7-sonnet-20250219
     api_key: $ANTHROPIC_API_KEY
     per_instance_cost_limit: 10
     per_instance_call_limit: 10

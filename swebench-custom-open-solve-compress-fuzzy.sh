@@ -1,4 +1,5 @@
 #!/bin/bash
+mode=lite
 
 echo "Directory: $1"
 echo "Search Model API: $2"
@@ -10,7 +11,7 @@ sweagent run-batch custom \
     --config config/agent_v4.yaml \
     --num_workers 50 \
     --instances.type swe_bench \
-    --instances.subset lite \
+    --instances.subset $mode \
     --instances.split test  \
     --instances.shuffle=False \
     --output_dir="trajectories/ethans/$1" \
@@ -28,11 +29,9 @@ sweagent run-batch custom \
 
 # export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
 
-sb-cli submit swe-bench_lite test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
+sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
 
-sb-cli submit swe-bench_lite test \
-    --predictions_path trajectories/ethans/$1/preds.json \
-    --run_id $1
+sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
 
 python swe_bench_analysis/classify_status.py -d trajectories/ethans/$1
 

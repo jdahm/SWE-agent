@@ -56,6 +56,7 @@ from sweagent.utils.config import _convert_paths_to_abspath, _strip_abspath_from
 from sweagent.utils.jinja_warnings import _warn_probably_wrong_jinja_syntax
 from sweagent.utils.log import get_logger
 from sweagent.utils.patch_formatter import PatchFormatter
+from litellm import BadRequestError
 
 
 class TemplateConfig(BaseModel):
@@ -1365,7 +1366,6 @@ class DefaultAgent(AbstractAgent):
 
             except ContextWindowExceededError:
                 # If total before failure was small, then this means think was likely very significant
-                print(self.model.stats._total_tokens)
                 if self.model.stats._total_tokens < 28000 and tools.get("overthink", "") != "" and tools.get("overthink").is_available():
                     return self._use_tool(tools.get("overthink"), history, reason="")
                 if tools.get("compress", "") != "" and tools.get("compress").is_available():
@@ -1616,7 +1616,28 @@ class DefaultTool:
         else:
             self._add_user_message_to_history(history, self.config.templates.instance_template)
         messages = self._process_history(history)
-        result = self.model.query(messages)["message"]
+        try:
+            num_tries = 0
+            raw_result = None
+            while True:
+                if num_tries >= 5:
+                    self.logger.error(f"{self.tool_name} tool call return empty: {raw_result}")
+                    for message in messages[-3:]:
+                        print(json.dumps(message, indent=4))
+                    raise RuntimeError(f"{num_tries} empty {self.tool_name} tool returns")
+                raw_result = self.model.query(messages)
+                result = raw_result["message"]
+                num_tries += 1
+                if result != "":
+                    break
+        except BadRequestError as e:
+            # print(json.dumps(messages, indent=4))
+            for i, message in enumerate(messages):
+                print("=====")
+                print(i, json.dumps(message, indent=4))
+                if isinstance(message["content"], list) and message["content"][0]["text"].strip() == "":
+                    print("ABOVE ABOVE ABOVE")
+            raise
         return result
     
     def _process_history(self, history):
