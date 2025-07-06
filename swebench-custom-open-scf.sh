@@ -9,8 +9,9 @@ echo "Edit Model name: $5"
 
 sweagent run-batch custom \
     --config config/agent_v4.yaml \
-    --num_workers 50 \
+    --num_workers 10 \
     --instances.type swe_bench \
+    --instances.deployment.docker_args=--memory=10g \
     --instances.subset $mode \
     --instances.split test  \
     --instances.shuffle=False \

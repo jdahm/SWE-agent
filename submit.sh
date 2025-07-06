@@ -44,7 +44,7 @@ if [ "$#" -eq 5 ]; then
         "metadata":
             {
                 "script_name": "$1",
-                "expt_name": "$2"
+                "expt_name": "$2",
                 "extra_commands": "$6"
             }
     }

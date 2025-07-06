@@ -181,10 +181,10 @@ solve_tool:
         - [...]
 
       3. Current Work:
-        [Description of solved problems and ongoing complication]
+        [Description of solved problems and ongoing complication.]
 
       4. Next Step:
-        [Next step to take]
+        [Concise explanation of next steps to take. Do not include any code snippets.]
       </analysis>
       DO NOT MAKE TOOL CALLS.
     next_step_template: |-
@@ -208,6 +208,7 @@ solve_tool:
       last_n_messages: 2
   model:
     name: anthropic/claude-3-7-sonnet-20250219
+    # name: anthropic/claude-opus-4-20250514
     api_key: $ANTHROPIC_API_KEY
     per_instance_cost_limit: 10
     per_instance_call_limit: 10
@@ -324,6 +325,7 @@ compress_tool:
       last_n_messages: 2
   model:
     name: anthropic/claude-3-7-sonnet-20250219
+    # name: anthropic/claude-opus-4-20250514
     api_key: $ANTHROPIC_API_KEY
     per_instance_cost_limit: 10
     per_instance_call_limit: 10

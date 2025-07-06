@@ -37,15 +37,13 @@ class BatchInstance(BaseModel):
     env: EnvironmentConfig
     problem_statement: ProblemStatementConfig
 
-class FindFunctionInstance(BaseModel, AbstractInstanceSource):
+class CustomInstance(BaseModel, AbstractInstanceSource):
     """A single instance for function finding.
     """
     env: EnvironmentConfig
     repo_name: str
-    commit_id: str
-    start_fn: str
-    question: str
     id: str
+    label: str
 
     extra_fields: dict[str, Any] = Field(default_factory=dict)
     """Any additional data to be added to the instance.
@@ -355,4 +353,4 @@ class ExpertInstancesFromFile(BaseModel, AbstractInstanceSource):
         return self.path.stem
 
 
-BatchInstanceSourceConfig = InstancesFromHuggingFace | InstancesFromFile | SWEBenchInstances | ExpertInstancesFromFile | FindFunctionInstance
+BatchInstanceSourceConfig = InstancesFromHuggingFace | InstancesFromFile | SWEBenchInstances | ExpertInstancesFromFile | CustomInstance

@@ -196,7 +196,7 @@ class SWEEnv:
         input: str,
         timeout: int | float = 180,
         *,
-        check: Literal["warn", "ignore", "raise"] = "ignore",
+        check: Literal["warn", "ignore", "raise", "raise_no_close"] = "ignore",
         error_msg: str = "Command failed",
     ) -> str:
         """Executes a command in the running shell. The details of this are handled by
@@ -223,6 +223,8 @@ class SWEEnv:
             self.logger.error(f"{error_msg}:\n{output}")
             msg = f"Command {input!r} failed ({r.exit_code=}): {error_msg}"
             self.logger.error(msg)
+            if check == "raise_no_close":
+                raise RuntimeError(msg)
             if check == "raise":
                 self.close()
                 raise RuntimeError(msg)

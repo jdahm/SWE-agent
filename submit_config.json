@@ -3,7 +3,7 @@
             {
                 "name": "Qwen3-v1v2-32B-nothink",
                 "gpu_count": 8,
-                "port": 25216,
+                "port": 28908,
                 "seed": 42,
                 "sample": "false"
             },
@@ -11,13 +11,14 @@
             {
                 "name": "Qwen3-32B",
                 "gpu_count": 8,
-                "port": 28059,
+                "port": 24129,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-custom-open-scf.sh",
-                "expt_name": "qwen3-v1v2-32b-qwen3-32b-scfqwen_custom_run1"
+                "script_name": "swebench-custom-open-solve-compress-fuzzy.sh",
+                "expt_name": "testopusagain1",
+                "extra_commands": ""
             }
     }

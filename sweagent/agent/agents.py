@@ -155,6 +155,8 @@ class DefaultAgentConfig(BaseModel):
     # pydantic config
     model_config = ConfigDict(extra="forbid")
 
+    timeout: int = 5400
+
 class DefaultToolConfig(BaseModel):
     """This configuration object specifies the behavior of an agent."""
     use: bool = True
@@ -437,6 +439,7 @@ class DefaultAgent(AbstractAgent):
         _catch_errors: bool = True,
         _always_require_zero_exit_code: bool = False,
         action_sampler_config: ActionSamplerConfig | None = None,
+        timeout: int = 5400,
     ):
         """The agent handles the behaviour of the model and how it interacts with the environment.
 
@@ -481,6 +484,8 @@ class DefaultAgent(AbstractAgent):
         #: after 5 of them.
         self._n_consecutive_timeouts = 0
         self._total_execution_time = 0.0
+        self.timeout = timeout
+        self._start_time = time.perf_counter()
 
     @classmethod
     def from_config(cls, config: DefaultAgentConfig) -> Self:
@@ -495,6 +500,7 @@ class DefaultAgent(AbstractAgent):
             model=model,
             max_requeries=config.max_requeries,
             action_sampler_config=config.action_sampler,
+            timeout=config.timeout,
         )
 
     def add_hook(self, hook: AbstractAgentHook) -> None:
@@ -1049,6 +1055,8 @@ class DefaultAgent(AbstractAgent):
         """
         if self._total_execution_time > self.tools.config.total_execution_timeout:
             raise _TotalExecutionTimeExceeded()
+        if time.perf_counter() - self._start_time > self.timeout:
+            raise _TotalExecutionTimeExceeded()
 
         # we continuously add actions, output etc. to the step object
         # because some of the specific exception handling requires some of these
@@ -1367,10 +1375,15 @@ class DefaultAgent(AbstractAgent):
 
             except ContextWindowExceededError:
                 # If total before failure was small, then this means think was likely very significant
-                if self.model.stats._total_tokens < 28000 and tools.get("overthink", "") != "" and tools.get("overthink").is_available():
-                    return self._use_tool(tools.get("overthink"), history, reason="")
                 if tools.get("compress", "") != "" and tools.get("compress").is_available():
-                    return self._use_tool(tools.get("compress"), history, reason="context")
+                    try:
+                        return self._use_tool(tools.get("compress"), history, reason="context")
+                    except ContextWindowExceededError:
+                        n_format_fails += 1
+                        return handle_error_with_autosubmission(
+                            "exit_context",
+                            "Exit due to context window",
+                        )
                 else:
                     n_format_fails += 1
                     return handle_error_with_autosubmission(
@@ -1525,6 +1538,26 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_step_done(step=step_output, info=self.info)
         return step_output
 
+    def _prepare_env(self, env: SWEEnv, patch):
+        GIT_APPLY_CMDS = [
+            "git apply --verbose",
+            "git apply --verbose --reject",
+            "patch --batch --fuzz=5 -p1 -i",
+        ]
+        env.write_file("temp.diff", content=patch)
+        for i, cmd in enumerate(GIT_APPLY_CMDS):
+            try:
+                env.communicate(f"{cmd} temp.diff", check="raise_no_close")
+                break
+            except Exception as e:
+                if i == len(GIT_APPLY_CMDS) - 1:
+                    raise
+                else:
+                    self.logger.log(level=logging.ERROR, msg=f"Failed to apply patch: {i+1}/{len(GIT_APPLY_CMDS)}")
+        env.communicate("rm temp.diff")
+        env.communicate('git config user.name "Ethan" && git config user.email "ethan@email.com"')
+        env.communicate('git add -A && git commit -m "apply patch"')
+
     def run(
         self,
         env: SWEEnv,
@@ -1552,6 +1585,8 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_run_start()
         step_output = StepOutput()
         # print(tools)
+        if problem_statement.get_extra_fields().get("patch", "").strip() != "":
+            self._prepare_env(self._env, problem_statement.get_extra_fields().get("patch"))
         while not step_output.done:
             step_output = self.step(tools=tools)
             self.save_trajectory()

@@ -507,173 +507,6 @@ class RunBatch:
             self._remove_instance_log_file_handlers(instance.problem_statement.id)
 
     ### Changes
-    # We write a separate method for call paths because we need to download files from
-    # the docker instance
-    def _run_instance_call_path(self, instance: BatchInstance) -> AgentRunResult:
-        """
-        Custom function to extract call paths from instances.
-        """
-        output_dir = Path(self.output_dir) / instance.problem_statement.id
-        output_dir.mkdir(parents=True, exist_ok=True)
-        self.agent_config.name = f"{instance.problem_statement.id}"
-        agent = get_agent_from_config(self.agent_config)
-        single_run_replay_config = RunSingleConfig(
-            agent=self.agent_config,
-            problem_statement=instance.problem_statement,
-            env=instance.env,
-        )
-        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
-            yaml.dump(single_run_replay_config.model_dump(), indent=2)
-        )
-        agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
-        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
-        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
-        instance.env.name = f"{instance.problem_statement.id}"
-        env = SWEEnv.from_config(instance.env)
-        env.add_hook(
-            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-        )
-        env.deployment.add_hook(
-            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-        )
-        try:
-            env.start()
-            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
-            
-            ### Changes
-            import os
-            # Files to run
-            for filename in ["trace_calls.py", "parse_patch.py", "generate.py"]:
-                with open(f"swe_bench_paths/baseline/{filename}", "r") as f:
-                    content = f.read()
-                    env.write_file(f"{filename}", content=content)
-            # Bug patch and reproduction
-            with open(f"swe_bench_paths/data/patch/{instance.problem_statement.id}.patch", "r") as f:
-                content = f.read()
-                env.write_file(f"bug.patch", content=content)
-            with open(f"swe_bench_paths/data/reproduce/{instance.problem_statement.id}.py", "r") as f:
-                content = f.read()
-                env.write_file(f"reproduce.py", content=content)
-            # Ensure that the reproduction script has been written here
-            if content.strip() != "":
-                env.communicate(f"python generate.py --f bug.patch --id {instance.problem_statement.id}", timeout=1200)
-                if not os.path.isdir(f"{self.output_dir}/{instance.problem_statement.id}"):
-                    os.mkdir(f"{self.output_dir}/{instance.problem_statement.id}")
-                with open(f"{self.output_dir}/{instance.problem_statement.id}/reproduce.py", "w") as f:
-                    reproduce_code = env.read_file("reproduce.py")
-                    f.write(reproduce_code)
-                with open(f"{self.output_dir}/{instance.problem_statement.id}/ground_truth.jsonl", "w") as f:
-                    output = env.read_file("ground_truth.jsonl")
-                    f.write(output)
-                with open(f"{self.output_dir}/{instance.problem_statement.id}/results.jsonl", "w") as f:
-                    results_output = env.read_file("results.jsonl")
-                    f.write(results_output)
-            else:
-                self.logger.info("\tSkipping...")
-                pass
-            ### Changes
-        except Exception:
-            # The actual handling is happening in `run_instance`, but we need to make sure that
-            # we log it to the agent specific logger as well
-            agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
-            raise
-        finally:
-            env.close()
-
-    def _run_instance_connect(self, instance: BatchInstance) -> AgentRunResult:
-        output_dir = Path(self.output_dir) / instance.problem_statement.id
-        output_dir.mkdir(parents=True, exist_ok=True)
-        self.agent_config.name = f"{instance.problem_statement.id}"
-        agent = get_agent_from_config(self.agent_config)
-        single_run_replay_config = RunSingleConfig(
-            agent=self.agent_config,
-            problem_statement=instance.problem_statement,
-            env=instance.env,
-        )
-        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
-            yaml.dump(single_run_replay_config.model_dump(), indent=2)
-        )
-        agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
-        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
-        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
-        instance.env.name = f"{instance.problem_statement.id}"
-        env = SWEEnv.from_config(instance.env)
-        env.add_hook(
-            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-        )
-        env.deployment.add_hook(
-            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-        )
-        try:
-            env.start()
-            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
-            with open(f"swe_bench_paths/data/connect/{instance.problem_statement.id}.json", "r") as f:
-                fn_pairs = json.load(f) # [{start:, end:}, ...]
-            result = agent.run(
-                problem_statement=instance.problem_statement,
-                env=env,
-                output_dir=output_dir,
-                fn_pair=fn_pairs[0], # Take first one, with max length
-            )
-        except Exception:
-            # The actual handling is happening in `run_instance`, but we need to make sure that
-            # we log it to the agent specific logger as well
-            agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
-            raise
-        finally:
-            env.close()
-        save_predictions(self.output_dir, instance.problem_statement.id, result)
-        self._chooks.on_instance_completed(result=result)
-        return result
-
-    def _run_instance_find(self, instance: BatchInstance) -> AgentRunResult:
-        output_dir = Path(self.output_dir) / instance.problem_statement.id
-        output_dir.mkdir(parents=True, exist_ok=True)
-        self.agent_config.name = f"{instance.problem_statement.id}"
-        agent = get_agent_from_config(self.agent_config)
-        single_run_replay_config = RunSingleConfig(
-            agent=self.agent_config,
-            problem_statement=instance.problem_statement,
-            env=instance.env,
-        )
-        (output_dir / f"{instance.problem_statement.id}.config.yaml").write_text(
-            yaml.dump(single_run_replay_config.model_dump(), indent=2)
-        )
-        agent.replay_config = single_run_replay_config  # type: ignore[attr-defined]
-        agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
-        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
-        instance.env.name = f"{instance.problem_statement.id}"
-        env = SWEEnv.from_config(instance.env)
-        env.add_hook(
-            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-        )
-        env.deployment.add_hook(
-            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-        )
-        try:
-            env.start()
-            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
-            extra_fields = instance.problem_statement.get_extra_fields()
-            # env.communicate(f"git clone git@github.com:{extra_fields['repo_name']}.git && cd {extra_fields['repo_name'].split('/')[-1]}", timeout=1200)
-            # env.communicate(f"git checkout {extra_fields['base_commit']} && cd ..", timeout=1200)
-            metadata = {"working_dir": "/testbed"} # working_dir is loaded during tool install so need to have involved override
-            
-            result = agent.run(
-                problem_statement=instance.problem_statement,
-                env=env,
-                output_dir=output_dir,
-                metadata=metadata, # Take first one, with max length
-            )
-        except Exception:
-            # The actual handling is happening in `run_instance`, but we need to make sure that
-            # we log it to the agent specific logger as well
-            agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
-            raise
-        finally:
-            env.close()
-        save_predictions(self.output_dir, instance.problem_statement.id, result)
-        self._chooks.on_instance_completed(result=result)
-        return result
 
     def _initialize_agent(self, instance, agent_name, agent_config):
         agent_config.name = f"{agent_name}_{instance.problem_statement.id}"
@@ -696,22 +529,23 @@ class RunBatch:
         for i, step in enumerate(history):
             # Add thinking tokens
             if step['role'] == 'assistant': # and '<think>' in step['content']:
-                if "Qwen3" not in self.search_agent_config.model.name and "Qwen3" in self.edit_agent_config.model.name:
-                    # Add in <think> tokens if Qwen3 is the editor but not the searcher
-                    # content = step['content'].strip()
-                    # content = "\n".join(["<think>", content, "</think>"])
-                    # step['content'] = content
-                    # step['thought'] = content
-                    pass
-                elif "Qwen3" in self.search_agent_config.model.name and "Qwen3" not in self.edit_agent_config.model.name:
-                    # Remove <think> tokens if Qwen3 is the searcher but not editor
-                    content = step['content'].strip()
-                    if content.startswith("<think>\n"):
-                        content = content[len("<think>\n"):]
-                    if content.endswith("\n</think>"):
-                        content = content[:-len("\n</think>"):]
-                    step['content'] = content
-                    step['thought'] = content
+                if hasattr(self, "search_agent_config"):
+                    if "Qwen3" not in self.search_agent_config.model.name and "Qwen3" in self.edit_agent_config.model.name:
+                        # Add in <think> tokens if Qwen3 is the editor but not the searcher
+                        # content = step['content'].strip()
+                        # content = "\n".join(["<think>", content, "</think>"])
+                        # step['content'] = content
+                        # step['thought'] = content
+                        pass
+                    elif "Qwen3" in self.search_agent_config.model.name and "Qwen3" not in self.edit_agent_config.model.name:
+                        # Remove <think> tokens if Qwen3 is the searcher but not editor
+                        content = step['content'].strip()
+                        if content.startswith("<think>\n"):
+                            content = content[len("<think>\n"):]
+                        if content.endswith("\n</think>"):
+                            content = content[:-len("\n</think>"):]
+                        step['content'] = content
+                        step['thought'] = content
             # Track latest view
             if step['role'] == 'assistant' and 'str_replace_editor view' in step['action']:
                 last_view = i
@@ -725,6 +559,23 @@ class RunBatch:
         t_trajectory = trajectory[:last_view+1] # Trajectory steps do not differentiate action/observation so slice to +1
         return t_history, t_trajectory
     
+    def _prepare_env(self, env: SWEEnv, patch):
+        GIT_APPLY_CMDS = [
+            "git apply --verbose",
+            "git apply --verbose --reject",
+            "patch --batch --fuzz=5 -p1 -i",
+        ]
+        env.write_file("temp.diff", content=patch)
+        for i, cmd in enumerate(GIT_APPLY_CMDS):
+            try:
+                env.communicate(f"{cmd} temp.diff", check="raise")
+            except Exception as e:
+                if i == len(cmd) - 1:
+                    raise
+                else:
+                    self.logger.log(level=logging.WARNING, msg=f"Failed to apply patch: {i+1}/{len(GIT_APPLY_CMDS)}")
+        env.communicate("rm temp.diff")
+
     # def _preprocess_edit(self, history, trajectory):
 
     def _custom_run_instance(self, instance: BatchInstance) -> AgentRunResult:
@@ -772,6 +623,8 @@ class RunBatch:
             edit_agent.add_hook(edit_status_hook)
 
             ## Edit agent
+            # NOTE: This will continue even if the search failed due to an exit_error. If we do not want this,
+            # then we need to check for the exit status of the search traj.
             env.hard_reset()
             # We technically only need to pass in the previous history but we also set the previous
             # trajectory so that the agent state is consistent
@@ -856,14 +709,40 @@ class RunBatch:
             SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
         )
         try:
+            # We add handling to load a previous simulated trajectory in directly as context.
+            extra_fields = instance.problem_statement.get_extra_fields()
+            prev_traj = None
+            if extra_fields.get("prev_traj_file", "").strip() != "":
+                with open(extra_fields.get("prev_traj_file"), "r") as f:
+                    prev_traj = json.load(f)
+                prev_traj_save = output_dir / "prev.traj"
+                prev_traj_save.write_text(json.dumps(prev_traj, indent=2))
+                if "litellm.APIError" in prev_traj["trajectory"][0]["response"]:
+                    raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
+                prev_steps = self._process_search(prev_traj.get("history"), prev_traj.get("trajectory")) # TODO: only works for search right now
+                # Manually set step count of next agent progress counter
+                next_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+                next_status_hook._i_step = len(prev_steps[1])
+                agent.add_hook(next_status_hook)
             env.start()
+            # if instance.problem_statement.get_extra_fields().get("patch", "").strip() != "":
+            #     self._prepare_env(env, instance.problem_statement.get_extra_fields().get("patch"))
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
             ### Changes
-            result = agent.run(
-                problem_statement=instance.problem_statement,
-                env=env,
-                output_dir=output_dir
-            )
+            if prev_traj is None:
+                result = agent.run(
+                    problem_statement=instance.problem_statement,
+                    env=env,
+                    output_dir=output_dir
+                )
+            else:
+                result = agent.run(
+                    problem_statement=instance.problem_statement,
+                    env=env,
+                    output_dir=output_dir,
+                    prev_history=prev_steps[0],
+                    prev_trajectory=prev_steps[1]
+                )
             ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that
