@@ -12,7 +12,7 @@ if [ "$#" -eq 5 ]; then
         SEARCH_GPU_COUNT=4
     fi
 
-    if [[ "$5" == *"32"* ]]; then
+    if [[ "$5" == *"32b"* ||  "$5" == *"32B"* ]]; then
         EDIT_GPU_COUNT=8
     else
         EDIT_GPU_COUNT=4

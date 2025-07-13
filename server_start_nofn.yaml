@@ -24,6 +24,7 @@ tasks:
       cluster:
         - ai2/jupiter-cirrascale-2
         - ai2/ceres-cirrascale
+        - ai2/saturn-cirrascale
     resources:
       gpuCount: 8
     context:

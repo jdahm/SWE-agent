@@ -12,6 +12,7 @@ def get_args():
 
 def main():
     args = get_args()
+    results = {"ids": {}, "counts": {}}
     subfolders = sorted(os.listdir(args.directory))
     for instance_id in subfolders:
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")

@@ -32,13 +32,15 @@ def parse_exeriment_id(text):
     return match.group(1)
 
 def create_experiment(expt_config):
-    output = subprocess.run(["bash", 
-                             "vllm_server.sh", 
-                             expt_config["name"], 
-                             str(expt_config["port"]), 
-                             expt_config["sample"],
-                             str(expt_config["gpu_count"]),
-                             str(expt_config["seed"])], capture_output=True).stdout.decode('utf-8')
+    command = ["bash", 
+                "vllm_server.sh", 
+                expt_config["name"], 
+                str(expt_config["port"]), 
+                expt_config["sample"],
+                str(expt_config["gpu_count"]),
+                str(expt_config["seed"])]
+    print(" ".join(command))
+    output = subprocess.run(command, capture_output=True).stdout.decode('utf-8')
     return parse_exeriment_id(output)
 
 def check_is_running(experiment_id):

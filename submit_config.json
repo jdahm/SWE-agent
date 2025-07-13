@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "Qwen3-v1v2-32B-nothink",
-                "gpu_count": 8,
-                "port": 28908,
+                "name": "Qwen3.2-8B-nothink",
+                "gpu_count": 4,
+                "port": 29432,
                 "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-32B",
-                "gpu_count": 8,
-                "port": 24129,
+                "name": "Qwen3-8B",
+                "gpu_count": 4,
+                "port": 23439,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-custom-open-solve-compress-fuzzy.sh",
-                "expt_name": "testopusagain1",
+                "script_name": "swebench-custom-open.sh",
+                "expt_name": "test8b-30step-baseline_run1",
                 "extra_commands": ""
             }
     }

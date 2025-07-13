@@ -7,7 +7,7 @@ echo "Edit Model API: $4"
 echo "Edit Model name: $5"
 
 sweagent run-batch custom \
-    --config config/agent_v2_qwen_alltools.yaml \
+    --config config/agent_v2_qwen.yaml \
     --num_workers 64 \
     --instances.type swe_bench \
     --instances.subset lite \
@@ -27,6 +27,8 @@ sweagent run-batch custom \
     --edit_agent.model.total_cost_limit 0.0
 
 # export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
+
+echo "sb-cli submit swe-bench_lite test --predictions_path trajectories/ethans/$1/preds.json --run_id $1"
 
 sb-cli submit swe-bench_lite test \
     --predictions_path trajectories/ethans/$1/preds.json \
