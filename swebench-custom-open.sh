@@ -16,7 +16,7 @@ sweagent run-batch custom \
     --output_dir="trajectories/ethans/$1" \
     --get_call_paths False \
     --search_agent.model.api_base $2 \
-    --search_agent.model.per_instance_call_limit 15 \
+    --search_agent.model.per_instance_call_limit 30 \
     --search_agent.model.per_instance_cost_limit 0.0 \
     --search_agent.model.total_cost_limit 0.0 \
     --search_agent.model.name $3 \

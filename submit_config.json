@@ -3,22 +3,22 @@
             {
                 "name": "Qwen3.2-8B-nothink",
                 "gpu_count": 4,
-                "port": 29432,
+                "port": 29853,
                 "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-8B",
+                "name": "Qwen3-8B-lora-reason-search15",
                 "gpu_count": 4,
-                "port": 23439,
+                "port": 26318,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open.sh",
-                "expt_name": "test8b-30step-baseline_run1",
+                "expt_name": "test8blora15reason-30stepsearch_run1",
                 "extra_commands": ""
             }
     }
