@@ -1,3 +1,45 @@
+# How To
+## Configs
+```configs/``` contains prompt templates. Every agent gets its own config defining a:
+- system_template: system prompt
+- instance_template: prompt describing bug/task
+- next_step_template: prompt template for each step in the multiturn
+- tools: tools available from ```tools```
+- model: local or api model
+
+## Running
+
+### Launch Server:
+
+### End-to-End:
+- ```bash SWE-agent/swebench-anthropic.sh``` will automatically select Claude 3.7 and run on SWE-Bench Lite
+- ```bash SWE-agent/swebench-anthropic.sh <model_name>``` will automatically select <model_name> and run on SWE-Bench Lite
+- ```bash SWE-agent/swebench-qwen.sh <RUN_NAME> <MODEL_URL> <MODEL_NAME>``` will run a local model end-to-end. MODEL_URL should be openai compatible, and MODEL_NAME should be prefixed with "openai/".
+
+Change ```instances.subset``` and ```sb-cli submit``` to run on verified.
+
+### Modularized:
+**With tools:**
+```bash SWE-agent/swebench-custom-open-tools.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_URL> <SEARCH_MODEL_NAME> <EDIT_MODEL_URL> <EDIT_MODEL_NAME>```
+**No tools:**
+``bash SWE-agent/swebench-custom-open.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_URL> <SEARCH_MODEL_NAME> <EDIT_MODEL_URL> <EDIT_MODEL_NAME>```
+
+### Submit Script (Beaker Only):
+I created this to make scheduling and running on Beaker a lot easier. This works best with running local models in the end-to-end and modularized scripts.
+
+**Modularized**: ```bash SWE-agent/submit.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_NAME> <SEARCH_MODEL_SEED> <EDIT_MODEL_NAME>```
+This automatically:
+1. Launches vLLM servers for the desired models, assuming the model names appear as directories inside the weights folder. To update what folder is used as the weights folder, modify ```server_start_yaml.py```.
+2. Waits until the models are 1) running and 2) can be queried.
+3. Automatically grabs the hostnames and ports of the models and runs the script using them.
+   
+Example: ```bash submit.sh swebench-custom-open.sh test8blora_run1 Qwen3.2-8B-nothink 70 Qwen3-8B-lora-reason-search15-half```
+
+**End-to-End**: ```bash SWE-agent/submit.sh <SCRIPT_NAME> <RUN_NAME> <MODEL_NAME> <MODEL_SEED>```
+
+Example: ```bash submit.sh swebench-qwen.sh testqwen Qwen3-8B 70```
+
+
 <p align="center">
   <a href="https://swe-agent.com/latest/">
     <img src="assets/swe-agent-banner.png" alt="swe-agent.com" style="height: 12em" />
