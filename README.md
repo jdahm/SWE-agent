@@ -13,7 +13,7 @@
 
 ### End-to-End:
 - ```bash SWE-agent/swebench-anthropic.sh``` will automatically select Claude 3.7 and run on SWE-Bench Lite
-- ```bash SWE-agent/swebench-anthropic.sh <model_name>``` will automatically select <model_name> and run on SWE-Bench Lite
+- ```bash SWE-agent/swebench-anthropic.sh <model_name>``` will automatically select a closed-source <model_name> and run on SWE-Bench Lite
 - ```bash SWE-agent/swebench-qwen.sh <RUN_NAME> <MODEL_URL> <MODEL_NAME>``` will run a local model end-to-end. MODEL_URL should be openai compatible, and MODEL_NAME should be prefixed with "openai/".
 
 Change ```instances.subset``` and ```sb-cli submit``` to run on verified.
@@ -21,8 +21,9 @@ Change ```instances.subset``` and ```sb-cli submit``` to run on verified.
 ### Modularized:
 **With tools:**
 ```bash SWE-agent/swebench-custom-open-tools.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_URL> <SEARCH_MODEL_NAME> <EDIT_MODEL_URL> <EDIT_MODEL_NAME>```
+
 **No tools:**
-``bash SWE-agent/swebench-custom-open.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_URL> <SEARCH_MODEL_NAME> <EDIT_MODEL_URL> <EDIT_MODEL_NAME>```
+```bash SWE-agent/swebench-custom-open.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_URL> <SEARCH_MODEL_NAME> <EDIT_MODEL_URL> <EDIT_MODEL_NAME>```
 
 ### Submit Script (Beaker Only):
 I created this to make scheduling and running on Beaker a lot easier. This works best with running local models in the end-to-end and modularized scripts.
@@ -39,6 +40,10 @@ Example: ```bash submit.sh swebench-custom-open.sh test8blora_run1 Qwen3.2-8B-no
 
 Example: ```bash submit.sh swebench-qwen.sh testqwen Qwen3-8B 70```
 
+### Other things that can be changed:
+- GPU counts can be changed in ```submit.sh``` or ```vllm_server.sh``` (vllm_server.sh is run by submit.sh). ```submit.sh``` saves a JSON file that is used to run experiments, and one parameter in that JSON file is the GPU count to schedule for the model.
+- Scripts like ```swebench-anthropic.sh``` save trajectory data in a trajectory folder. This is used for evaluation later and resuming if a run is stopped. It is set to ```trajectories/ethans/``` right now but can be just changed to whatever works best.
+- Scripts like ```swebench-anthropic.sh``` and ```swebench-custom-open-tools.sh``` will run ```sb-cli submit``` twice since the first submission often times out. Afterwards, the scripts finish with a ```bash traj_runner.sh``` that just converts trajectory data into formatted .md files, but this can be deleted if not needed.
 
 <p align="center">
   <a href="https://swe-agent.com/latest/">
