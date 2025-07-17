@@ -29,5 +29,7 @@ def main():
     with open(os.path.join(args.directory, "statuses.json"), "w") as f:
         json.dump(results, f, indent=4)
 
+    print(json.dumps(results, indent=4))
+
 if __name__ == "__main__":
     main()

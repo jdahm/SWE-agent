@@ -24,7 +24,7 @@ sweagent run-batch \
     --agent.model.api_base $API_BASE \
     --agent.model.name $MODEL_NAME \
     --get_call_paths False \
-    --skip_id s-2148 
+    --skip_id astropy-7671,astropy-14995
     # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
 
 sb-cli submit swe-bench_lite test \

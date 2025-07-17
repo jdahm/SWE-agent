@@ -6,7 +6,7 @@ if [[ -n "$2" ]]; then
     echo "Optional Model Name: $2"
     sweagent run-batch \
         --config config/250225_anthropic_filemap_simple_review.yaml \
-        --num_workers 5 \
+        --num_workers 32 \
         --instances.type swe_bench \
         --instances.subset lite \
         --instances.split test  \

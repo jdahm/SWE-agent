@@ -1,4 +1,5 @@
 #!/bin/bash
+# optional sixth parameter for swebench verified or lite
 if [[ -n "$6" ]]; then
     mode=$6
 else

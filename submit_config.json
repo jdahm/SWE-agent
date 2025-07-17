@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "Qwen3.2-8B-nothink",
+                "name": "Qwen3-v1v2-14B-nothink",
                 "gpu_count": 4,
-                "port": 29853,
+                "port": 24093,
                 "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-8B-lora-reason-search15",
+                "name": "Qwen3-14B-lora-proxyfull-removecheat-syntheticthink",
                 "gpu_count": 4,
-                "port": 26318,
+                "port": 28541,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open.sh",
-                "expt_name": "test8blora15reason-30stepsearch_run1",
+                "expt_name": "test14blora-proxyfull-nosubmit_run1",
                 "extra_commands": ""
             }
     }

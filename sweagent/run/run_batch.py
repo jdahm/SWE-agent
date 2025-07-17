@@ -618,13 +618,31 @@ class RunBatch:
 
             search_results = self._process_search(search_result.agent_history, search_result.trajectory)
             # Manually set step count of next agent progress counter
-            edit_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-            edit_status_hook._i_step = len(search_results[1])
-            edit_agent.add_hook(edit_status_hook)
+
+
+            ## Optional Reproduction agent
+            # if self.reproduction_agent_config:
+            #     # NOTE: For now, we are only running this at inference and not for data
+            #     env.hard_reset()
+            #     result = rp_agent.run(
+            #         problem_statement=instance.problem_statement,
+            #         env=env,
+            #         output_dir=output_dir,
+            #         prev_history=search_results[0],
+            #         prev_trajectory=search_results[1],
+            #         tools=tools
+            #     )
+            #     # Need to apply patches back to back
+            #     rp_patch =
+            #     rp_agent_save = output_dir / "reproduction_agent.traj"
+            #     rp_agent_save.write_text(json.dumps(rp_agent.get_trajectory_data(), indent=2))
 
             ## Edit agent
             # NOTE: This will continue even if the search failed due to an exit_error. If we do not want this,
             # then we need to check for the exit status of the search traj.
+            edit_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+            edit_status_hook._i_step = len(search_results[1])
+            edit_agent.add_hook(edit_status_hook)
             env.hard_reset()
             # We technically only need to pass in the previous history but we also set the previous
             # trajectory so that the agent state is consistent

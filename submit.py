@@ -26,7 +26,7 @@ def test_server(model_name, api_base):
         except APIError as e:
             time.sleep(30)
 
-def parse_exeriment_id(text):
+def parse_experiment_id(text):
     print(text)
     match = re.search(r'Experiment\s+(\w+)\s+submitted', text)
     return match.group(1)
@@ -41,7 +41,7 @@ def create_experiment(expt_config):
                 str(expt_config["seed"])]
     print(" ".join(command))
     output = subprocess.run(command, capture_output=True).stdout.decode('utf-8')
-    return parse_exeriment_id(output)
+    return parse_experiment_id(output)
 
 def check_is_running(experiment_id):
     output = subprocess.run(["beaker", "experiment", "get", experiment_id, "--format", "json"], capture_output=True).stdout.decode('utf-8')
