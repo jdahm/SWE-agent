@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/src/_pytest/main.py": [[180, 224], [227, 228]], "/testbed/src/_pytest/config/__init__.py": [[46, 84]], "/testbed/src/_pytest/junitxml.py": [[643, 671]]}}
-{"status": "indirect", "data": {"/testbed/src/_pytest/logging.py": [[614, 622], [595, 613]], "/testbed/src/_pytest/python.py": [[110, 116]], "/testbed/src/_pytest/helpconfig.py": [[128, 136]], "/testbed/src/_pytest/main.py": [[231, 240]], "/testbed/src/_pytest/cacheprovider.py": [[350, 354]]}}

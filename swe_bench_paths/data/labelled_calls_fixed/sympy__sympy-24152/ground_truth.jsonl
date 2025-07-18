@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/core/expr.py": [[3620, 3710], [3590, 3620]], "/testbed/sympy/core/cache.py": [[45, 85]], "/testbed/sympy/physics/quantum/tensorproduct.py": [[241, 257]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/basic.py": [[750, 782], [153, 160]], "/testbed/sympy/core/_print_helpers.py": [[27, 29]], "/testbed/sympy/core/decorators.py": [[202, 238]], "/testbed/sympy/physics/quantum/tensorproduct.py": [[122, 133]]}}

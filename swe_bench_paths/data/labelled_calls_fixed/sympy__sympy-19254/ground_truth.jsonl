@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/reproduce.py": [[34, 77]], "/testbed/sympy/polys/factortools.py": [[126, 132]]}}
-{"status": "indirect", "data": {"/testbed/sympy/polys/domains/domain.py": [[81, 83]], "/testbed/sympy/deprecated/class_registry.py": [[17, 19]], "/testbed/sympy/core/evalf.py": [[1250, 1305]]}}

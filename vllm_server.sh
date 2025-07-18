@@ -43,4 +43,4 @@ else
     echo "SEED=42"
 fi
 
-cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_cluster.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace ai2/open-coding-agent -
+cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_cluster.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace ai2/open-coding-agent-dev -

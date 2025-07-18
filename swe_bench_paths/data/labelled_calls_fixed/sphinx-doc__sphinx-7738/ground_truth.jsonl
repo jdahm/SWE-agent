@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sphinx/ext/napoleon/docstring.py": [[320, 329], [873, 877], [879, 894], [109, 179], [250, 258], [532, 564], [578, 600]]}}
-{"status": "indirect", "data": {"/testbed/sphinx/ext/napoleon/docstring.py": [[220, 226], [906, 913], [915, 925], [760, 780], [517, 530], [435, 442], [899, 904]], "/testbed/sphinx/ext/napoleon/iterators.py": [[209, 221], [62, 63]], "/testbed/sphinx/ext/napoleon/__init__.py": [[267, 271]]}}

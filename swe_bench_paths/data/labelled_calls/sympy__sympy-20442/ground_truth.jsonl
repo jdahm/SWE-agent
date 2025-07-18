@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/core/basic.py": [[1236, 1494]], "/testbed/sympy/physics/units/quantities.py": [[188, 206]], "/testbed/sympy/physics/units/util.py": [[13, 34], [37, 109]]}}
-{"status": "indirect", "data": {"/testbed/sympy/physics/units/unitsystem.py": [[106, 118]], "/testbed/sympy/core/basic.py": [[709, 738]], "/testbed/sympy/core/expr.py": [[135, 155], [253, 258]], "/testbed/sympy/core/decorators.py": [[233, 269], [103, 139]], "/testbed/sympy/core/sympify.py": [[487, 513], [92, 484]]}}

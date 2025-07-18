@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sklearn/decomposition/kernel_pca.py": [[181, 225], [236, 263], [263, 285]]}}
-{"status": "indirect", "data": {"/testbed/sklearn/preprocessing/data.py": [[1908, 1912]], "/testbed/sklearn/utils/validation.py": [[327, 577]], "/testbed/sklearn/decomposition/kernel_pca.py": [[142, 166]], "/testbed/sklearn/datasets/samples_generator.py": [[698, 840]], "/testbed/sklearn/externals/_arff.py": [[875, 898]]}}

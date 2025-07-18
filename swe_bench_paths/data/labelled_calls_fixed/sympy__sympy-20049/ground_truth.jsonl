@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/physics/vector/point.py": [[499, 524]]}}
-{"status": "indirect", "data": {"/testbed/sympy/physics/vector/vector.py": [[141, 166], [58, 63]], "/testbed/sympy/core/decorators.py": [[217, 253]]}}

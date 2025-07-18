@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/ntheory/residue_ntheory.py": [[746, 807], [700, 743]], "/testbed/reproduce.py": [[3, 21]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/compatibility.py": [[377, 436]], "/testbed/sympy/core/evalf.py": [[1249, 1304]], "/testbed/sympy/ntheory/residue_ntheory.py": [[620, 647]], "/testbed/sympy/deprecated/class_registry.py": [[17, 19]]}}

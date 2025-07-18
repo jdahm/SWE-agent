@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sklearn/ensemble/voting.py": [[240, 275], [63, 64]]}}
-{"status": "indirect", "data": {"/testbed/sklearn/preprocessing/label.py": [[239, 260], [113, 163], [73, 113], [36, 56]], "/testbed/sklearn/utils/validation.py": [[131, 157]]}}

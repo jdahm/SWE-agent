@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/pyplot.py": [[655, 797], [1285, 1436], [345, 348]], "/testbed/lib/matplotlib/backend_bases.py": [[3499, 3508]], "/testbed/lib/matplotlib/_api/deprecation.py": [[416, 461]], "/testbed/lib/matplotlib/figure.py": [[2311, 2499]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/pyplot.py": [[839, 841], [92, 106], [196, 207], [333, 340]], "/testbed/lib/matplotlib/__init__.py": [[658, 679]], "/testbed/lib/matplotlib/_pylab_helpers.py": [[33, 44]]}}

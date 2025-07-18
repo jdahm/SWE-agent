@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/printing/latex.py": [[1647, 1660], [185, 196]], "/testbed/sympy/printing/printer.py": [[233, 235], [237, 263]]}}
-{"status": "indirect", "data": {"/testbed/sympy/printing/latex.py": [[138, 176]], "/testbed/sympy/printing/pretty/pretty.py": [[61, 62], [50, 52]]}}

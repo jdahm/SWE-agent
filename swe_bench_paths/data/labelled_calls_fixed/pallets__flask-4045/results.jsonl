@@ -1,2 +1,0 @@
-{"paths": [["/testbed/src/flask/blueprints.py::171::Blueprint.__init__"]], "indirect_fns": [["/testbed/src/flask/blueprints.py::108::Blueprint", "/testbed/src/flask/blueprints.py::25::BlueprintSetupState", "/testbed/src/flask/app.py::101::Flask"]], "error": "None", "fn": "Blueprint.__init__"}
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "Blueprint.add_url_rule"}

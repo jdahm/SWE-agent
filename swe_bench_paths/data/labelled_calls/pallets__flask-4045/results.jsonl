@@ -1,2 +1,0 @@
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "Blueprint.add_url_rule"}
-{"paths": [["/testbed/src/flask/blueprints.py::171::Blueprint.__init__"]], "indirect_fns": [["/testbed/src/flask/app.py::1089::Flask.add_url_rule", "/testbed/src/flask/scaffold.py::54::Flask.wrapper_func", "/testbed/src/flask/app.py::541::Flask.name", "/testbed/src/flask/helpers.py::774::locked_cached_property.__get__", "/testbed/src/flask/app.py::522::Flask.__init__"]], "error": "None", "fn": "Blueprint.__init__"}

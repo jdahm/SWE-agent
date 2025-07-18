@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/matrices/common.py": [[182, 218], [81, 92]], "/testbed/sympy/matrices/matrices.py": [[1928, 1929]], "/testbed/sympy/matrices/dense.py": [[413, 414]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/basic.py": [[96, 102]], "/testbed/sympy/core/numbers.py": [[1975, 1998]], "/testbed/sympy/core/sympify.py": [[74, 367]], "/testbed/sympy/core/compatibility.py": [[308, 338]]}}

@@ -115,7 +115,7 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     """
     Get call paths of each instance
     """
-    find_task: bool = False
+    reprod_module: bool = False
     """
     Subtask of finding function name based on description
     """
@@ -188,7 +188,7 @@ class RunBatchConfig(BaseSettings, cli_implicit_flags=False):
     """
     Get call paths of each instance
     """
-    find_task: bool = False
+    reprod_module: bool = False
     """
     Subtask of finding function name based on description
     """
@@ -254,7 +254,7 @@ class RunBatch:
         skip_id: str = "",
         connect_fns: bool = False,
         get_call_paths: bool = False,
-        find_task: bool = False
+        reprod_module: bool = False
         ### Changes
     ):
         """Note: When initializing this class, make sure to add the hooks that are required by your actions.
@@ -307,7 +307,9 @@ class RunBatch:
         self._skip_id = skip_id.split(",")
         self._connect_fns = connect_fns
         self._get_call_paths = get_call_paths
-        self._find_task = find_task
+        self._reprod_module = reprod_module
+        if self._reprod_module:
+            print("Passing in reproduction script as an input to the run")
         ### Changes
 
     @property
@@ -351,7 +353,7 @@ class RunBatch:
                 skip_id=config.skip_id,
                 connect_fns=config.connect_fns,
                 get_call_paths=config.get_call_paths,
-                find_task=config.find_task,
+                reprod_module=config.reprod_module,
                 ### Changes
             )
         else:
@@ -374,7 +376,7 @@ class RunBatch:
                 skip_id=config.skip_id,
                 connect_fns=config.connect_fns, # From here down is unused for now
                 get_call_paths=config.get_call_paths,
-                find_task=config.find_task,
+                reprod_module=config.reprod_module,
                 ### Changes
             )
         ### Changes
@@ -472,8 +474,8 @@ class RunBatch:
                     result = self._run_instance_call_path(instance)
                 elif self._connect_fns:
                     result = self._run_instance_connect(instance)
-                elif self._find_task:
-                    result = self._run_instance_find(instance)
+                elif self._reprod_module:
+                    result = self._custom_run_instance_rp(instance)
                 elif self.agent_config is None:
                     result = self._custom_run_instance(instance)
                 else:
@@ -619,23 +621,99 @@ class RunBatch:
             search_results = self._process_search(search_result.agent_history, search_result.trajectory)
             # Manually set step count of next agent progress counter
 
+            ## Edit agent
+            # NOTE: This will continue even if the search failed due to an exit_error. If we do not want this,
+            # then we need to check for the exit status of the search traj.
+            edit_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+            edit_status_hook._i_step = len(search_results[1])
+            edit_agent.add_hook(edit_status_hook)
+            env.hard_reset()
+            # We technically only need to pass in the previous history but we also set the previous
+            # trajectory so that the agent state is consistent
+            tools = {}
+            if self.compress_tool_config and self.compress_tool_config.use:
+                tools["compress"] = compress_tool
+            if self.solve_tool_config and self.solve_tool_config.use:
+                tools["solve"] = solve_tool
+            if self.overthink_tool_config and self.overthink_tool_config.use:
+                tools["overthink"] = overthink_tool
+            # print(tools)
+            edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
+            result = edit_agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir,
+                prev_history=search_results[0],
+                prev_trajectory=search_results[1],
+                tools=tools
+            )
+            edit_agent_save = output_dir / "edit_agent.traj"
+            edit_agent_save.write_text(json.dumps(edit_agent.get_trajectory_data(), indent=2))
+            ### Changes
+        except Exception:
+            # The actual handling is happening in `run_instance`, but we need to make sure that
+            # we log it to the agent specific logger as well
+            search_agent.logger.error(traceback.format_exc())  # type: ignore[attr-defined]
+            edit_agent.logger.error(traceback.format_exc())
+            raise
+        finally:
+            env.close()
+        save_predictions(self.output_dir, instance.problem_statement.id, result)
+        self._chooks.on_instance_completed(result=result)
+        return result
+    
+    def _custom_run_instance_rp(self, instance: BatchInstance) -> AgentRunResult:
+        output_dir = Path(self.output_dir) / instance.problem_statement.id
+        output_dir.mkdir(parents=True, exist_ok=True)
+        ### Agent Creation
+        search_agent = self._initialize_agent(instance, "search", self.search_agent_config)
+        search_agent.add_hook(SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status))
+        edit_agent = self._initialize_agent(instance, "edit", self.edit_agent_config)
+        if self.compress_tool_config:
+            compress_tool = self._initialize_tool(self.compress_tool_config)
+        if self.solve_tool_config:
+            solve_tool = self._initialize_tool(self.solve_tool_config)
+        if self.overthink_tool_config:
+            overthink_tool = self._initialize_tool(self.overthink_tool_config)
+        ###
+        self._progress_manager.update_instance_status(instance.problem_statement.id, "Starting environment")
+        instance.env.name = f"{instance.problem_statement.id}"
+        env = SWEEnv.from_config(instance.env)
+        env.add_hook(
+            SetStatusEnvironmentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        env.deployment.add_hook(
+            SetStatusDeploymentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+        )
+        with open("/weka/oe-adapt-default/ethans/SWE-agent/reproduction_script/trajs/anthropic_rp_run4/rp_patches.json", "r") as f:
+            rp_json = json.load(f)
+        if instance.problem_statement.id in rp_json:
+            patch = rp_json[instance.problem_statement.id]["patch"]
+            rp_statement = rp_json[instance.problem_statement.id]["rp_statement"]
+            # print(rp_statement)
+        else:
+            patch = ""
+            rp_statement = ""
+        try:
+            env.start()
+            self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
+            ### Changes
+            ## Search agent
+            search_result = search_agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir,
+                metadata={"patch": patch, "rp_statement": rp_statement}
+            )
+            search_agent_save = output_dir / "search_agent.traj"
+            search_agent_save.write_text(json.dumps(search_agent.get_trajectory_data(), indent=2))
+            if "litellm.APIError" in search_agent.get_trajectory_data()["trajectory"][0]["response"]:
+                raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
 
-            ## Optional Reproduction agent
-            # if self.reproduction_agent_config:
-            #     # NOTE: For now, we are only running this at inference and not for data
-            #     env.hard_reset()
-            #     result = rp_agent.run(
-            #         problem_statement=instance.problem_statement,
-            #         env=env,
-            #         output_dir=output_dir,
-            #         prev_history=search_results[0],
-            #         prev_trajectory=search_results[1],
-            #         tools=tools
-            #     )
-            #     # Need to apply patches back to back
-            #     rp_patch =
-            #     rp_agent_save = output_dir / "reproduction_agent.traj"
-            #     rp_agent_save.write_text(json.dumps(rp_agent.get_trajectory_data(), indent=2))
+            search_results = self._process_search(search_result.agent_history, search_result.trajectory)
+            # Manually set step count of next agent progress counter
+
+            # if instance.problem_statement.id in self.
 
             ## Edit agent
             # NOTE: This will continue even if the search failed due to an exit_error. If we do not want this,

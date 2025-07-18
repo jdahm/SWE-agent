@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/printing/pretty/pretty.py": [[2717, 2736], [1950, 1965], [1905, 1948], [64, 65]], "/testbed/sympy/printing/printer.py": [[372, 373], [293, 333]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/decorators.py": [[232, 268]], "/testbed/sympy/interactive/printing.py": [[339, 573]], "/testbed/sympy/core/power.py": [[873, 898]], "/testbed/sympy/printing/pretty/pretty.py": [[46, 52]], "/testbed/sympy/core/expr.py": [[231, 246]], "/testbed/sympy/printing/pretty/pretty_symbology.py": [[41, 55]]}}

@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sklearn/metrics/cluster/_supervised.py": [[34, 64], [565, 651]]}}
-{"status": "indirect", "data": {"/testbed/sklearn/metrics/_plot/roc_curve.py": [], "/testbed/sklearn/metrics/_scorer.py": [[531, 616]]}}

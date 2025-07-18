@@ -1,4 +1,0 @@
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "_StyleLibrary.__getitem__"}
-{"paths": [["/testbed/lib/matplotlib/style/core.py::254::reload_library", "/testbed/lib/matplotlib/style/core.py::213::update_user_library", "/testbed/lib/matplotlib/style/core.py::233::update_nested_dict"]], "indirect_fns": [["/testbed/lib/matplotlib/_api/deprecation.py::99::deprecated", "/testbed/lib/matplotlib/style/core.py::221::read_style_directory", "/testbed/lib/matplotlib/_api/deprecation.py::128::deprecate"]], "error": "None", "fn": "update_nested_dict"}
-{"paths": [["/testbed/lib/matplotlib/style/core.py::254::reload_library"]], "indirect_fns": [["/testbed/lib/matplotlib/_api/deprecation.py::128::deprecate", "/testbed/lib/matplotlib/_api/deprecation.py::99::deprecated"]], "error": "None", "fn": "reload_library"}
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "__getattr__.fix_style"}

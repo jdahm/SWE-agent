@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/cm.py": [[638, 647]], "/testbed/lib/matplotlib/colors.py": [[1363, 1366]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/cm.py": [[593, 622]], "/testbed/lib/matplotlib/pyplot.py": [[558, 583]], "/testbed/lib/matplotlib/colors.py": [[1631, 1736]]}}

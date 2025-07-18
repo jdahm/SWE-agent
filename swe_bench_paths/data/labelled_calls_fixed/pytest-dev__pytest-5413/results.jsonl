@@ -1,1 +1,0 @@
-{"paths": [["/testbed/src/_pytest/_code/code.py::537::ExceptionInfo.__str__"]], "indirect_fns": [["/testbed/src/_pytest/python_api.py::543::raises", "/testbed/src/_pytest/python_api.py::716::RaisesContext.__enter__"]], "error": "None", "fn": "ExceptionInfo.__str__"}

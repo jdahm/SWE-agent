@@ -1,10 +1,11 @@
-if [ "$#" -eq 5 ]; then
+if [ "$#" -eq 6 ]; then
     echo "Script: $1"
     echo "Directory: $2"
     echo "Search Model: $3"
     echo "Search Seed: $4"
     echo "Edit Model: $5"
-    echo "Extra Params (separate by ::): $6"
+    echo "Edit Seed: $6"
+    echo "Extra Params (separate by ::): $7"
 
     if [[ "$3" == *"32"* ]]; then
         SEARCH_GPU_COUNT=8
@@ -38,14 +39,14 @@ if [ "$#" -eq 5 ]; then
                 "name": "$5",
                 "gpu_count": $EDIT_GPU_COUNT,
                 "port": $edit_port,
-                "seed": 42,
+                "seed": $6,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "$1",
                 "expt_name": "$2",
-                "extra_commands": "$6"
+                "extra_commands": "$7"
             }
     }
 EOF
@@ -79,13 +80,14 @@ elif [ "$#" -eq 4 ]; then
         "metadata":
             {
                 "script_name": "$1",
-                "expt_name": "$2"
+                "expt_name": "$2",
+                "extra_commands": ""
             }
     }
 EOF
     )
 else
-    echo "Error: You must provide exactly 4 or 5 arguments."
+    echo "Error: You must provide exactly 4 or 6 arguments."
     exit 1
 fi
 

@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/requests/sessions.py": [[378, 459]], "/testbed/reproduce.py": [[11, 41]]}}
-{"status": "indirect", "data": {"/testbed/requests/sessions.py": [[531, 608], [89, 195], [279, 330], [649, 658]], "/testbed/requests/models.py": [[623, 627], [715, 736]], "/testbed/requests/adapters.py": [[108, 126], [77, 90]], "/testbed/requests/packages/urllib3/poolmanager.py": [[61, 65]]}}

@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/simplify/cse_main.py": [[550, 692], [695, 849]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/containers.py": [[51, 55], [69, 70]], "/testbed/sympy/simplify/cse_main.py": [[452, 547], [160, 181]], "/testbed/sympy/core/basic.py": [[726, 758], [144, 151]], "/testbed/sympy/matrices/expressions/matexpr.py": [[667, 676]], "/testbed/sympy/utilities/iterables.py": [[2835, 2890]], "/testbed/sympy/matrices/repmatrix.py": [[144, 145]], "/testbed/reproduce.py": [[5, 12]]}}

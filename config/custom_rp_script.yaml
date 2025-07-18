@@ -1,0 +1,87 @@
+# This template is heavily inspired by anthropic and openhands
+# For running on lite:
+# sweagent run-batch --num_workers=20 --instances.type=swe_bench --instances.subset=lite --instances.split=test --instances.shuffle=True --instances.evaluate=True --instances.deployment.docker_args='--memory=10g' --config config/250225_anthropic_filemap_simple_review.yaml
+# For running on test:
+
+agent:
+  type: default
+  templates:
+    system_template: |-
+      You are a helpful assistant that can interact with a computer to solve tasks.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a python code repository in the directory {{working_dir}}. Consider the following PR description:
+
+      <pr_description>
+      {{problem_statement}}
+      </pr_description>
+
+      Read <pr_description> thoroughly and identify if it describes a bug or a new feature.
+      - If it describes a bug, your task is to write a script that reproduces the error such that:
+        1. It is easy to follow.
+        2. Is comprehensive and includes edge cases.
+        3. Clearly signals passing/failing tests.
+      - If it describes a new feature, your task is to write a script that illustrates the current behavior.
+      Ensure that your script works before submitting. If you need to create extra files to test functionality, then clearly denote which file is the reproduction script.
+      Once it works, submit immediately.
+      Here are essential rules to follow:
+      - DO NOT IMPLEMENT ANY CHANGES THAT ATTEMPT TO SOLVE THE ISSUE.
+      - DO NOT EXPLAIN OR GIVE ANY HINTS FOR HOW TO RESOLVE THE ISSUE.
+      - DO NOT WRITE ANY PARAPHRASE OR CLARIFICATION OF THE ISSUE IN THE SCRIPT.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    bundles:
+      - path: tools/registry
+      - path: tools/edit_anthropic
+      - path: tools/review_on_submit_m
+      - path: tools/diff_state
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work. Please carefully follow the steps below to help review your changes.
+          1. Remove all unneeded files that you created (e.g. non-final reproduction scripts).
+
+          2. Write a brief summary of your work. Here's an example of how your output should be structured:
+              <example>
+              <summary>
+              1. Script Descriptions:
+                [Description of behavior, whether it focuses on a bug or new feature, etc.]
+              
+              2. Script File Paths:
+                - [Name of Script 1]
+                - [Name of Script 2 (if more than one created)]
+                - [...]
+
+              3. Dependencies:
+                [Whether any extra dependencies need to be downloaded to run the script. List them if so.]
+              </summary>
+              </example>
+          When you are done, run the submit command again to confirm.
+          
+          Here is a list of all of your changes:
+
+          <diff>
+          {{diff}}
+          </diff>
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: anthropic/claude-3-7-sonnet-20250219
+    api_key: $ANTHROPIC_API_KEY
+    per_instance_cost_limit: 5
+    per_instance_call_limit: 50
+    total_cost_limit: 1000.0
+    temperature: 0.0
+    delay: 0.0

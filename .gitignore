@@ -8,6 +8,7 @@ data/**
 !tools/*
 submit_cmds/*
 
+reproduction_script/trajs/*
 trajectories/*
 Qwen2.5-7B-Instruct
 Qwen2.5-72B-Instruct

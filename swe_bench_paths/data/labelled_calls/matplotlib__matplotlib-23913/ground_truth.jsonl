@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/matplotlib/_api/deprecation.py": [[416, 461]], "/testbed/lib/matplotlib/legend.py": [[304, 305], [306, 575]], "/testbed/lib/matplotlib/axes/_axes.py": [[186, 187]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/__init__.py": [[658, 679]], "/testbed/lib/matplotlib/font_manager.py": [[896, 924], [954, 980], [782, 786], [677, 695]], "/testbed/lib/matplotlib/legend.py": [[1166, 1261], [1154, 1163], [1120, 1151]], "/testbed/lib/matplotlib/artist.py": [[1056, 1058]]}}

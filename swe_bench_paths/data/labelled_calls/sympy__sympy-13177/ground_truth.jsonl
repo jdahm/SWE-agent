@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/core/function.py": [[235, 236], [416, 417]], "/testbed/sympy/core/mod.py": [[26, 27], [27, 141]], "/testbed/sympy/core/cache.py": [[65, 112]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/basic.py": [[106, 113]], "/testbed/sympy/core/sympify.py": [[54, 358]], "/testbed/sympy/core/numbers.py": [[1337, 1338], [726, 727], [2153, 2154]]}}

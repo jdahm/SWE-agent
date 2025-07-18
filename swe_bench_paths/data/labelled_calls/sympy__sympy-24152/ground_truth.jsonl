@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/core/expr.py": [[3590, 3591], [3620, 3621]], "/testbed/sympy/core/cache.py": [[45, 85]], "/testbed/sympy/physics/quantum/tensorproduct.py": [[241, 257]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/basic.py": [[751, 780]], "/testbed/sympy/core/expr.py": [[3591, 3618]]}}

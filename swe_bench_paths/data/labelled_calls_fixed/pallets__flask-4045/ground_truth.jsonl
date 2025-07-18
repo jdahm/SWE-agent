@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/src/flask/blueprints.py": [[171, 201]]}}
-{"status": "indirect", "data": {"/testbed/src/flask/blueprints.py": [[77, 83]], "/testbed/src/flask/app.py": [[94, 101]]}}

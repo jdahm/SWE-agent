@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/printing/latex.py": [[220, 244], [2026, 2151], [174, 185], [348, 438]], "/testbed/sympy/printing/printer.py": [[231, 233], [235, 262]]}}
-{"status": "indirect", "data": {"/testbed/sympy/core/function.py": [[63, 84]], "/testbed/sympy/printing/printer.py": [[224, 231]], "/testbed/sympy/printing/latex.py": [[138, 165]], "/testbed/sympy/core/cache.py": [[65, 112]], "/testbed/sympy/simplify/radsimp.py": [[902, 984]], "/testbed/sympy/core/mul.py": [[1629, 1644]], "/testbed/sympy/core/decorators.py": [[53, 81]]}}

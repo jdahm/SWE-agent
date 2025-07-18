@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/lib/mpl_toolkits/axes_grid1/axes_grid.py": [[247, 294], [312, 408], [51, 163], [13, 17]]}}
-{"status": "indirect", "data": {"/testbed/lib/matplotlib/axes/_base.py": [[574, 732], [734, 746]], "/testbed/lib/matplotlib/pyplot.py": [[741, 927]], "/testbed/lib/matplotlib/cbook.py": [[2184, 2227], [2183, 2230]], "/testbed/lib/matplotlib/_api/__init__.py": [[99, 129]], "/testbed/lib/mpl_toolkits/axes_grid1/axes_grid.py": [[410, 568]], "/testbed/reproduce.py": [[18, 20]], "/testbed/lib/matplotlib/figure.py": [[528, 646]]}}

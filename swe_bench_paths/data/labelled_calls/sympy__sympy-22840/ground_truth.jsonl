@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/simplify/cse_main.py": [[550, 692], [695, 849]]}}
-{"status": "indirect", "data": {"/testbed/sympy/simplify/cse_main.py": [[254, 259], [358, 449], [452, 547]], "/testbed/sympy/core/basic.py": [[727, 756], [144, 151]], "/testbed/sympy/core/containers.py": [[329, 330], [323, 324], [69, 70]], "/testbed/sympy/utilities/iterables.py": [[2835, 2890]]}}

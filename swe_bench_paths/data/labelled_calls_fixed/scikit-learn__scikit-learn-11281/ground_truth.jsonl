@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sklearn/mixture/base.py": [[172, 245]]}}
-{"status": "indirect", "data": {"/testbed/sklearn/cluster/k_means_.py": [[904, 921], [932, 962], [962, 986]]}}

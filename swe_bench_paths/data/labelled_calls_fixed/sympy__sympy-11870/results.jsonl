@@ -1,3 +1,0 @@
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "sinc.eval"}
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "sin._eval_rewrite_as_sqrt"}
-{"paths": [], "indirect_fns": [], "error": "None", "fn": "sin._eval_rewrite_as_csc"}

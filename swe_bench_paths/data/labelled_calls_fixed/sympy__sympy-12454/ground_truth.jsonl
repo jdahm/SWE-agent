@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/matrices/matrices.py": [[1071, 1117]]}}
-{"status": "indirect", "data": {"/testbed/sympy/matrices/dense.py": [[1422, 1435]], "/testbed/sympy/deprecated/class_registry.py": [[17, 19]]}}

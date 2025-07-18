@@ -1,3 +1,0 @@
-{"paths": [], "indirect_fns": [], "error": "'\"\\'auto\\'\"' is not a valid estimator for `bins`", "fn": "RangeSlider._update_val_from_pos"}
-{"paths": [], "indirect_fns": [], "error": "'\"\\'auto\\'\"' is not a valid estimator for `bins`", "fn": "RangeSlider._update"}
-{"paths": [], "indirect_fns": [], "error": "'\"\\'auto\\'\"' is not a valid estimator for `bins`", "fn": "RangeSlider.set_val"}

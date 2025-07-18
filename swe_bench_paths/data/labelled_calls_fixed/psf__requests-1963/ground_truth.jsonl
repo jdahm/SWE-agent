@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/requests/sessions.py": [[466, 532], [427, 435], [84, 184], [301, 395]]}}
-{"status": "indirect", "data": {"/testbed/requests/sessions.py": [[34, 64], [534, 542], [549, 558], [205, 254]], "/testbed/requests/cookies.py": [[114, 128]], "/testbed/requests/hooks.py": [[29, 45]], "/testbed/requests/structures.py": [[76, 77]], "/testbed/requests/utils.py": [[68, 111]], "/testbed/requests/models.py": [[485, 495]], "/testbed/reproduce.py": [[23, 87]]}}

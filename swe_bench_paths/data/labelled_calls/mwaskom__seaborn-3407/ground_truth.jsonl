@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/seaborn/axisgrid.py": [[2005, 2176], [1431, 1511]]}}
-{"status": "indirect", "data": {"/testbed/seaborn/utils.py": [[300, 399]], "/testbed/seaborn/axisgrid.py": [[244, 272], [1186, 1358], [112, 119]], "/testbed/seaborn/palettes.py": [[122, 255]]}}

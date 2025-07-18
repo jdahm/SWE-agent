@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/xarray/core/merge.py": [[908, 939], [239, 286], [537, 625], [462, 468], [403, 433]], "/testbed/xarray/core/dataset.py": [[3883, 3910], [662, 697]], "/testbed/xarray/core/variable.py": [[86, 164]]}}
-{"status": "indirect", "data": {"/testbed/xarray/core/utils.py": [[436, 437]], "/testbed/xarray/core/indexes.py": [[44, 52], [63, 64], [54, 55]], "/testbed/xarray/core/dataarray.py": [[774, 778]], "/testbed/xarray/core/variable.py": [[580, 582], [906, 985], [310, 337]], "/testbed/xarray/core/alignment.py": [[366, 446]]}}

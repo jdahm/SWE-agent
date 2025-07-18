@@ -1,2 +1,0 @@
-{"status": "direct", "data": {"/testbed/sympy/combinatorics/polyhedron.py": [[593, 820]], "/testbed/sympy/combinatorics/permutations.py": [[801, 929]]}}
-{"status": "indirect", "data": {"/testbed/sympy/combinatorics/polyhedron.py": [[32, 394]], "/testbed/sympy/core/assumptions.py": [[315, 365]], "/testbed/sympy/core/compatibility.py": [[305, 335]]}}

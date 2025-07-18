@@ -706,7 +706,7 @@ class DefaultAgent(AbstractAgent):
         # because model action will be cd or view and then output is from "user" role, which renders
         # the observations (can see that this is the objective of the fn).
         messages = []
-
+        
         format_dict = self._get_format_dict(**kwargs)
         for template in templates:
             try:
@@ -715,7 +715,9 @@ class DefaultAgent(AbstractAgent):
                 self.logger.debug("The following keys are available: %s", format_dict.keys())
                 raise
 
+        # print(format_dict["rp_statement"])
         message = "\n".join(messages)
+        # print(message)
 
         # We disable syntax highlighting here, because some inputs can lead to a complete cross-thread
         # freeze in the agent. See https://github.com/SWE-agent/SWE-agent/issues/901 .
@@ -795,7 +797,6 @@ class DefaultAgent(AbstractAgent):
         templates = [self.templates.instance_template]
         if self.templates.strategy_template is not None:
             templates.append(self.templates.strategy_template)
-
         self._add_templated_messages_to_history(templates, **state)  # type: ignore
 
     def get_trajectory_data(self) -> dict[str, Any]:
@@ -1587,6 +1588,8 @@ class DefaultAgent(AbstractAgent):
         # print(tools)
         if problem_statement.get_extra_fields().get("patch", "").strip() != "":
             self._prepare_env(self._env, problem_statement.get_extra_fields().get("patch"))
+        elif metadata is not None and metadata.get("patch", "").strip() != "":
+            self._prepare_env(self._env, metadata.get("patch"))
         while not step_output.done:
             step_output = self.step(tools=tools)
             self.save_trajectory()
