@@ -1,12 +1,26 @@
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5-coder-7b-v1v2-350-seed42_custom_run1-2.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5-coder-7b-350_custom_run2.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5.1-coder-7b_custom_run3.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5.1-coder-7b_custom_run4.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5.1-coder-7b-seed12_custom_run1.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5-coder-7b-v1v2-700_custom_run1.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5-coder-7b-v1v2-700_custom_run2.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5-coder-7b-1400_custom_run1-1.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5-coder-7b-1400_custom_run2.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5.2-coder-7b_custom_run1.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5.2-coder-7b-seed70_custom_run1-3.json
-python eval.py -r ../sb-cli-reports/swe-bench_lite__test__qwen2.5.2-coder-7b-seed12_custom_run1-1.json
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bnt_run1
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bnt_run2
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bnt_run3
+
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bvanilla_nt_run1
+
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bexplicitnothink_nt_run1
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bexplicitnothink_nt_run2
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bexplicitnothink_nt_run3
+
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bexplicitnothinkv2_nt_run1
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bexplicitnothinkv2_nt_run2
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bexplicitnothinkv2_nt_run3
+
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bsb_nt_run1
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bsb_nt_run2
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bsb_nt_run3
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bsb_nt_run4
+
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bvanilla_run1
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bvanilla_run2
+
+# python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bsb_again_run1
+
+python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bemptythink_run1
+python check_think.py -d /weka/oe-adapt-default/ethans/SWE-agent/trajectories/ethans/test8bemptythink_run2

@@ -15,7 +15,7 @@ echo "  Override API: $API_BASE"
 echo "  Override Model: $MODEL_NAME"
 sweagent run-batch \
     --config config/250225_qwen_filemap_simple_review.yaml \
-    --num_workers 50 \
+    --num_workers 1 \
     --instances.type swe_bench \
     --instances.subset lite \
     --instances.split test \
@@ -23,8 +23,7 @@ sweagent run-batch \
     --output_dir="trajectories/ethans/$RUN_ID" \
     --agent.model.api_base $API_BASE \
     --agent.model.name $MODEL_NAME \
-    --get_call_paths False \
-    --skip_id astropy-7671,astropy-14995
+    --get_call_paths False
     # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
 
 sb-cli submit swe-bench_lite test \

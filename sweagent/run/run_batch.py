@@ -739,7 +739,8 @@ class RunBatch:
                 output_dir=output_dir,
                 prev_history=search_results[0],
                 prev_trajectory=search_results[1],
-                tools=tools
+                tools=tools,
+                metadata={"patch": patch,}
             )
             edit_agent_save = output_dir / "edit_agent.traj"
             edit_agent_save.write_text(json.dumps(edit_agent.get_trajectory_data(), indent=2))

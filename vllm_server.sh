@@ -19,6 +19,8 @@ echo "PORT=$PORT, should be >20000, note will be served in 8000 externally"
 export MODEL_NAME=$MODEL_NAME
 export SERVING_PORT=$PORT
 
+workspace="ai2/open-coding-agent-dev"
+
 if [[ -n "$DO_SAMPLE" ]]; then
     export DO_SAMPLE=$DO_SAMPLE
     echo "DO_SAMPLE=$DO_SAMPLE"
@@ -43,4 +45,10 @@ else
     echo "SEED=42"
 fi
 
-cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_cluster.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace ai2/open-coding-agent-dev -
+if [[ "$MODEL_NAME" == *"stral"* ]]; then
+    echo "server_start_mistral.yaml"
+    cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_mistral.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -
+else
+    echo "server_start_cluster.yaml"
+    cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_cluster.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -
+fi

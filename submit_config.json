@@ -1,24 +1,16 @@
     {
-        "search_agent": 
+        "agent": 
             {
-                "name": "Qwen3.2-8B-nothink",
+                "name": "Devstral-Small-2505",
                 "gpu_count": 4,
-                "port": 25417,
-                "seed": 7,
-                "sample": "false"
-            },
-        "edit_agent":
-            {
-                "name": "Qwen3-8B-lora-proxyfull",
-                "gpu_count": 4,
-                "port": 27618,
-                "seed": 7,
+                "port": 26268,
+                "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-custom-open-rp.sh",
-                "expt_name": "test8bloraproxyfull-rp_run4",
+                "script_name": "swebench-open.sh",
+                "expt_name": "testdevstral_run1",
                 "extra_commands": ""
             }
     }

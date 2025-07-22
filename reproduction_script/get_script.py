@@ -60,7 +60,24 @@ def main():
     args = get_args()
     subfolders = sorted(os.listdir(args.directory))
     reproduction_patches = {}
+    skip_id = [
+    "django__django-10924", 
+    "django__django-13757", 
+    "django__django-14997", 
+    "django__django-15738", 
+    "django__django-15814", 
+    "django__django-16255",
+    "matplotlib__matplotlib-23314",
+    "matplotlib__matplotlib-23964",
+    "matplotlib__matplotlib-24334",
+    "scikit-learn__scikit-learn-13496",
+    "matplotlib__matplotlib-25498",
+    "sphinx-doc__sphinx-7686",
+    "sphinx-doc__sphinx-8801",
+    ]
     for instance_id in tqdm(subfolders):
+        if instance_id in skip_id:
+            continue
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
         pred_path = os.path.join(args.directory, instance_id, f"{instance_id}.pred")
         if not os.path.isfile(traj_path) or not os.path.isfile(pred_path):

@@ -3,7 +3,7 @@
 if [[ -n "$6" ]]; then
     mode=$6
 else
-    mode=lite
+    mode=verified
 fi
 
 echo "Directory: $1"
@@ -15,7 +15,7 @@ echo "SWE Bench Mode: $mode"
 
 sweagent run-batch custom \
     --config config/agent_v4.yaml \
-    --num_workers 50 \
+    --num_workers 32 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test  \

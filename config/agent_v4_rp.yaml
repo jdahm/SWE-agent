@@ -60,7 +60,8 @@ edit_agent:
       Your task is to make the minimal changes to non-tests files in the {{working_dir}} directory to ensure the <pr_description> is satisfied.
       Follow these steps to resolve the issue:
       1. Look at the viewed files and edit the sourcecode of the repo to resolve the issue. You will be prevented from viewing any new files.
-      2. Use the provided test scripts to verify your fix.
+      2. Use the provided test scripts to verify your fix if some are provided. Otherwise, create your own test scripts to reproduce the issue.
+      3. If the issue is solved, you should submit immediately. Otherwise, you should continue editing until the reproduction scripts pass.
       Your thinking should be thorough and correct.
     next_step_template: |-
       OBSERVATION:
@@ -108,7 +109,7 @@ edit_agent:
         r2: \b(?:radare2)\b.*\s+-c\s+.*
     bundles:
       - path: tools/registry
-      - path: tools/no_view_anthropic_fuzzy
+      - path: tools/no_view_anthropic
       - path: tools/review_on_submit_m
       - path: tools/diff_state
     enable_bash_tool: true

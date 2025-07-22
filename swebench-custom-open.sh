@@ -1,5 +1,11 @@
 #!/bin/bash
 
+if [[ -n "$6" ]]; then
+    mode=$6
+else
+    mode=verified
+fi
+
 echo "Directory: $1"
 echo "Search Model API: $2"
 echo "Search Model name: $3"
@@ -10,10 +16,10 @@ sweagent run-batch custom \
     --config config/agent_v2_qwen.yaml \
     --num_workers 64 \
     --instances.type swe_bench \
-    --instances.subset lite \
+    --instances.subset $mode \
     --instances.split test  \
     --instances.shuffle=False \
-    --output_dir="trajectories/ethans/$1" \
+    --output_dir="trajectories/debug/$1" \
     --get_call_paths False \
     --search_agent.model.api_base $2 \
     --search_agent.model.per_instance_call_limit 15 \
@@ -28,15 +34,12 @@ sweagent run-batch custom \
 
 # export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
 
-echo "sb-cli submit swe-bench_lite test --predictions_path trajectories/ethans/$1/preds.json --run_id $1"
+echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1"
 
-sb-cli submit swe-bench_lite test \
-    --predictions_path trajectories/ethans/$1/preds.json \
+sb-cli submit swe-bench_$mode test \
+    --predictions_path trajectories/debug/$1/preds.json \
     --run_id $1
 
-sb-cli submit swe-bench_lite test \
-    --predictions_path trajectories/ethans/$1/preds.json \
+sb-cli submit swe-bench_$mode test \
+    --predictions_path trajectories/debug/$1/preds.json \
     --run_id $1
-
-cd analysis && bash traj_runner.sh ../trajectories/ethans/$1
-cd ..
