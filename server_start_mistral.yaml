@@ -12,9 +12,10 @@ tasks:
         "pip install vllm==0.9.0 && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
           vllm serve $MODEL_NAME --port $SERVING_PORT \
             --tokenizer_mode mistral \
-            --chat-template chat_templates/tool_chat_template_mistral_parallel.jinja \
+            --config_format mistral \
+            --load_format mistral \
             --tensor-parallel-size $TPS \
-            --max-model-len 32768 \
+            --max-model-len 131072 \
             --trust-remote-code \
             --enable-auto-tool-choice \
             --tool-call-parser mistral \

@@ -3,14 +3,14 @@
             {
                 "name": "Devstral-Small-2505",
                 "gpu_count": 4,
-                "port": 26268,
+                "port": 23678,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-open.sh",
-                "expt_name": "testdevstral_run1",
+                "script_name": "swebench-mistral-open.sh",
+                "expt_name": "testdevstral_end2end_v_run2",
                 "extra_commands": ""
             }
     }

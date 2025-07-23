@@ -1,17 +1,22 @@
 #!/bin/bash
-mode=verified
+# optional sixth parameter for swebench verified or lite
+if [[ -n "$6" ]]; then
+    mode=$6
+else
+    mode=verified
+fi
 
 echo "Directory: $1"
 echo "Search Model API: $2"
 echo "Search Model name: $3"
 echo "Edit Model API: $4"
 echo "Edit Model name: $5"
+echo "SWE Bench Mode: $mode"
 
 sweagent run-batch custom \
-    --config config/agent_v4.yaml \
-    --num_workers 10 \
+    --config config/agent_v4_mistral.yaml \
+    --num_workers 64 \
     --instances.type swe_bench \
-    --instances.deployment.docker_args=--memory=10g \
     --instances.subset $mode \
     --instances.split test  \
     --instances.shuffle=False \
@@ -26,23 +31,11 @@ sweagent run-batch custom \
     --edit_agent.model.name $5 \
     --edit_agent.model.per_instance_cost_limit 0.0 \
     --edit_agent.model.per_instance_call_limit 100 \
-    --edit_agent.model.total_cost_limit 0.0 \
-    --solve_tool.model.api_base $4 \
-    --solve_tool.model.name $5 \
-    --solve_tool.model.per_instance_cost_limit 0.0 \
-    --solve_tool.model.total_cost_limit 0.0 \
-    --compress_tool.model.api_base $4 \
-    --compress_tool.model.name $5 \
-    --compress_tool.model.per_instance_cost_limit 0.0 \
-    --compress_tool.model.total_cost_limit 0.0
+    --edit_agent.model.total_cost_limit 0.0
 
-# export SWEBENCH_API_KEY=swb_fWEhmEBU5FDbPH6z7CqFWDxPXW9DlewymPjSYx9L5-s_67fcaf65
+echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1"
 
 sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
 
 sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
 
-python swe_bench_analysis/classify_status.py -d trajectories/ethans/$1
-
-cd analysis && bash traj_runner.sh ../trajectories/ethans/$1
-cd ..

@@ -13,12 +13,12 @@ echo "SWE Bench Mode: $mode"
 
 sweagent run-batch custom \
     --config config/agent_v4.yaml \
-    --num_workers 32 \
+    --num_workers 50 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test  \
     --instances.shuffle=False \
-    --output_dir="trajectories/ethans/$1" \
+    --output_dir="trajectories/debug/$1" \
     --get_call_paths False \
     --search_agent.model.per_instance_call_limit 15 \
     --search_agent.model.per_instance_cost_limit 0.0 \
@@ -29,13 +29,10 @@ sweagent run-batch custom \
     --edit_agent.model.per_instance_call_limit 100 \
     --edit_agent.model.total_cost_limit 0.0
 
-echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1"
+echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1"
 
-sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
+sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1
 
-sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
+sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1
 
-python swe_bench_analysis/classify_status.py -d trajectories/ethans/$1
 
-cd analysis && bash traj_runner.sh ../trajectories/ethans/$1
-cd ..

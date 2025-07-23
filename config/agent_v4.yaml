@@ -1,4 +1,4 @@
-### Search agent
+### Search agent: We DO NOT include tools in system because Qwen template automatically adds them.
 search_agent:
   type: default
   templates:

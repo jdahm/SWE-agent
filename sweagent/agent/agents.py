@@ -1478,6 +1478,26 @@ class DefaultAgent(AbstractAgent):
                     f"Exit due to runtime error: {e}",
                 )
             except Exception as e:
+                # Devstral seems to throw a different error for context window issues. So handle it like one.
+                # https://github.com/vllm-project/vllm/issues/4667
+                if "must be at least 1, got" in str(e):
+                    # If total before failure was small, then this means think was likely very significant
+                    if tools.get("compress", "") != "" and tools.get("compress").is_available():
+                        try:
+                            return self._use_tool(tools.get("compress"), history, reason="context")
+                        except ContextWindowExceededError:
+                            n_format_fails += 1
+                            return handle_error_with_autosubmission(
+                                "exit_context",
+                                "Exit due to context window",
+                            )
+                    else:
+                        n_format_fails += 1
+                        return handle_error_with_autosubmission(
+                            "exit_context",
+                            "Exit due to context window",
+                        )
+                
                 self.logger.exception(f"Exiting due to unknown error: {e}", exc_info=True)
                 return handle_error_with_autosubmission(
                     "exit_error",
