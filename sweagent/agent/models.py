@@ -679,6 +679,9 @@ class LiteLLMModel(AbstractModel):
                 n=n,
             )
             # print(response)
+        # NOTE: This is where LiteLLM errors are translated to sweagent exceptions that can be
+        # caught later in agents.py. Any error not one of these is raised, and caught in query().
+        # Retries are then applied.
         except litellm.exceptions.ContextWindowExceededError as e:
             raise ContextWindowExceededError from e
         except litellm.exceptions.ContentPolicyViolationError as e:
@@ -688,6 +691,7 @@ class LiteLLMModel(AbstractModel):
                 raise ContextWindowExceededError from e
             raise
         self.logger.info(f"Response: {response}")
+        # NOTE: This section is only for cost calculator errors.
         try:
             cost = litellm.cost_calculator.completion_cost(response)
         except Exception as e:
@@ -745,6 +749,9 @@ class LiteLLMModel(AbstractModel):
                 f"{exception_info}"
             )
 
+        # NOTE: retries is retries of litellm queries. requeries is how many attempts if the output
+        # is bad format, context, etc. Here, we only retry the litellm query if its not one of the key
+        # errors. This isn't set in any of the configs, so is default 20 as in RetryConfig().
         for attempt in Retrying(
             stop=stop_after_attempt(self.config.retry.retries),
             wait=wait_random_exponential(min=self.config.retry.min_wait, max=self.config.retry.max_wait),

@@ -1369,11 +1369,18 @@ class DefaultAgent(AbstractAgent):
         n_format_fails = 0
         while n_format_fails < self.max_requeries:
             try:
+                # NOTE: This passes off to forward_with_handling, which does not have any tools.
+                # This means that a context failure or format failure after will NOT be handled.
+                # At least for a repetition detected, this should not be the case. But for the sake of
+                # comparison, let's keep this for now and change it later.
                 if self._detected_repetition():
                     if tools.get("solve", "") != "" and tools.get("solve").is_available():
                         return self._use_tool(tools.get("solve"), history)
                 return self.forward(history)
-
+            
+            # NOTE: With tool uses, if we do not use it or are out tries, then we start counting the 
+            # format failures. If it is in use, then the # requeries is reset to whatever forward_with_tools
+            # has.
             except ContextWindowExceededError:
                 # If total before failure was small, then this means think was likely very significant
                 if tools.get("compress", "") != "" and tools.get("compress").is_available():

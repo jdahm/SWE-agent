@@ -124,17 +124,17 @@ def add_file_handler(
                     continue
             logger = logging.getLogger(name)
             logger.addHandler(handler)
-    handler.my_filter = filter  # type: ignore
-    if not id_:
-        id_ = str(uuid.uuid4())
-    _ADDITIONAL_HANDLERS[id_] = handler
+        handler.my_filter = filter  # type: ignore
+        if not id_:
+            id_ = str(uuid.uuid4())
+        _ADDITIONAL_HANDLERS[id_] = handler
     return id_
 
 
 def remove_file_handler(id_: str) -> None:
     """Remove a file handler by its id."""
-    handler = _ADDITIONAL_HANDLERS.pop(id_)
     with _LOG_LOCK:
+        handler = _ADDITIONAL_HANDLERS.pop(id_)
         # Lock because other thread might be modifying the _SET_UP_LOGGERS set
         for log_name in _SET_UP_LOGGERS:
             logger = logging.getLogger(log_name)

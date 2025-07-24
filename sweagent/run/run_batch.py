@@ -876,7 +876,7 @@ class RunBatch:
             log_path.unlink()
             return False
         
-        if "exit_error" in exit_status:
+        if exit_status == "exit_error":
             self.logger.warning(f"Found existing trajectory with exit error: {log_path}. Removing.")
             log_path.unlink()
             return False

@@ -25,8 +25,9 @@ tasks:
           weka: oe-adapt-default
     constraints:
       cluster:
-        - ai2/jupiter-cirrascale-2
-        - ai2/ceres-cirrascale
+        - ai2/saturn-cirrascale
+        # - ai2/jupiter-cirrascale-2
+        # - ai2/ceres-cirrascale
     resources:
       gpuCount: $TPS
     context:

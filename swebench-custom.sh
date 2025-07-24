@@ -18,13 +18,17 @@ sweagent run-batch custom \
     --instances.subset $mode \
     --instances.split test  \
     --instances.shuffle=False \
-    --output_dir="trajectories/ethans/$1" \
+    --output_dir="trajectories/debug/$1" \
     --get_call_paths False \
     --search_agent.model.per_instance_call_limit 15 \
     --edit_agent.model.per_instance_call_limit 100
 
-echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1"
+python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
 
-sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
+python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 
-sb-cli submit swe-bench_$mode test --predictions_path trajectories/ethans/$1/preds.json --run_id $1
+echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1"
+
+sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1
+
+sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1

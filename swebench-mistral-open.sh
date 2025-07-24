@@ -26,6 +26,12 @@ sweagent run-batch \
     --get_call_paths False
     # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
 
+# python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$RUN_ID
+
+python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$RUN_ID
+
+echo "sb-cli submit swe-bench_verified test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID"
+
 sb-cli submit swe-bench_verified test \
     --predictions_path trajectories/debug/$RUN_ID/preds.json \
     --run_id $RUN_ID
