@@ -1232,6 +1232,12 @@ class DefaultAgent(AbstractAgent):
                     f"Exit due to runtime error: {e}",
                 )
             except Exception as e:
+                if "must be at least 1, got" in str(e):
+                    n_format_fails += 1
+                    return handle_error_with_autosubmission(
+                        "exit_context",
+                        "Exit due to context window",
+                    )
                 self.logger.exception(f"Exiting due to unknown error: {e}", exc_info=True)
                 return handle_error_with_autosubmission(
                     "exit_error",
@@ -1732,3 +1738,11 @@ class DefaultTool:
 
     def is_available(self):
         return self.current_calls < self.max_calls
+    
+
+### TEMPORARY
+def think_summary(step):
+    pattern = r"<think>(.*?)</think>"
+    old_think = re.findall(pattern, step, re.DOTALL)
+
+    pass

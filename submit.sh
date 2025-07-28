@@ -57,7 +57,7 @@ elif [ "$#" -eq 4 ]; then
     echo "Model: $3"
     echo "SEED: $4"
 
-    if [[ "$3" == *"32"* || "$3" == *"27"* ]]; then
+    if [[ "$3" == *"32B"* || "$3" == *"27"* ]]; then
         GPU_COUNT=8
     else
         GPU_COUNT=4

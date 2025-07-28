@@ -665,10 +665,11 @@ class LiteLLMModel(AbstractModel):
             completion_kwargs["max_tokens"] = self.model_max_output_tokens
         try:
             # print(temperature)
+            # print(self.tools.tools)
             response: litellm.types.utils.ModelResponse = litellm.completion(  # type: ignore
                 model=self.config.name,
                 messages=messages,
-                temperature=self.config.temperature if temperature is None else temperature,
+                temperature=0.0, # self.config.temperature if temperature is None else temperature,
                 top_p=self.config.top_p,
                 api_version=self.config.api_version,
                 api_key=self.config.choose_api_key(),

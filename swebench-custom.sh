@@ -23,7 +23,7 @@ sweagent run-batch custom \
     --search_agent.model.per_instance_call_limit 15 \
     --edit_agent.model.per_instance_call_limit 100
 
-python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
+# python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 

@@ -9,7 +9,7 @@ tasks:
     command: ["/bin/sh", "-c"]
     arguments:
       [
-        "pip install vllm==0.9.0 && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
+        "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
           vllm serve $MODEL_NAME --port $SERVING_PORT \
             --tensor-parallel-size $TPS \
             --max-model-len 32768 \
@@ -25,9 +25,9 @@ tasks:
           weka: oe-adapt-default
     constraints:
       cluster:
-        - ai2/saturn-cirrascale
-        # - ai2/jupiter-cirrascale-2
-        # - ai2/ceres-cirrascale
+        # - ai2/saturn-cirrascale
+        - ai2/jupiter-cirrascale-2
+        - ai2/ceres-cirrascale
     resources:
       gpuCount: $TPS
     context:

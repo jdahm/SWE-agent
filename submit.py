@@ -89,7 +89,7 @@ def main():
     print(f"{config['metadata']['expt_name']}.sh:", command)
 
     # Verify things are up and running
-    time.sleep(300) # Wait for servers to be setup
+    time.sleep(120) # Wait for servers to be setup
     print("Running test queries...")
     for module_name in ids:
         print(module_name + ":")

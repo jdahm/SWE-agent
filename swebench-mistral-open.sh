@@ -1,7 +1,14 @@
 #!/bin/bash
 # bash swebench-qwen.sh qwen3-8b_test1 http://jupiter-cs-aus-119.reviz.ai2.in:23388/v1 openai/Qwen3-8B
 
+if [[ -n "$4" ]]; then
+    mode=$4
+else
+    mode=lite
+fi
+
 echo "RUN_ID: $1"
+echo "Mode: $mode"
 
 # Required argument
 RUN_ID=$1
@@ -17,7 +24,7 @@ sweagent run-batch \
     --config config/250225_mistral_filemap_simple_review.yaml \
     --num_workers 64 \
     --instances.type swe_bench \
-    --instances.subset verified \
+    --instances.subset $mode \
     --instances.split test \
     --instances.shuffle=False \
     --output_dir="trajectories/debug/$RUN_ID" \
@@ -30,12 +37,12 @@ sweagent run-batch \
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$RUN_ID
 
-echo "sb-cli submit swe-bench_verified test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID"
+echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID"
 
-sb-cli submit swe-bench_verified test \
+sb-cli submit swe-bench_$mode test \
     --predictions_path trajectories/debug/$RUN_ID/preds.json \
     --run_id $RUN_ID
 
-sb-cli submit swe-bench_verified test \
+sb-cli submit swe-bench_$mode test \
     --predictions_path trajectories/debug/$RUN_ID/preds.json \
     --run_id $RUN_ID

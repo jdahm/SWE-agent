@@ -1,24 +1,16 @@
     {
-        "search_agent": 
+        "agent": 
             {
-                "name": "Devstral-Small-2505",
-                "gpu_count": 8,
-                "port": 25104,
-                "seed": 42,
-                "sample": "false"
-            },
-        "edit_agent":
-            {
-                "name": "Devstral-Small-2505",
-                "gpu_count": 8,
-                "port": 23796,
+                "name": "Qwen3-8B-testagain",
+                "gpu_count": 4,
+                "port": 24870,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-custom-open-tools-mistral.sh",
-                "expt_name": "devstral-devstral-baseline_tools_v_run2",
+                "script_name": "swebench-open.sh",
+                "expt_name": "testtorchtune-again-sample1_run1",
                 "extra_commands": ""
             }
     }
