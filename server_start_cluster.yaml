@@ -5,11 +5,11 @@ tasks:
   - name: "vllm-job"
     hostNetworking: true
     image:
-      beaker: ai2/pytorch2.0.0-cuda11.8-python3.10
+      beaker: ethans/fsdp_vllm
     command: ["/bin/sh", "-c"]
     arguments:
       [
-        "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
+        "cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
           vllm serve $MODEL_NAME --port $SERVING_PORT \
             --tensor-parallel-size $TPS \
             --max-model-len 32768 \

@@ -744,6 +744,20 @@ class DefaultAgent(AbstractAgent):
                 "message_type": "observation",
             } 
             self._append_history(history_item)
+    
+    def _add_assistant_message_to_history(
+        self, message: str
+        ):
+            history_item: dict[str, Any] = {
+                "role": "assistant",
+                "content": message,
+                "thought": message,
+                "action": "",
+                "agent": self.name,
+                "tool_calls": None,
+                "message_type": "action",
+            } 
+            self._append_history(history_item)
 
     def add_step_to_history(self, step: StepOutput) -> None:
         """Adds a step (command that was run and output) to the model history"""
@@ -1266,10 +1280,14 @@ class DefaultAgent(AbstractAgent):
         # Reset message history and add the compressed output
         if tool.tool_name == "compress":
             self._reset_history()
-        self._add_user_message_to_history(result)
-        self.logger.info(f"🤖 MODEL INPUT\n{result}", extra={"highlighter": None})
+        ### Changes
+        # self._add_user_message_to_history(tool.config.templates.instance_template) # +
+        # self._add_assistant_message_to_history(result) # +
+        self._add_user_message_to_history(result) # -
+        self.logger.info(f"🤖 MODEL OUTPUT\n{result}", extra={"highlighter": None})
         self._add_user_message_to_history(tool.config.templates.next_step_template)
         self.logger.info(f"🤖 MODEL INPUT\n{tool.config.templates.next_step_template}", extra={"highlighter": None})
+        ### Changes
         return self.forward_with_handling(self.messages) # Processed history
 
     def _detected_repetition(self):

@@ -14,7 +14,7 @@ echo "Edit Model name: $5"
 
 sweagent run-batch custom \
     --config config/agent_v2_qwen.yaml \
-    --num_workers 64 \
+    --num_workers 32 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test  \
@@ -31,9 +31,8 @@ sweagent run-batch custom \
     --edit_agent.model.per_instance_cost_limit 0.0 \
     --edit_agent.model.per_instance_call_limit 100 \
     --edit_agent.model.total_cost_limit 0.0
-
 # python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
-
+export SWEBENCH_API_KEY=swb_f0nJfSgpMdGBNLfButroWJYDkaHqKXZQvWYuqn8q7PA_6883ead2
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 
 echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1"

@@ -51,7 +51,9 @@ def check_is_running(experiment_id):
 def get_hostname(experiment_id):
     output = subprocess.run(["beaker", "experiment", "get", experiment_id, "--format", "json"], capture_output=True).stdout.decode('utf-8')
     json_output = json.loads(output)
-    return json_output[0]["jobs"][-1]["execution"]["spec"]["envVars"][4]["value"]
+    for var in json_output[0]["jobs"][-1]["execution"]["spec"]["envVars"]:
+        if var["name"] == "BEAKER_NODE_HOSTNAME":
+            return var["value"]
 
 def get_command(module_name, config, ids):
     return [f"http://{ids[module_name]['hostname']}:{config[module_name]['port']}/v1", f"openai/{config[module_name]['name']}"]

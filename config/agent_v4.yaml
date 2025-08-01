@@ -188,7 +188,7 @@ solve_tool:
       </analysis>
       DO NOT MAKE TOOL CALLS.
     next_step_template: |-
-      After completing your analysis, can you continue helping me with the coding task?
+      A complication occurred (e.g. repetition, format error, etc.). Above is a summary of your work before the complication. Can you continue helping me with the coding task described above?
   tools:
     execution_timeout: 300
     bundles:
@@ -305,7 +305,7 @@ compress_tool:
       </example>
       DO NOT MAKE TOOL CALLS.
     next_step_template: |-
-      Can you continue helping me with the coding task described above? Your work was interrupted earlier. I have provided you with a summary of your work so far.
+      Your previous work exceeded the context length. I have provided you with a summary of your work instead. Can you continue helping me with the coding task described above?
   tools:
     execution_timeout: 300
     bundles:

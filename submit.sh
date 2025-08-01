@@ -8,13 +8,13 @@ if [ "$#" -eq 6 ]; then
     echo "Extra Params (separate by ::): $7"
 
     if [[ "$3" == *"32"*  ||  "$3" == *"Devstral"* ]]; then
-        SEARCH_GPU_COUNT=8
+        SEARCH_GPU_COUNT=4
     else
         SEARCH_GPU_COUNT=4
     fi
 
     if [[ "$5" == *"32b"* ||  "$5" == *"32B"*  ||  "$5" == *"Devstral"* ]]; then
-        EDIT_GPU_COUNT=8
+        EDIT_GPU_COUNT=4
     else
         EDIT_GPU_COUNT=4
     fi
@@ -97,3 +97,5 @@ echo "$json" > submit_config.json
 python submit.py --config submit_config.json
 
 bash submit_cmds/$2.sh
+
+echo "submit_cmds/$2.sh"
