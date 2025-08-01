@@ -26,6 +26,10 @@ Change ```instances.subset``` and ```sb-cli submit``` to run on verified.
 ```bash SWE-agent/swebench-custom-open.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_URL> <SEARCH_MODEL_NAME> <EDIT_MODEL_URL> <EDIT_MODEL_NAME>```
 
 ### Submit Script (Beaker Only):
+Before running this, make sure to do the following in ```server_start_cluster.yaml```:
+1. Change ```cd /weka/oe-adapt-default/ethans/llm-weights``` to ```cd <your weights folder>```
+2. Run ```cp /weka/oe-adapt-default/ethans/llm-weights/set_config.py <your weights folder>``` 
+
 I created this to make scheduling and running on Beaker a lot easier. This works best with running local models in the end-to-end and modularized scripts.
 
 **Modularized**: ```bash SWE-agent/submit.sh <SCRIPT_NAME> <RUN_NAME> <SEARCH_MODEL_NAME> <SEARCH_MODEL_SEED> <EDIT_MODEL_NAME>```
