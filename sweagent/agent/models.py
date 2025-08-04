@@ -640,7 +640,7 @@ class LiteLLMModel(AbstractModel):
             GLOBAL_STATS.last_query_timestamp = time.time()
 
     def _single_query(
-        self, messages: list[dict[str, str]], n: int | None = None, temperature: float | None = None
+        self, messages: list[dict[str, str]], n: int | None = None, temperature: float | None = None, nff=0
     ) -> list[dict]:
         self._sleep()
         input_tokens: int = litellm.utils.token_counter(messages=messages, model=self.config.name)
@@ -679,7 +679,8 @@ class LiteLLMModel(AbstractModel):
                 **extra_args,
                 n=n,
             )
-            # print(response)
+            # if nff > 0:
+            #     print(response)
         # NOTE: This is where LiteLLM errors are translated to sweagent exceptions that can be
         # caught later in agents.py. Any error not one of these is raised, and caught in query().
         # Retries are then applied.
@@ -725,17 +726,17 @@ class LiteLLMModel(AbstractModel):
         return outputs
 
     def _query(
-        self, messages: list[dict[str, str]], n: int | None = None, temperature: float | None = None
+        self, messages: list[dict[str, str]], n: int | None = None, temperature: float | None = None, nff=0
     ) -> list[dict]:
         if n is None:
-            return self._single_query(messages, temperature=temperature)
+            return self._single_query(messages, temperature=temperature, nff=nff)
         outputs = []
         # not needed for openai, but oh well.
         for _ in range(n):
-            outputs.extend(self._single_query(messages))
+            outputs.extend(self._single_query(messages, nff=nff))
         return outputs
 
-    def query(self, history: History, n: int = 1, temperature: float | None = None) -> list[dict] | dict:
+    def query(self, history: History, n: int = 1, temperature: float | None = None, nff=0) -> list[dict] | dict:
         messages = self._history_to_messages(history)
 
         def retry_warning(retry_state: RetryCallState):
@@ -777,7 +778,7 @@ class LiteLLMModel(AbstractModel):
             before_sleep=retry_warning,
         ):
             with attempt:
-                result = self._query(messages, n=n, temperature=temperature)
+                result = self._query(messages, n=n, temperature=temperature, nff=nff)
         if n is None or n == 1:
             return result[0]
         return result

@@ -6,7 +6,7 @@ import os
 
 from tqdm import tqdm
 
-EDIT_PROMPT = "Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description>"
+EDIT_PROMPT = "Can you help me implement"
 FINISH_TOKEN = "</think>"
 STUCK_THRESHOLD = 0.4
 
@@ -94,7 +94,7 @@ def check_contains(stepno, steprange):
 def main():
     args = get_args()
     report_id = args.directory.strip('/').split('/')[-1]
-    report_path = f"/weka/oe-adapt-default/ethans/SWE-agent/sb-cli-reports/swe-bench_lite__test__{report_id}.json"
+    report_path = f"/weka/oe-adapt-default/ethans/SWE-agent/sb-cli-reports/swe-bench_verified__test__{report_id}.json"
     with open(report_path, "r") as f:
         report = json.load(f)
     results_by_resolved = {"resolved": {}, "unresolved": {}}
@@ -112,10 +112,13 @@ def main():
     subfolders = sorted(os.listdir(args.directory))
     for instance_id in tqdm(subfolders):
         traj_path = os.path.join(args.directory, instance_id, f"{instance_id}.traj")
+        trace_path = os.path.join(args.directory, instance_id, f"{instance_id}.trace.log")
         if not os.path.isfile(traj_path):
             continue
         with open(traj_path, "r") as f:
             traj_dict = json.load(f)
+        with open(trace_path, "r") as f:
+            trace_text = f.read()
         exit_status = traj_dict["info"]["exit_status"]
         resolved_status = "resolved" if instance_id in report["resolved_ids"] else "unresolved"
         traj = traj_dict["trajectory"]
@@ -148,7 +151,7 @@ def main():
                 result_partition["exit_repeat_action"] += 1
             elif any([check_contains(second_to_last_idx, thought["range"]) or check_contains(third_to_last_idx, thought["range"])  for thought in repeated_thoughts]):
                 result_partition["exit_repeat_thought"] += 1
-            elif FINISH_TOKEN not in traj[-2]["response"]:
+            elif FINISH_TOKEN not in traj[-2]["response"] or ("Exit due to context window" in trace_text and "STEP 17" not in trace_text):
                 result_partition["infinite_think"] += 1
             elif len(stucked_actions) > 0 and max([stuck["range"][1]-stuck["range"][0] for stuck in stucked_actions]) / (len(traj)-get_start_of_edit(traj)) > STUCK_THRESHOLD:
                 result_partition["exit_stuck_action"] += 1

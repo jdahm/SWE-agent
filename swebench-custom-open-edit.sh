@@ -28,7 +28,9 @@ sweagent run-batch custom \
     --edit_agent.model.per_instance_call_limit 100 \
     --edit_agent.model.total_cost_limit 0.0
 
-python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
+# python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
+
+export SWEBENCH_API_KEY=swb_4P8I_Z6tg6j9VgyQQFw3Pe82ATwI_hqwt9mWL3_tujg_681676c3
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 

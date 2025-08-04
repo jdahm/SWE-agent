@@ -4,11 +4,13 @@ import json
 import os
 import re
 
+from datasets import load_dataset
+
 def get_args():
     parser = argparse.ArgumentParser()
     # To extract edited lines in ground truth patches for each instance
     parser.add_argument('-p', '--patch_dir')
-    parser.add_argument('-of', '--output_file', default='output.jsonl')
+    parser.add_argument('-of', '--output_file', default='verified_patch_line_ranges.jsonl')
 
     # To extract pairs of functions to find paths between
     parser.add_argument('-l', '--label_dir', default='../swe_bench_paths/data/labelled_calls_fixed/')
@@ -248,4 +250,6 @@ def main_create_questions():
 if __name__ == "__main__":
     # main_call_pairs()
     # main_create_questions()
-    main_count_hunks()
+    # main_count_hunks()
+    main_patch_lines()
+    
