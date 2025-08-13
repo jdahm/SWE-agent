@@ -3,7 +3,7 @@
             {
                 "name": "Qwen3-32B-at-swebench-e5",
                 "gpu_count": 4,
-                "port": 26194,
+                "port": 27378,
                 "seed": 42,
                 "sample": "false"
             },

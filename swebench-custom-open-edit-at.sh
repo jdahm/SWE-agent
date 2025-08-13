@@ -13,7 +13,7 @@ echo "Edit Model name: $3"
 echo "Mode: $mode"
 sweagent run-batch custom \
     --config config/agent_v2_qwen_alltools.yaml \
-    --num_workers 32 \
+    --num_workers 1 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test  \
