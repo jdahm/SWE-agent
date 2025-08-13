@@ -6,7 +6,7 @@ def test_server(model_name, api_base):
             print(f"Test query: {api_base} {model_name}")
             response = completion(
                 model=model_name,  # use the actual name your vLLM model exposes
-                messages=[{"role": "user", "content": "What’s something cool about corgis?"}],
+                messages=[{"role": "user", "content": "What’s something cool about corgis?"}, ],
                 api_base=api_base,
                 api_key="sk-no-key-needed",  # fake key, but required by litellm)
             )

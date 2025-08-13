@@ -1,10 +1,11 @@
 #!/bin/bash
 
-if [[ -n "$$4" ]]; then
-    mode=$4
-else
-    mode=verified
-fi
+# if [[ -n "$$4" ]]; then
+#     mode=$4
+# else
+#     mode=verified
+# fi
+mode=verified
 
 echo "Directory: $1"
 echo "Edit Model API: $2"
@@ -12,7 +13,7 @@ echo "Edit Model name: $3"
 echo "Mode: $mode"
 sweagent run-batch custom \
     --config config/agent_v2_qwen.yaml \
-    --num_workers 64 \
+    --num_workers 32 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test  \
@@ -30,8 +31,7 @@ sweagent run-batch custom \
 
 # python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
 
-export SWEBENCH_API_KEY=swb_4P8I_Z6tg6j9VgyQQFw3Pe82ATwI_hqwt9mWL3_tujg_681676c3
-
+export SWEBENCH_API_KEY=swb_Aocn6-3WR1nfonYY9r0ehsiXPoLu_n_f6URtYdCp6cQ_68969345
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 
 echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1"

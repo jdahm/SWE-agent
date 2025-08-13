@@ -1,5 +1,5 @@
 version: v2
-budget: ai2/allennlp
+budget: ai2/oe-adapt
 description: "$MODEL_NAME  $SERVING_PORT  $SEED"
 tasks:
   - name: "vllm-job"
@@ -32,4 +32,4 @@ tasks:
       gpuCount: $TPS
     context:
       priority: urgent
-      preemptible: false
+      preemptible: true

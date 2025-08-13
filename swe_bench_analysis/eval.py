@@ -12,10 +12,12 @@ import os
 from typing import Dict, Any, List
 from tqdm import tqdm
 
+from extract import get_hunk_count
+
 def get_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('-d','--directory', help='directory of generated trajectories using model')
-    parser.add_argument('-g', '--gold_patch', help="gold patches", default="../swe_bench_analysis/patch_line_ranges.jsonl")
+    parser.add_argument('-g', '--gold_patch', help="gold patches", default="../swe_bench_analysis/verified_patch_line_ranges.jsonl")
     parser.add_argument('-o','--output', help='output file name', default="output.jsonl")
     parser.add_argument('-l', '--labels', default="../swe_bench_paths/data/labelled_calls_fixed/")
     parser.add_argument('-c', '--call_path_dir', default="../swe_bench_paths/data/labelled_calls_fixed/")
@@ -363,13 +365,13 @@ def main_patch_recall() -> None:
     args = get_args()
     print("Loaded args...")
     ### Pull trace instances to analyze as well
-    trace_ids = set()
-    with open("../swe_bench_traces/labels.jsonl", "r") as f:
-        labels = [json.loads(line) for line in f.readlines()]
-        for label in labels:
-            ground_truth_calls = clean_ground_truth_calls(label)
-            if len(ground_truth_calls) != 0:
-                trace_ids.add(label["id"])
+    # trace_ids = set()
+    # with open("../swe_bench_traces/labels.jsonl", "r") as f:
+    #     labels = [json.loads(line) for line in f.readlines()]
+    #     for label in labels:
+    #         ground_truth_calls = clean_ground_truth_calls(label)
+    #         if len(ground_truth_calls) != 0:
+    #             trace_ids.add(label["id"])
 
     ### Look at specified directory
     subfolders = sorted(os.listdir(args.directory))
@@ -402,8 +404,8 @@ def main_patch_recall() -> None:
         #     break
     print(f"Total Predictions:", len(predictions))
     print(f'Recall: {sum([res["recall"] for instance, res in predictions.items()]) / len(predictions)}')
-    print(f"Total Instances with Trace:", len([instance for instance in predictions if instance in trace_ids]))
-    print(f'Trace Recall: {sum([res["recall"] for instance, res in predictions.items() if instance in trace_ids]) / len([instance for instance in predictions if instance in trace_ids])}')
+    # print(f"Total Instances with Trace:", len([instance for instance in predictions if instance in trace_ids]))
+    # print(f'Trace Recall: {sum([res["recall"] for instance, res in predictions.items() if instance in trace_ids]) / len([instance for instance in predictions if instance in trace_ids])}')
 
 ### Check function connecting
 import networkx as nx
@@ -607,7 +609,7 @@ def main_find():
 def get_hunk_args():
     parser = argparse.ArgumentParser()
     # To extract edited lines in ground truth patches for each instance
-    parser.add_argument('-f', '--hunk_counts', default="hunk_counts.json")
+    parser.add_argument('-f', '--hunk_counts', default="verified_hunk_counts.jsonl")
     parser.add_argument('-r', '--report')
     parser.add_argument('-n', '--number', type=int, default=1)
     return parser.parse_args()
@@ -627,12 +629,12 @@ def main_eval_hunk_limit():
             if instance_id in report["resolved_ids"]:
                 resolved += 1
     print(args.report, "=====")
-    print("Total:", f"{resolved}/300")
+    print("Total:", f"{resolved}/500")
     print("Submitted:", f"{resolved}/{submitted}")
     print("Hunk Count:", f"{resolved}/{total}")
 
 if __name__ == "__main__":
     # main_locate_path()
     # main_find()
-    main_patch_recall()
-    # main_eval_hunk_limit()
+    # main_patch_recall()
+    main_eval_hunk_limit()

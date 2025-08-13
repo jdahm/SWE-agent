@@ -19,7 +19,10 @@ def main():
         if not os.path.isfile(traj_path):
             continue
         with open(traj_path, "r") as f:
-            traj_dict = json.load(f)
+            try:
+                traj_dict = json.load(f)
+            except json.JSONDecodeError as e:
+                continue
         exit_status = traj_dict["info"]["exit_status"]
         if exit_status not in results["counts"]:
             results["counts"][exit_status] = 0

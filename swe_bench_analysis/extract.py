@@ -81,19 +81,34 @@ def get_hunk_args():
     # To extract edited lines in ground truth patches for each instance
     parser.add_argument('-p', '--patch_dir')
     parser.add_argument('-o', '--output')
+    parser.add_argument('-r', "--report")
     return parser.parse_args()
 
 def get_hunk_count(patch_path):
-    hunk_count = 0    
-
-    with open(patch_path) as f:
-        for line in f:
-            # Mark start of hunk (reset line count)
-            if line.startswith('@@'):
-                # Searches for +{start_line}, {number of lines in hunk}
-                match = re.search(r'\-(\d+)(?:,(\d+))?', line)
-                if match:
-                    hunk_count += 1
+    hunk_count = 0
+    if patch_path.endswith(".patch"):
+        with open(patch_path) as f:
+            for line in f:
+                # Mark start of hunk (reset line count)
+                if line.startswith('@@'):
+                    # Searches for +{start_line}, {number of lines in hunk}
+                    match = re.search(r'\-(\d+)(?:,(\d+))?', line)
+                    if match:
+                        hunk_count += 1
+    elif patch_path.endswith(".pred"):
+        with open(patch_path) as f:
+            text = json.load(f)["model_patch"]
+            if text is None:
+                return 0
+            for line in text.splitlines():
+                # Mark start of hunk (reset line count)
+                if line.startswith('@@'):
+                    # Searches for +{start_line}, {number of lines in hunk}
+                    match = re.search(r'\-(\d+)(?:,(\d+))?', line)
+                    if match:
+                        hunk_count += 1
+    else:
+        raise RuntimeError()
     return hunk_count
 
 def main_count_hunks():
@@ -108,6 +123,26 @@ def main_count_hunks():
     with open(args.output, "w") as f:
         json.dump(results, f, indent=4)
     print("Saved to", args.output)
+
+def pred_count_hunks():
+    args = get_hunk_args()
+    subfolders = sorted(os.listdir(args.patch_dir))
+    results = {}
+    correct = {}
+    if args.report:
+        with open(args.report, "r") as f:
+            report = json.load(f)
+    for filename in subfolders:
+        instance_id, _ = os.path.splitext(filename)
+        pred_path = os.path.join(args.patch_dir, filename, f"{filename}.pred")
+        if not os.path.isfile(pred_path):
+            continue
+        hunks_by_file = get_hunk_count(pred_path)
+        results[hunks_by_file] = results.get(hunks_by_file, 0) + 1
+        if args.report and filename in report["resolved_ids"]:
+            correct[hunks_by_file] = correct.get(hunks_by_file, 0) + 1
+    print(json.dumps(dict(sorted(results.items())), indent=4))
+    print(json.dumps(dict(sorted(correct.items())), indent=4))
 
 ### For checking repetition in trajectories
 
@@ -250,6 +285,6 @@ def main_create_questions():
 if __name__ == "__main__":
     # main_call_pairs()
     # main_create_questions()
-    # main_count_hunks()
-    main_patch_lines()
-    
+    #main_count_hunks()
+    pred_count_hunks()
+    # main_patch_lines()

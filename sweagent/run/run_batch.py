@@ -833,6 +833,7 @@ class RunBatch:
                     output_dir=output_dir
                 )
             else:
+                agent.logger.info(f"Loading previous trajectory {extra_fields.get('prev_traj_file', '')}...")
                 result = agent.run(
                     problem_statement=instance.problem_statement,
                     env=env,
@@ -867,8 +868,10 @@ class RunBatch:
             self.logger.warning("Found empty trajectory: %s. Removing.", log_path)
             log_path.unlink()
             return False
-
-        data = json.loads(content)
+        try:
+            data = json.loads(content)
+        except json.JSONDecodeError as e:
+            return False
         # If the trajectory has no exit status, it's incomplete and we will redo it
         exit_status = data["info"].get("exit_status", None)
         if exit_status == "early_exit" or exit_status is None:
@@ -876,7 +879,7 @@ class RunBatch:
             log_path.unlink()
             return False
         
-        if exit_status == "exit_error":
+        if "exit_error" in exit_status:
             self.logger.warning(f"Found existing trajectory with exit error: {log_path}. Removing.")
             log_path.unlink()
             return False
