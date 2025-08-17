@@ -5,11 +5,11 @@ tasks:
   - name: "vllm-job"
     hostNetworking: true
     image:
-      beaker: ai2/pytorch2.0.0-cuda11.8-python3.10
+      beaker: ethans/fsdp_vllm
     command: ["/bin/sh", "-c"]
     arguments:
       [
-        "pip install vllm && cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
+        "cd /weka/oe-adapt-default/ethans/llm-weights && python set_config.py -m $MODEL_NAME -s $DO_SAMPLE && \
           vllm serve $MODEL_NAME --port $SERVING_PORT \
             --tokenizer_mode mistral \
             --config_format mistral \
@@ -33,5 +33,5 @@ tasks:
     resources:
       gpuCount: $TPS
     context:
-      priority: high
-      preemptible: true
+      priority: urgent
+      preemptible: false

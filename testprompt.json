@@ -1,0 +1,567 @@
+[None, {'20960': {'logprob': -13.023430824279785, 'rank': 2738, 'decoded_token': 'tool'}}, {'35556': {'logprob': -14.429750442504883, 'rank':     
+    48419, 'decoded_token': '_decl'}}, {'677': {'logprob': -6.567455291748047, 'rank': 4, 'decoded_token': 'are'}}, {'163601': {'logprob': -16.231491088867188,       
+    'rank': 17148, 'decoded_token': '<|im_middle|>'}}, {'198': {'logprob': -2.997018814086914, 'rank': 4, 'decoded_token': '\n'}}, {'220': {'logprob':                
+    -6.545223712921143, 'rank': 35, 'decoded_token': ' '}}, {'1214': {'logprob': -5.372585296630859, 'rank': 28, 'decoded_token': ' #'}}, {'30391': {'logprob':       
+    -5.380035400390625, 'rank': 12, 'decoded_token': ' Tools'}}, {'198': {'logprob': -1.6478874683380127, 'rank': 2, 'decoded_token': '\n'}}, {'220': {'logprob':     
+    -0.11967640370130539, 'rank': 1, 'decoded_token': ' '}}, {'94369': {'logprob': -9.213598251342773, 'rank': 581, 'decoded_token': ' [{"'}}, {'2217': {'logprob':   
+    -0.72862708568573, 'rank': 1, 'decoded_token': 'type'}}, {'1289': {'logprob': -0.0032100360840559006, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob':     
+    -7.319182623177767e-05, 'rank': 1, 'decoded_token': ' "'}}, {'3879': {'logprob': -1.9496574401855469, 'rank': 3, 'decoded_token': 'function'}}, {'665':           
+    {'logprob': -0.07149532437324524, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -0.0004724340105894953, 'rank': 1, 'decoded_token': ' "'}}, {'3879':    
+    {'logprob': -0.3433561325073242, 'rank': 1, 'decoded_token': 'function'}}, {'1289': {'logprob': -0.0003328961320221424, 'rank': 1, 'decoded_token': '":'}},       
+    {'9392': {'logprob': -0.0001938155182870105, 'rank': 1, 'decoded_token': ' {"'}}, {'1152': {'logprob': -0.0028106968384236097, 'rank': 1, 'decoded_token':        
+    'name'}}, {'1289': {'logprob': -1.2278481335670222e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.00016199229867197573, 'rank': 1,               
+    'decoded_token': ' "'}}, {'26523': {'logprob': -7.145016193389893, 'rank': 99, 'decoded_token': 'bash'}}, {'665': {'logprob': -0.06618063896894455, 'rank': 1,    
+    'decoded_token': '",'}}, {'414': {'logprob': -6.437280717364047e-06, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -0.007414560765028, 'rank': 1,     
+    'decoded_token': 'description'}}, {'1289': {'logprob': -2.169585604860913e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.00010287232726113871,   
+    'rank': 1, 'decoded_token': ' "'}}, {'106825': {'logprob': -8.437077522277832, 'rank': 22, 'decoded_token': 'runs'}}, {'276': {'logprob': -7.936283588409424,     
+    'rank': 7, 'decoded_token': ' the'}}, {'4075': {'logprob': -1.723631739616394, 'rank': 3, 'decoded_token': ' given'}}, {'5850': {'logprob': -2.8224759101867676,  
+    'rank': 3, 'decoded_token': ' command'}}, {'7609': {'logprob': -8.593903541564941, 'rank': 26, 'decoded_token': ' directly'}}, {'306': {'logprob':                
+    -0.38743510842323303, 'rank': 1, 'decoded_token': ' in'}}, {'38178': {'logprob': -0.4731746315956116, 'rank': 1, 'decoded_token': ' bash'}}, {'665': {'logprob':  
+    -0.7215566039085388, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -8.082063141046092e-05, 'rank': 1, 'decoded_token': ' "'}}, {'24453': {'logprob':    
+    -0.03155313432216644, 'rank': 1, 'decoded_token': 'parameters'}}, {'1289': {'logprob': -7.795983401592821e-05, 'rank': 1, 'decoded_token': '":'}}, {'9392':       
+    {'logprob': -0.00021407696476671845, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -6.721756458282471, 'rank': 9, 'decoded_token': 'type'}}, {'1289': 
+    {'logprob': -0.00024482590379193425, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.00498563889414072, 'rank': 1, 'decoded_token': ' "'}}, {'3721':   
+    {'logprob': -0.005583050195127726, 'rank': 1, 'decoded_token': 'object'}}, {'665': {'logprob': -0.0004379982128739357, 'rank': 1, 'decoded_token': '",'}}, {'414':
+    {'logprob': -0.00038092033355496824, 'rank': 1, 'decoded_token': ' "'}}, {'27129': {'logprob': -0.06756599992513657, 'rank': 1, 'decoded_token': 'properties'}},  
+    {'1289': {'logprob': -1.6093124941107817e-05, 'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -4.875540980719961e-05, 'rank': 1, 'decoded_token': '      
+    {"'}}, {'9106': {'logprob': -0.1040319874882698, 'rank': 1, 'decoded_token': 'command'}}, {'1289': {'logprob': -0.0006395916570909321, 'rank': 1, 'decoded_token':
+    '":'}}, {'9392': {'logprob': -0.000428942235885188, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.006628076080232859, 'rank': 1, 'decoded_token':  
+    'type'}}, {'1289': {'logprob': -5.006777428206988e-06, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.000392598332837224, 'rank': 1, 'decoded_token': 
+    ' "'}}, {'2033': {'logprob': -0.00040558696491643786, 'rank': 1, 'decoded_token': 'string'}}, {'665': {'logprob': -0.6669903993606567, 'rank': 1, 'decoded_token':
+    '",'}}, {'414': {'logprob': -5.709961988031864e-05, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -0.019991805776953697, 'rank': 1, 'decoded_token':  
+    'description'}}, {'1289': {'logprob': -3.814624506048858e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.000301673193462193, 'rank': 1,           
+    'decoded_token': ' "'}}, {'1008': {'logprob': -2.8597917556762695, 'rank': 4, 'decoded_token': 'The'}}, {'38178': {'logprob': -2.493246555328369, 'rank': 2,      
+    'decoded_token': ' bash'}}, {'5850': {'logprob': -0.01742752455174923, 'rank': 1, 'decoded_token': ' command'}}, {'308': {'logprob': -0.08906705677509308, 'rank':
+    1, 'decoded_token': ' to'}}, {'14793': {'logprob': -1.9140682220458984, 'rank': 3, 'decoded_token': ' execute'}}, {'5046': {'logprob': -2.580078601837158, 'rank':
+    5, 'decoded_token': '."'}}, {'45771': {'logprob': -0.5211091041564941, 'rank': 1, 'decoded_token': '}},'}}, {'414': {'logprob': -7.521823135903105e-05, 'rank': 1,
+    'decoded_token': ' "'}}, {'20331': {'logprob': -0.00010740180005086586, 'rank': 1, 'decoded_token': 'required'}}, {'1289': {'logprob': -0.00022933237778488547,   
+    'rank': 1, 'decoded_token': '":'}}, {'8681': {'logprob': -1.1385955810546875, 'rank': 2, 'decoded_token': ' ["'}}, {'9106': {'logprob': -7.438383181579411e-05,   
+    'rank': 1, 'decoded_token': 'command'}}, {'3956': {'logprob': -0.12803275883197784, 'rank': 1, 'decoded_token': '"]'}}, {'5375': {'logprob': -0.8512322902679443, 
+    'rank': 2, 'decoded_token': '}}'}}, {'3589': {'logprob': -0.20652084052562714, 'rank': 1, 'decoded_token': '},'}}, {'9392': {'logprob': -0.0007101159426383674,   
+    'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.07427338510751724, 'rank': 1, 'decoded_token': 'type'}}, {'1289': {'logprob': -8.821448318485636e-06,
+    'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0007624103454872966, 'rank': 1, 'decoded_token': ' "'}}, {'3879': {'logprob': -0.01452644169330597,    
+    'rank': 1, 'decoded_token': 'function'}}, {'665': {'logprob': -0.00023684080224484205, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob':                    
+    -0.0005119920242577791, 'rank': 1, 'decoded_token': ' "'}}, {'3879': {'logprob': -0.043462395668029785, 'rank': 1, 'decoded_token': 'function'}}, {'1289':        
+    {'logprob': -1.168244216387393e-05, 'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -9.417489309271332e-06, 'rank': 1, 'decoded_token': ' {"'}}, {'1152':
+    {'logprob': -6.198863957251888e-06, 'rank': 1, 'decoded_token': 'name'}}, {'1289': {'logprob': -5.960462772236497e-07, 'rank': 1, 'decoded_token': '":'}}, {'414':
+    {'logprob': -3.218599158572033e-05, 'rank': 1, 'decoded_token': ' "'}}, {'731': {'logprob': -1.0618836879730225, 'rank': 2, 'decoded_token': 'str'}}, {'31259':   
+    {'logprob': -4.31528314948082e-05, 'rank': 1, 'decoded_token': '_replace'}}, {'60525': {'logprob': -0.014842323027551174, 'rank': 1, 'decoded_token': '_editor'}},
+    {'665': {'logprob': -0.00010787858627736568, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -4.970903682988137e-05, 'rank': 1, 'decoded_token': ' "'}},  
+    {'11031': {'logprob': -0.0058588674291968346, 'rank': 1, 'decoded_token': 'description'}}, {'1289': {'logprob': -5.245195097813848e-06, 'rank': 1,                
+    'decoded_token': '":'}}, {'414': {'logprob': -0.0008623456815257668, 'rank': 1, 'decoded_token': ' "'}}, {'9528': {'logprob': -3.291104316711426, 'rank': 6,      
+    'decoded_token': 'Custom'}}, {'23492': {'logprob': -1.1833221912384033, 'rank': 2, 'decoded_token': ' editing'}}, {'4453': {'logprob': -0.006168138235807419,     
+    'rank': 1, 'decoded_token': ' tool'}}, {'395': {'logprob': -0.05867622047662735, 'rank': 1, 'decoded_token': ' for'}}, {'25657': {'logprob': -6.520315170288086,  
+    'rank': 26, 'decoded_token': ' viewing'}}, {'11': {'logprob': -0.7832973003387451, 'rank': 2, 'decoded_token': ','}}, {'8207': {'logprob': -0.7243554592132568,   
+    'rank': 1, 'decoded_token': ' creating'}}, {'316': {'logprob': -1.8084793090820312, 'rank': 2, 'decoded_token': ' and'}}, {'23492': {'logprob':                   
+    -0.4171123504638672, 'rank': 1, 'decoded_token': ' editing'}}, {'5395': {'logprob': -0.03263680636882782, 'rank': 1, 'decoded_token': ' files'}}, {'397':         
+    {'logprob': -13.03384780883789, 'rank': 170, 'decoded_token': ' *'}}, {'5794': {'logprob': -17.22136116027832, 'rank': 28810, 'decoded_token': ' State'}}, {'387':
+    {'logprob': -1.9681248664855957, 'rank': 3, 'decoded_token': ' is'}}, {'38316': {'logprob': -2.4757561683654785, 'rank': 3, 'decoded_token': ' persistent'}},     
+    {'5080': {'logprob': -0.05351709946990013, 'rank': 1, 'decoded_token': ' across'}}, {'5850': {'logprob': -6.977892875671387, 'rank': 32, 'decoded_token': '       
+    command'}}, {'9971': {'logprob': -1.2051526308059692, 'rank': 1, 'decoded_token': ' calls'}}, {'316': {'logprob': -0.19905723631381989, 'rank': 1,                
+    'decoded_token': ' and'}}, {'27851': {'logprob': -7.344666004180908, 'rank': 21, 'decoded_token': ' discussions'}}, {'472': {'logprob': -1.3363447189331055,      
+    'rank': 2, 'decoded_token': ' with'}}, {'276': {'logprob': -2.599299192428589, 'rank': 4, 'decoded_token': ' the'}}, {'2742': {'logprob': -1.849328637123108,     
+    'rank': 2, 'decoded_token': ' user'}}, {'397': {'logprob': -1.0432426929473877, 'rank': 2, 'decoded_token': ' *'}}, {'1892': {'logprob': -4.589250564575195,      
+    'rank': 17, 'decoded_token': ' If'}}, {'1268': {'logprob': -5.1969404220581055, 'rank': 13, 'decoded_token': ' `'}}, {'4953': {'logprob': -3.410820722579956,     
+    'rank': 6, 'decoded_token': 'path'}}, {'63': {'logprob': -0.17958776652812958, 'rank': 1, 'decoded_token': '`'}}, {'387': {'logprob': -0.8450972437858582, 'rank':
+    1, 'decoded_token': ' is'}}, {'261': {'logprob': -0.38488996028900146, 'rank': 1, 'decoded_token': ' a'}}, {'1650': {'logprob': -3.5683181285858154, 'rank': 2,   
+    'decoded_token': ' file'}}, {'11': {'logprob': -0.14938366413116455, 'rank': 1, 'decoded_token': ','}}, {'1268': {'logprob': -3.5855212211608887, 'rank': 6,      
+    'decoded_token': ' `'}}, {'2006': {'logprob': -5.544760704040527, 'rank': 33, 'decoded_token': 'view'}}, {'63': {'logprob': -0.14385630190372467, 'rank': 1,      
+    'decoded_token': '`'}}, {'22876': {'logprob': -2.6958165168762207, 'rank': 5, 'decoded_token': ' displays'}}, {'276': {'logprob': -1.2500418424606323, 'rank': 2, 
+    'decoded_token': ' the'}}, {'1934': {'logprob': -6.209189414978027, 'rank': 47, 'decoded_token': ' result'}}, {'318': {'logprob': -2.1790764331817627, 'rank': 3, 
+    'decoded_token': ' of'}}, {'21142': {'logprob': -3.4540936946868896, 'rank': 4, 'decoded_token': ' applying'}}, {'1268': {'logprob': -0.17707596719264984, 'rank':
+    1, 'decoded_token': ' `'}}, {'9793': {'logprob': -5.175982475280762, 'rank': 14, 'decoded_token': 'cat'}}, {'635': {'logprob': -7.4081830978393555, 'rank': 9,    
+    'decoded_token': ' -'}}, {'77': {'logprob': -0.2999516427516937, 'rank': 1, 'decoded_token': 'n'}}, {'11369': {'logprob': -7.204494953155518, 'rank': 8,          
+    'decoded_token': '`.'}}, {'1892': {'logprob': -0.1957819163799286, 'rank': 1, 'decoded_token': ' If'}}, {'1268': {'logprob': -0.05794288590550423, 'rank': 1,     
+    'decoded_token': ' `'}}, {'4953': {'logprob': -0.8913474678993225, 'rank': 1, 'decoded_token': 'path'}}, {'63': {'logprob': -0.007811947725713253, 'rank': 1,     
+    'decoded_token': '`'}}, {'387': {'logprob': -0.006993458606302738, 'rank': 1, 'decoded_token': ' is'}}, {'261': {'logprob': -0.016540072858333588, 'rank': 1,     
+    'decoded_token': ' a'}}, {'9003': {'logprob': -0.3157459795475006, 'rank': 1, 'decoded_token': ' directory'}}, {'11': {'logprob': -0.0021830792538821697, 'rank': 
+    1, 'decoded_token': ','}}, {'1268': {'logprob': -0.15133818984031677, 'rank': 1, 'decoded_token': ' `'}}, {'2006': {'logprob': -0.008115294389426708, 'rank': 1,  
+    'decoded_token': 'view'}}, {'63': {'logprob': -0.0021303833927959204, 'rank': 1, 'decoded_token': '`'}}, {'16402': {'logprob': -3.6336874961853027, 'rank': 3,    
+    'decoded_token': ' lists'}}, {'3669': {'logprob': -10.778817176818848, 'rank': 83, 'decoded_token': ' non'}}, {'51820': {'logprob': -1.1904255151748657, 'rank':  
+    2, 'decoded_token': '-hidden'}}, {'5395': {'logprob': -0.14794723689556122, 'rank': 1, 'decoded_token': ' files'}}, {'316': {'logprob': -1.3559682369232178,      
+    'rank': 2, 'decoded_token': ' and'}}, {'38184': {'logprob': -1.843116044998169, 'rank': 2, 'decoded_token': ' directories'}}, {'979': {'logprob':                 
+    -6.295065879821777, 'rank': 21, 'decoded_token': ' up'}}, {'308': {'logprob': -0.007092655170708895, 'rank': 1, 'decoded_token': ' to'}}, {'220': {'logprob':     
+    -0.11783453077077866, 'rank': 1, 'decoded_token': ' '}}, {'17': {'logprob': -5.680792331695557, 'rank': 14, 'decoded_token': '2'}}, {'8005': {'logprob':          
+    -0.3806762993335724, 'rank': 1, 'decoded_token': ' levels'}}, {'8055': {'logprob': -0.011092307977378368, 'rank': 1, 'decoded_token': ' deep'}}, {'397':          
+    {'logprob': -0.46992772817611694, 'rank': 1, 'decoded_token': ' *'}}, {'646': {'logprob': -2.788928985595703, 'rank': 3, 'decoded_token': ' The'}}, {'1268':      
+    {'logprob': -1.8602876663208008, 'rank': 1, 'decoded_token': ' `'}}, {'7788': {'logprob': -2.3744068145751953, 'rank': 4, 'decoded_token': 'create'}}, {'63':     
+    {'logprob': -0.026390315964818, 'rank': 1, 'decoded_token': '`'}}, {'5850': {'logprob': -1.1835848093032837, 'rank': 1, 'decoded_token': ' command'}}, {'6048':   
+    {'logprob': -9.595255851745605, 'rank': 125, 'decoded_token': ' cannot'}}, {'413': {'logprob': -2.0345654487609863, 'rank': 3, 'decoded_token': ' be'}}, {'2040': 
+    {'logprob': -3.4919679164886475, 'rank': 3, 'decoded_token': ' used'}}, {'581': {'logprob': -2.475539445877075, 'rank': 2, 'decoded_token': ' if'}}, {'276':      
+    {'logprob': -2.0822885036468506, 'rank': 3, 'decoded_token': ' the'}}, {'7767': {'logprob': -5.0364556312561035, 'rank': 17, 'decoded_token': ' specified'}},     
+    {'1268': {'logprob': -1.507284164428711, 'rank': 3, 'decoded_token': ' `'}}, {'4953': {'logprob': -0.043494924902915955, 'rank': 1, 'decoded_token': 'path'}},    
+    {'63': {'logprob': -0.0027509010396897793, 'rank': 1, 'decoded_token': '`'}}, {'4169': {'logprob': -0.7257497310638428, 'rank': 1, 'decoded_token': ' already'}}, 
+    {'11194': {'logprob': -0.00776948407292366, 'rank': 1, 'decoded_token': ' exists'}}, {'559': {'logprob': -8.193146705627441, 'rank': 19, 'decoded_token': ' as'}},
+    {'261': {'logprob': -0.34972700476646423, 'rank': 1, 'decoded_token': ' a'}}, {'1650': {'logprob': -0.30801698565483093, 'rank': 1, 'decoded_token': ' file'}},   
+    {'397': {'logprob': -0.7207438945770264, 'rank': 1, 'decoded_token': ' *'}}, {'1892': {'logprob': -1.124086618423462, 'rank': 2, 'decoded_token': ' If'}}, {'261':
+    {'logprob': -1.6438393592834473, 'rank': 2, 'decoded_token': ' a'}}, {'1268': {'logprob': -3.0927374362945557, 'rank': 5, 'decoded_token': ' `'}}, {'9106':       
+    {'logprob': -0.4707661271095276, 'rank': 1, 'decoded_token': 'command'}}, {'63': {'logprob': -0.636584460735321, 'rank': 1, 'decoded_token': '`'}}, {'36175':     
+    {'logprob': -5.84503698348999, 'rank': 25, 'decoded_token': ' generates'}}, {'261': {'logprob': -0.4333731234073639, 'rank': 1, 'decoded_token': ' a'}}, {'2021': 
+    {'logprob': -0.2906179428100586, 'rank': 1, 'decoded_token': ' long'}}, {'4332': {'logprob': -0.14972539246082306, 'rank': 1, 'decoded_token': ' output'}}, {'11':
+    {'logprob': -0.18932342529296875, 'rank': 1, 'decoded_token': ','}}, {'483': {'logprob': -0.04807085916399956, 'rank': 1, 'decoded_token': ' it'}}, {'748':       
+    {'logprob': -0.07687719166278839, 'rank': 1, 'decoded_token': ' will'}}, {'413': {'logprob': -0.0007937379996292293, 'rank': 1, 'decoded_token': ' be'}},         
+    {'79549': {'logprob': -0.5619703531265259, 'rank': 1, 'decoded_token': ' truncated'}}, {'316': {'logprob': -0.06889437139034271, 'rank': 1, 'decoded_token': '    
+    and'}}, {'18987': {'logprob': -14.637779235839844, 'rank': 2093, 'decoded_token': ' marked'}}, {'472': {'logprob': -0.6907551884651184, 'rank': 1,                
+    'decoded_token': ' with'}}, {'35080': {'logprob': -9.318981170654297, 'rank': 79, 'decoded_token': ' `<'}}, {'12092': {'logprob': -4.176131725311279, 'rank': 9,  
+    'decoded_token': 'response'}}, {'109076': {'logprob': -0.056629281491041183, 'rank': 1, 'decoded_token': ' clipped'}}, {'20632': {'logprob': -0.22024208307266235,
+    'rank': 1, 'decoded_token': '>`'}}, {'397': {'logprob': -2.0246171951293945, 'rank': 3, 'decoded_token': ' *'}}, {'646': {'logprob': -0.9842009544372559, 'rank': 
+    1, 'decoded_token': ' The'}}, {'1268': {'logprob': -0.4121035635471344, 'rank': 1, 'decoded_token': ' `'}}, {'29690': {'logprob': -11.469354629516602, 'rank':    
+    758, 'decoded_token': 'undo'}}, {'39414': {'logprob': -5.910099506378174, 'rank': 5, 'decoded_token': '_edit'}}, {'63': {'logprob': -0.06851942092180252, 'rank': 
+    1, 'decoded_token': '`'}}, {'5850': {'logprob': -0.09540339559316635, 'rank': 1, 'decoded_token': ' command'}}, {'748': {'logprob': -2.3533847332000732, 'rank':  
+    4, 'decoded_token': ' will'}}, {'55220': {'logprob': -1.2405365705490112, 'rank': 1, 'decoded_token': ' revert'}}, {'276': {'logprob': -0.24979110062122345,      
+    'rank': 1, 'decoded_token': ' the'}}, {'2506': {'logprob': -1.7331624031066895, 'rank': 2, 'decoded_token': ' last'}}, {'12193': {'logprob': -0.830287754535675,  
+    'rank': 1, 'decoded_token': ' edit'}}, {'2615': {'logprob': -2.723670244216919, 'rank': 5, 'decoded_token': ' made'}}, {'308': {'logprob': -0.2819776237010956,   
+    'rank': 1, 'decoded_token': ' to'}}, {'276': {'logprob': -1.2800668478012085, 'rank': 2, 'decoded_token': ' the'}}, {'1650': {'logprob': -0.0210510715842247,     
+    'rank': 1, 'decoded_token': ' file'}}, {'623': {'logprob': -4.940220355987549, 'rank': 12, 'decoded_token': ' at'}}, {'1268': {'logprob': -3.5310235023498535,    
+    'rank': 2, 'decoded_token': ' `'}}, {'4953': {'logprob': -0.10273821651935577, 'rank': 1, 'decoded_token': 'path'}}, {'68584': {'logprob': -8.711688041687012,    
+    'rank': 13, 'decoded_token': '`\\'}}, {'77': {'logprob': -0.008688385598361492, 'rank': 1, 'decoded_token': 'n'}}, {'30562': {'logprob': -7.167760848999023,      
+    'rank': 67, 'decoded_token': 'Notes'}}, {'395': {'logprob': -3.54440975189209, 'rank': 4, 'decoded_token': ' for'}}, {'2389': {'logprob': -2.2522616386413574,    
+    'rank': 3, 'decoded_token': ' using'}}, {'276': {'logprob': -1.521043300628662, 'rank': 2, 'decoded_token': ' the'}}, {'1268': {'logprob': -2.186002492904663,    
+    'rank': 2, 'decoded_token': ' `'}}, {'731': {'logprob': -0.020463883876800537, 'rank': 1, 'decoded_token': 'str'}}, {'31259': {'logprob': -2.825220326485578e-05, 
+    'rank': 1, 'decoded_token': '_replace'}}, {'63': {'logprob': -9.000150680541992, 'rank': 2, 'decoded_token': '`'}}, {'5850': {'logprob': -1.9579731225967407,     
+    'rank': 3, 'decoded_token': ' command'}}, {'25': {'logprob': -1.8584866523742676, 'rank': 2, 'decoded_token': ':'}}, {'397': {'logprob': -0.35467609763145447,    
+    'rank': 1, 'decoded_token': ' *'}}, {'646': {'logprob': -1.4489610195159912, 'rank': 2, 'decoded_token': ' The'}}, {'1268': {'logprob': -0.20631825923919678,     
+    'rank': 1, 'decoded_token': ' `'}}, {'1306': {'logprob': -7.520131587982178, 'rank': 59, 'decoded_token': 'old'}}, {'6111': {'logprob': -0.12372380495071411,     
+    'rank': 1, 'decoded_token': '_str'}}, {'63': {'logprob': -0.0016215997748076916, 'rank': 1, 'decoded_token': '`'}}, {'8630': {'logprob': -0.8685210943222046,     
+    'rank': 1, 'decoded_token': ' parameter'}}, {'1765': {'logprob': -2.618328809738159, 'rank': 2, 'decoded_token': ' should'}}, {'4620': {'logprob':                
+    -2.3108391761779785, 'rank': 3, 'decoded_token': ' match'}}, {'6038': {'logprob': -5.373069763183594, 'rank': 8, 'decoded_token': ' EX'}}, {'9761': {'logprob':   
+    -0.0007312007946893573, 'rank': 1, 'decoded_token': 'ACT'}}, {'12308': {'logprob': -0.0036098097916692495, 'rank': 1, 'decoded_token': 'LY'}}, {'1101':           
+    {'logprob': -3.4999194145202637, 'rank': 6, 'decoded_token': ' one'}}, {'528': {'logprob': -0.16299499571323395, 'rank': 1, 'decoded_token': ' or'}}, {'1070':    
+    {'logprob': -0.0014021099777892232, 'rank': 1, 'decoded_token': ' more'}}, {'34781': {'logprob': -0.7034295797348022, 'rank': 1, 'decoded_token': '               
+    consecutive'}}, {'8298': {'logprob': -3.0798871517181396, 'rank': 2, 'decoded_token': ' lines'}}, {'658': {'logprob': -0.8172712922096252, 'rank': 2,             
+    'decoded_token': ' from'}}, {'276': {'logprob': -0.024862142279744148, 'rank': 1, 'decoded_token': ' the'}}, {'5668': {'logprob': -3.275843381881714, 'rank': 5,  
+    'decoded_token': ' original'}}, {'1650': {'logprob': -0.012484024278819561, 'rank': 1, 'decoded_token': ' file'}}, {'13': {'logprob': -1.7792727947235107, 'rank':
+    4, 'decoded_token': '.'}}, {'4093': {'logprob': -4.915946006774902, 'rank': 15, 'decoded_token': ' Be'}}, {'68678': {'logprob': -4.997222423553467, 'rank': 12,   
+    'decoded_token': ' mindful'}}, {'318': {'logprob': -0.02896220237016678, 'rank': 1, 'decoded_token': ' of'}}, {'61846': {'logprob': -5.498015403747559, 'rank':   
+    19, 'decoded_token': ' whites'}}, {'33156': {'logprob': -0.0016313589876517653, 'rank': 1, 'decoded_token': 'paces'}}, {'0': {'logprob': -5.5355706214904785,     
+    'rank': 10, 'decoded_token': '!'}}, {'397': {'logprob': -0.09565985947847366, 'rank': 1, 'decoded_token': ' *'}}, {'1892': {'logprob': -1.2225151062011719,       
+    'rank': 1, 'decoded_token': ' If'}}, {'276': {'logprob': -0.6278437972068787, 'rank': 1, 'decoded_token': ' the'}}, {'1268': {'logprob': -0.5658999681472778,     
+    'rank': 1, 'decoded_token': ' `'}}, {'1306': {'logprob': -0.014172733761370182, 'rank': 1, 'decoded_token': 'old'}}, {'6111': {'logprob': -0.00019214690837543458,
+    'rank': 1, 'decoded_token': '_str'}}, {'63': {'logprob': -0.00047672350774519145, 'rank': 1, 'decoded_token': '`'}}, {'8630': {'logprob': -0.3110346794128418,    
+    'rank': 1, 'decoded_token': ' parameter'}}, {'387': {'logprob': -1.0471783876419067, 'rank': 1, 'decoded_token': ' is'}}, {'667': {'logprob': -1.9064362049102783,
+    'rank': 2, 'decoded_token': ' not'}}, {'5589': {'logprob': -5.906203269958496, 'rank': 25, 'decoded_token': ' unique'}}, {'306': {'logprob': -1.95180344581604,   
+    'rank': 2, 'decoded_token': ' in'}}, {'276': {'logprob': -0.007279183715581894, 'rank': 1, 'decoded_token': ' the'}}, {'1650': {'logprob': -0.08438733220100403,  
+    'rank': 1, 'decoded_token': ' file'}}, {'11': {'logprob': -0.03179878741502762, 'rank': 1, 'decoded_token': ','}}, {'276': {'logprob': -0.402048796415329, 'rank':
+    1, 'decoded_token': ' the'}}, {'15582': {'logprob': -3.2290236949920654, 'rank': 7, 'decoded_token': ' replacement'}}, {'748': {'logprob': -0.053097452968358994, 
+    'rank': 1, 'decoded_token': ' will'}}, {'667': {'logprob': -2.9742259979248047, 'rank': 3, 'decoded_token': ' not'}}, {'413': {'logprob': -0.6166903376579285,    
+    'rank': 1, 'decoded_token': ' be'}}, {'13168': {'logprob': -2.8162612915039062, 'rank': 5, 'decoded_token': ' performed'}}, {'13': {'logprob': -0.757714033126831,
+    'rank': 1, 'decoded_token': '.'}}, {'9319': {'logprob': -4.37898063659668, 'rank': 7, 'decoded_token': ' Make'}}, {'3287': {'logprob': -0.20134598016738892,      
+    'rank': 1, 'decoded_token': ' sure'}}, {'308': {'logprob': -0.33480939269065857, 'rank': 1, 'decoded_token': ' to'}}, {'3867': {'logprob': -2.0506176948547363,   
+    'rank': 2, 'decoded_token': ' include'}}, {'4914': {'logprob': -1.423251748085022, 'rank': 2, 'decoded_token': ' enough'}}, {'4122': {'logprob':                  
+    -0.5742557048797607, 'rank': 1, 'decoded_token': ' context'}}, {'306': {'logprob': -2.0554821491241455, 'rank': 2, 'decoded_token': ' in'}}, {'1268': {'logprob': 
+    -1.790679931640625, 'rank': 2, 'decoded_token': ' `'}}, {'1306': {'logprob': -0.0029882797971367836, 'rank': 1, 'decoded_token': 'old'}}, {'6111': {'logprob':    
+    -0.00010561384988250211, 'rank': 1, 'decoded_token': '_str'}}, {'63': {'logprob': -0.021327674388885498, 'rank': 1, 'decoded_token': '`'}}, {'308': {'logprob':   
+    -0.26141515374183655, 'rank': 1, 'decoded_token': ' to'}}, {'1628': {'logprob': -1.7906806468963623, 'rank': 3, 'decoded_token': ' make'}}, {'483': {'logprob':   
+    -0.17006701231002808, 'rank': 1, 'decoded_token': ' it'}}, {'5589': {'logprob': -0.04454122856259346, 'rank': 1, 'decoded_token': ' unique'}}, {'397': {'logprob':
+    -2.784822702407837, 'rank': 3, 'decoded_token': ' *'}}, {'646': {'logprob': -1.3561716079711914, 'rank': 2, 'decoded_token': ' The'}}, {'1268': {'logprob':       
+    -0.25219884514808655, 'rank': 1, 'decoded_token': ' `'}}, {'3514': {'logprob': -4.622065544128418, 'rank': 4, 'decoded_token': 'new'}}, {'6111': {'logprob':      
+    -0.00011932138295378536, 'rank': 1, 'decoded_token': '_str'}}, {'63': {'logprob': -1.4066597032069694e-05, 'rank': 1, 'decoded_token': '`'}}, {'8630': {'logprob':
+    -0.033966731280088425, 'rank': 1, 'decoded_token': ' parameter'}}, {'1765': {'logprob': -1.039949655532837, 'rank': 2, 'decoded_token': ' should'}}, {'9007':     
+    {'logprob': -3.072390556335449, 'rank': 6, 'decoded_token': ' contain'}}, {'276': {'logprob': -0.1846545785665512, 'rank': 1, 'decoded_token': ' the'}}, {'25990':
+    {'logprob': -9.381669998168945, 'rank': 98, 'decoded_token': ' edited'}}, {'8298': {'logprob': -1.4906089305877686, 'rank': 1, 'decoded_token': ' lines'}},       
+    {'473': {'logprob': -2.6926562786102295, 'rank': 6, 'decoded_token': ' that'}}, {'1765': {'logprob': -0.34904301166534424, 'rank': 1, 'decoded_token': '          
+    should'}}, {'11715': {'logprob': -0.048629455268383026, 'rank': 1, 'decoded_token': ' replace'}}, {'276': {'logprob': -0.7124496698379517, 'rank': 2,             
+    'decoded_token': ' the'}}, {'1268': {'logprob': -1.945497751235962, 'rank': 3, 'decoded_token': ' `'}}, {'1306': {'logprob': -0.0002302858338225633, 'rank': 1,   
+    'decoded_token': 'old'}}, {'6111': {'logprob': -1.823885577323381e-05, 'rank': 1, 'decoded_token': '_str'}}, {'68584': {'logprob': -8.494608879089355, 'rank': 6, 
+    'decoded_token': '`\\'}}, {'77': {'logprob': -0.00037305548903532326, 'rank': 1, 'decoded_token': 'n'}}, {'665': {'logprob': -3.9282631874084473, 'rank': 4,      
+    'decoded_token': '",'}}, {'414': {'logprob': -0.01672801375389099, 'rank': 1, 'decoded_token': ' "'}}, {'24453': {'logprob': -0.12708112597465515, 'rank': 1,     
+    'decoded_token': 'parameters'}}, {'1289': {'logprob': -4.8636207793606445e-05, 'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.0006683023530058563,   
+    'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.31546539068222046, 'rank': 1, 'decoded_token': 'type'}}, {'1289': {'logprob': -1.156323378381785e-05,
+    'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0002858230145648122, 'rank': 1, 'decoded_token': ' "'}}, {'3721': {'logprob': -4.51792984677013e-05,   
+    'rank': 1, 'decoded_token': 'object'}}, {'665': {'logprob': -4.0649541915627196e-05, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob':                      
+    -0.0032209681812673807, 'rank': 1, 'decoded_token': ' "'}}, {'27129': {'logprob': -0.012816792353987694, 'rank': 1, 'decoded_token': 'properties'}}, {'1289':     
+    {'logprob': -2.90866428258596e-05, 'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.00011097769311163574, 'rank': 1, 'decoded_token': ' {"'}}, {'9106':
+    {'logprob': -1.425822138786316, 'rank': 2, 'decoded_token': 'command'}}, {'1289': {'logprob': -0.00020239688456058502, 'rank': 1, 'decoded_token': '":'}},        
+    {'9392': {'logprob': -0.001311990898102522, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.011213378049433231, 'rank': 1, 'decoded_token': 'type'}},
+    {'1289': {'logprob': -3.9934315282152966e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -7.986703712958843e-05, 'rank': 1, 'decoded_token': ' "'}}, 
+    {'2033': {'logprob': -0.10838451981544495, 'rank': 1, 'decoded_token': 'string'}}, {'665': {'logprob': -0.026686105877161026, 'rank': 1, 'decoded_token': '",'}}, 
+    {'414': {'logprob': -9.369411418447271e-05, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -3.076017141342163, 'rank': 6, 'decoded_token':             
+    'description'}}, {'1289': {'logprob': -4.351044481154531e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0012829415500164032, 'rank': 1,          
+    'decoded_token': ' "'}}, {'1008': {'logprob': -2.869288921356201, 'rank': 4, 'decoded_token': 'The'}}, {'17360': {'logprob': -6.985602378845215, 'rank': 31,      
+    'decoded_token': ' commands'}}, {'308': {'logprob': -0.5864856839179993, 'rank': 1, 'decoded_token': ' to'}}, {'2284': {'logprob': -3.053196668624878, 'rank': 5, 
+    'decoded_token': ' run'}}, {'13': {'logprob': -2.5838229656219482, 'rank': 4, 'decoded_token': '.'}}, {'101016': {'logprob': -6.036527156829834, 'rank': 25,      
+    'decoded_token': ' Allowed'}}, {'3802': {'logprob': -5.362944602966309, 'rank': 6, 'decoded_token': ' options'}}, {'554': {'logprob': -0.9938232898712158, 'rank':
+    2, 'decoded_token': ' are'}}, {'25': {'logprob': -1.3986424207687378, 'rank': 2, 'decoded_token': ':'}}, {'1268': {'logprob': -0.8325327634811401, 'rank': 1,     
+    'decoded_token': ' `'}}, {'2006': {'logprob': -0.3210790455341339, 'rank': 1, 'decoded_token': 'view'}}, {'5713': {'logprob': -0.01074658241122961, 'rank': 1,    
+    'decoded_token': '`,'}}, {'1268': {'logprob': -0.000262106885202229, 'rank': 1, 'decoded_token': ' `'}}, {'7788': {'logprob': -0.05053132772445679, 'rank': 1,    
+    'decoded_token': 'create'}}, {'5713': {'logprob': -0.0004932855372317135, 'rank': 1, 'decoded_token': '`,'}}, {'1268': {'logprob': -2.407998726994265e-05, 'rank':
+    1, 'decoded_token': ' `'}}, {'731': {'logprob': -3.1728785037994385, 'rank': 4, 'decoded_token': 'str'}}, {'31259': {'logprob': -1.0371154530730564e-05, 'rank':  
+    1, 'decoded_token': '_replace'}}, {'5713': {'logprob': -0.01628689095377922, 'rank': 1, 'decoded_token': '`,'}}, {'1268': {'logprob': -0.00018034738604910672,    
+    'rank': 1, 'decoded_token': ' `'}}, {'9344': {'logprob': -9.930542945861816, 'rank': 29, 'decoded_token': 'insert'}}, {'5713': {'logprob': -0.21623113751411438,  
+    'rank': 1, 'decoded_token': '`,'}}, {'1268': {'logprob': -0.002925998531281948, 'rank': 1, 'decoded_token': ' `'}}, {'29690': {'logprob': -3.5675530433654785,    
+    'rank': 3, 'decoded_token': 'undo'}}, {'39414': {'logprob': -0.0668359249830246, 'rank': 1, 'decoded_token': '_edit'}}, {'11369': {'logprob': -5.479737758636475, 
+    'rank': 3, 'decoded_token': '`.'}}, {'665': {'logprob': -1.423792839050293, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -3.635817120084539e-05,       
+    'rank': 1, 'decoded_token': ' "'}}, {'11243': {'logprob': -21.011316299438477, 'rank': 773, 'decoded_token': 'enum'}}, {'1289': {'logprob':                       
+    -0.00011753345461329445, 'rank': 1, 'decoded_token': '":'}}, {'8681': {'logprob': -0.00027104519540444016, 'rank': 1, 'decoded_token': ' ["'}}, {'2006':          
+    {'logprob': -0.030226701870560646, 'rank': 1, 'decoded_token': 'view'}}, {'665': {'logprob': -0.0003164505760651082, 'rank': 1, 'decoded_token': '",'}}, {'414':  
+    {'logprob': -2.825220326485578e-05, 'rank': 1, 'decoded_token': ' "'}}, {'7788': {'logprob': -0.0007320346776396036, 'rank': 1, 'decoded_token': 'create'}},      
+    {'665': {'logprob': -6.246371776796877e-05, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -2.4676019165781327e-05, 'rank': 1, 'decoded_token': ' "'}},  
+    {'731': {'logprob': -0.005970856174826622, 'rank': 1, 'decoded_token': 'str'}}, {'31259': {'logprob': -7.152555099310121e-07, 'rank': 1, 'decoded_token':         
+    '_replace'}}, {'665': {'logprob': -8.725739462533966e-05, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -3.099436753473128e-06, 'rank': 1,              
+    'decoded_token': ' "'}}, {'9344': {'logprob': -0.0006848612101748586, 'rank': 1, 'decoded_token': 'insert'}}, {'665': {'logprob': -7.533743337262422e-05, 'rank': 
+    1, 'decoded_token': '",'}}, {'414': {'logprob': -2.098061486321967e-05, 'rank': 1, 'decoded_token': ' "'}}, {'29690': {'logprob': -1.5139465176616795e-05, 'rank':
+    1, 'decoded_token': 'undo'}}, {'39414': {'logprob': -1.6569954823353328e-05, 'rank': 1, 'decoded_token': '_edit'}}, {'3956': {'logprob': -0.3871658444404602,     
+    'rank': 1, 'decoded_token': '"]'}}, {'3589': {'logprob': -0.005160938482731581, 'rank': 1, 'decoded_token': '},'}}, {'414': {'logprob': -0.048787735402584076,    
+    'rank': 1, 'decoded_token': ' "'}}, {'4953': {'logprob': -0.10131362080574036, 'rank': 1, 'decoded_token': 'path'}}, {'1289': {'logprob': -7.30726242181845e-05,  
+    'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.0011697123991325498, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.007261431775987148, 
+    'rank': 1, 'decoded_token': 'type'}}, {'1289': {'logprob': -4.887569048150908e-06, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob':                        
+    -0.00047958316281437874, 'rank': 1, 'decoded_token': ' "'}}, {'2033': {'logprob': -7.223821739898995e-05, 'rank': 1, 'decoded_token': 'string'}}, {'665':         
+    {'logprob': -0.007409591227769852, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -0.017953505739569664, 'rank': 1, 'decoded_token': ' "'}}, {'11031':   
+    {'logprob': -1.645837664604187, 'rank': 2, 'decoded_token': 'description'}}, {'1289': {'logprob': -2.2172682292875834e-05, 'rank': 1, 'decoded_token': '":'}},    
+    {'414': {'logprob': -0.0015462597366422415, 'rank': 1, 'decoded_token': ' "'}}, {'38159': {'logprob': -10.140637397766113, 'rank': 98, 'decoded_token':           
+    'Absolute'}}, {'3463': {'logprob': -0.5345635414123535, 'rank': 1, 'decoded_token': ' path'}}, {'308': {'logprob': -0.19274026155471802, 'rank': 1,               
+    'decoded_token': ' to'}}, {'1650': {'logprob': -0.8176499605178833, 'rank': 2, 'decoded_token': ' file'}}, {'528': {'logprob': -0.20502422749996185, 'rank': 1,   
+    'decoded_token': ' or'}}, {'9003': {'logprob': -0.015115011483430862, 'rank': 1, 'decoded_token': ' directory'}}, {'11': {'logprob': -6.284224033355713, 'rank':  
+    13, 'decoded_token': ','}}, {'350': {'logprob': -6.674254894256592, 'rank': 33, 'decoded_token': ' e'}}, {'2399': {'logprob': -2.795621395111084, 'rank': 3,      
+    'decoded_token': '.g'}}, {'13': {'logprob': -0.05541252717375755, 'rank': 1, 'decoded_token': '.'}}, {'38889': {'logprob': -0.5001763701438904, 'rank': 1,        
+    'decoded_token': ' `/'}}, {'3078': {'logprob': -11.11917495727539, 'rank': 166, 'decoded_token': 'test'}}, {'6343': {'logprob': -4.553079605102539, 'rank': 12,   
+    'decoded_token': 'bed'}}, {'34947': {'logprob': -4.796102523803711, 'rank': 10, 'decoded_token': '/file'}}, {'11519': {'logprob': -4.7172770500183105, 'rank': 7, 
+    'decoded_token': '.py'}}, {'63': {'logprob': -0.4177914559841156, 'rank': 1, 'decoded_token': '`'}}, {'528': {'logprob': -0.591343879699707, 'rank': 1,           
+    'decoded_token': ' or'}}, {'38889': {'logprob': -0.006060081999748945, 'rank': 1, 'decoded_token': ' `/'}}, {'3078': {'logprob': -0.00035386974923312664, 'rank': 
+    1, 'decoded_token': 'test'}}, {'6343': {'logprob': -4.935142715112306e-05, 'rank': 1, 'decoded_token': 'bed'}}, {'63': {'logprob': -1.301795244216919, 'rank': 2, 
+    'decoded_token': '`'}}, {'5046': {'logprob': -3.187769889831543, 'rank': 3, 'decoded_token': '."'}}, {'3589': {'logprob': -0.03414624184370041, 'rank': 1,        
+    'decoded_token': '},'}}, {'414': {'logprob': -2.7192234992980957, 'rank': 2, 'decoded_token': ' "'}}, {'2274': {'logprob': -10.246325492858887, 'rank': 245,      
+    'decoded_token': 'file'}}, {'9552': {'logprob': -5.027866840362549, 'rank': 8, 'decoded_token': '_text'}}, {'1289': {'logprob': -0.00011062010162277147, 'rank':  
+    1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.003235227195546031, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -1.400830864906311, 'rank': 1,  
+    'decoded_token': 'type'}}, {'1289': {'logprob': -2.5152843591058627e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0025511595886200666, 'rank':  
+    1, 'decoded_token': ' "'}}, {'2033': {'logprob': -0.002709767082706094, 'rank': 1, 'decoded_token': 'string'}}, {'665': {'logprob': -0.02784856967628002, 'rank': 
+    1, 'decoded_token': '",'}}, {'414': {'logprob': -0.002059602178633213, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -0.0461745411157608, 'rank': 1,  
+    'decoded_token': 'description'}}, {'1289': {'logprob': -4.4225667807040736e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0008715168805792928,   
+    'rank': 1, 'decoded_token': ' "'}}, {'11594': {'logprob': -6.336960792541504, 'rank': 36, 'decoded_token': 'Required'}}, {'8630': {'logprob': -10.128517150878906,
+    'rank': 22, 'decoded_token': ' parameter'}}, {'318': {'logprob': -6.601275444030762, 'rank': 10, 'decoded_token': ' of'}}, {'1268': {'logprob':                   
+    -0.2712266445159912, 'rank': 1, 'decoded_token': ' `'}}, {'7788': {'logprob': -0.004601603839546442, 'rank': 1, 'decoded_token': 'create'}}, {'63': {'logprob':   
+    -0.01789320446550846, 'rank': 1, 'decoded_token': '`'}}, {'5850': {'logprob': -1.6290340423583984, 'rank': 2, 'decoded_token': ' command'}}, {'11': {'logprob':   
+    -1.7433733940124512, 'rank': 2, 'decoded_token': ','}}, {'472': {'logprob': -6.035243034362793, 'rank': 35, 'decoded_token': ' with'}}, {'276': {'logprob':       
+    -2.3468828201293945, 'rank': 2, 'decoded_token': ' the'}}, {'3646': {'logprob': -3.0887298583984375, 'rank': 6, 'decoded_token': ' content'}}, {'318': {'logprob':
+    -2.304887056350708, 'rank': 2, 'decoded_token': ' of'}}, {'276': {'logprob': -0.1454363316297531, 'rank': 1, 'decoded_token': ' the'}}, {'1650': {'logprob':      
+    -0.8324400186538696, 'rank': 2, 'decoded_token': ' file'}}, {'308': {'logprob': -0.06006482616066933, 'rank': 1, 'decoded_token': ' to'}}, {'413': {'logprob':    
+    -0.0829862505197525, 'rank': 1, 'decoded_token': ' be'}}, {'5232': {'logprob': -0.0232761949300766, 'rank': 1, 'decoded_token': ' created'}}, {'5046': {'logprob':
+    -0.5384330749511719, 'rank': 1, 'decoded_token': '."'}}, {'3589': {'logprob': -0.02183154784142971, 'rank': 1, 'decoded_token': '},'}}, {'414': {'logprob':       
+    -1.271891474723816, 'rank': 2, 'decoded_token': ' "'}}, {'1306': {'logprob': -0.31350886821746826, 'rank': 1, 'decoded_token': 'old'}}, {'6111': {'logprob':      
+    -1.537788011773955e-05, 'rank': 1, 'decoded_token': '_str'}}, {'1289': {'logprob': -0.0002330270071979612, 'rank': 1, 'decoded_token': '":'}}, {'9392':           
+    {'logprob': -0.001611483283340931, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.08361900597810745, 'rank': 1, 'decoded_token': 'type'}}, {'1289': 
+    {'logprob': -1.7881233361549675e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.00016604475968051702, 'rank': 1, 'decoded_token': ' "'}}, {'2033':
+    {'logprob': -0.00013028726971242577, 'rank': 1, 'decoded_token': 'string'}}, {'665': {'logprob': -0.0016364767216145992, 'rank': 1, 'decoded_token': '",'}},      
+    {'414': {'logprob': -0.391774982213974, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -0.08771718293428421, 'rank': 1, 'decoded_token':               
+    'description'}}, {'1289': {'logprob': -4.053033626405522e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.003630833700299263, 'rank': 1,           
+    'decoded_token': ' "'}}, {'11594': {'logprob': -0.05267118290066719, 'rank': 1, 'decoded_token': 'Required'}}, {'8630': {'logprob': -0.002553418977186084, 'rank':
+    1, 'decoded_token': ' parameter'}}, {'318': {'logprob': -0.01729443483054638, 'rank': 1, 'decoded_token': ' of'}}, {'1268': {'logprob': -0.0025417660363018513,   
+    'rank': 1, 'decoded_token': ' `'}}, {'731': {'logprob': -0.003642236115410924, 'rank': 1, 'decoded_token': 'str'}}, {'31259': {'logprob': -1.1920922133867862e-06,
+    'rank': 1, 'decoded_token': '_replace'}}, {'63': {'logprob': -0.00036221143091097474, 'rank': 1, 'decoded_token': '`'}}, {'5850': {'logprob':                     
+    -0.035818345844745636, 'rank': 1, 'decoded_token': ' command'}}, {'13308': {'logprob': -9.435006141662598, 'rank': 35, 'decoded_token': ' containing'}}, {'276':  
+    {'logprob': -0.26056474447250366, 'rank': 1, 'decoded_token': ' the'}}, {'2204': {'logprob': -3.081632614135742, 'rank': 4, 'decoded_token': ' string'}}, {'306': 
+    {'logprob': -5.57470703125, 'rank': 5, 'decoded_token': ' in'}}, {'1268': {'logprob': -4.217647075653076, 'rank': 5, 'decoded_token': ' `'}}, {'4953': {'logprob':
+    -0.17267148196697235, 'rank': 1, 'decoded_token': 'path'}}, {'63': {'logprob': -0.0032768147066235542, 'rank': 1, 'decoded_token': '`'}}, {'308': {'logprob':     
+    -0.1858898103237152, 'rank': 1, 'decoded_token': ' to'}}, {'11715': {'logprob': -0.8482124209403992, 'rank': 2, 'decoded_token': ' replace'}}, {'5046':           
+    {'logprob': -2.2441534996032715, 'rank': 2, 'decoded_token': '."'}}, {'3589': {'logprob': -0.00024339574156329036, 'rank': 1, 'decoded_token': '},'}}, {'414':    
+    {'logprob': -0.007360601332038641, 'rank': 1, 'decoded_token': ' "'}}, {'3514': {'logprob': -0.0008369756978936493, 'rank': 1, 'decoded_token': 'new'}}, {'6111': 
+    {'logprob': -2.264974000354414e-06, 'rank': 1, 'decoded_token': '_str'}}, {'1289': {'logprob': -3.6238969187252223e-05, 'rank': 1, 'decoded_token': '":'}},       
+    {'9392': {'logprob': -0.4988519847393036, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.003807083470746875, 'rank': 1, 'decoded_token': 'type'}},  
+    {'1289': {'logprob': -3.8980677345534787e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.003662309143692255, 'rank': 1, 'decoded_token': ' "'}},  
+    {'2033': {'logprob': -0.21959780156612396, 'rank': 1, 'decoded_token': 'string'}}, {'665': {'logprob': -0.0010266992030665278, 'rank': 1, 'decoded_token': '",'}},
+    {'414': {'logprob': -0.27637937664985657, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -0.0004825619689654559, 'rank': 1, 'decoded_token':           
+    'description'}}, {'1289': {'logprob': -1.0132738680113107e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0016838433220982552, 'rank': 1,         
+    'decoded_token': ' "'}}, {'16940': {'logprob': -7.750906944274902, 'rank': 2, 'decoded_token': 'Optional'}}, {'8630': {'logprob': -0.00044169207103550434, 'rank':
+    1, 'decoded_token': ' parameter'}}, {'318': {'logprob': -0.04621756821870804, 'rank': 1, 'decoded_token': ' of'}}, {'1268': {'logprob': -0.0021137294825166464,   
+    'rank': 1, 'decoded_token': ' `'}}, {'731': {'logprob': -2.50339189733495e-06, 'rank': 1, 'decoded_token': 'str'}}, {'31259': {'logprob': -9.417489309271332e-06, 
+    'rank': 1, 'decoded_token': '_replace'}}, {'63': {'logprob': -0.00014804698002990335, 'rank': 1, 'decoded_token': '`'}}, {'5850': {'logprob':                     
+    -0.00013362467871047556, 'rank': 1, 'decoded_token': ' command'}}, {'13308': {'logprob': -0.1376716047525406, 'rank': 1, 'decoded_token': ' containing'}}, {'276':
+    {'logprob': -0.02936200238764286, 'rank': 1, 'decoded_token': ' the'}}, {'814': {'logprob': -1.361776351928711, 'rank': 2, 'decoded_token': ' new'}}, {'2204':    
+    {'logprob': -0.20183487236499786, 'rank': 1, 'decoded_token': ' string'}}, {'347': {'logprob': -6.928390026092529, 'rank': 8, 'decoded_token': ' ('}}, {'361':    
+    {'logprob': -5.1507039070129395, 'rank': 10, 'decoded_token': 'if'}}, {'667': {'logprob': -0.5567517280578613, 'rank': 1, 'decoded_token': ' not'}}, {'4075':     
+    {'logprob': -1.944198489189148, 'rank': 2, 'decoded_token': ' given'}}, {'11': {'logprob': -0.08603739738464355, 'rank': 1, 'decoded_token': ','}}, {'1495':      
+    {'logprob': -7.402392387390137, 'rank': 55, 'decoded_token': ' no'}}, {'2204': {'logprob': -4.5855207443237305, 'rank': 6, 'decoded_token': ' string'}}, {'748':  
+    {'logprob': -0.11055044829845428, 'rank': 1, 'decoded_token': ' will'}}, {'413': {'logprob': -0.07187104970216751, 'rank': 1, 'decoded_token': ' be'}}, {'5614':  
+    {'logprob': -0.9362350702285767, 'rank': 1, 'decoded_token': ' added'}}, {'1083': {'logprob': -0.36789920926094055, 'rank': 1, 'decoded_token': ').'}}, {'28897': 
+    {'logprob': -7.56695556640625, 'rank': 16, 'decoded_token': ' Required'}}, {'8630': {'logprob': -0.49374639987945557, 'rank': 1, 'decoded_token': ' parameter'}}, 
+    {'318': {'logprob': -0.078373484313488, 'rank': 1, 'decoded_token': ' of'}}, {'1268': {'logprob': -0.009977822192013264, 'rank': 1, 'decoded_token': ' `'}},      
+    {'9344': {'logprob': -0.00983299408107996, 'rank': 1, 'decoded_token': 'insert'}}, {'63': {'logprob': -0.0018675759201869369, 'rank': 1, 'decoded_token': '`'}},  
+    {'5850': {'logprob': -0.025499746203422546, 'rank': 1, 'decoded_token': ' command'}}, {'13308': {'logprob': -0.6041409373283386, 'rank': 1, 'decoded_token': '    
+    containing'}}, {'276': {'logprob': -0.04176930710673332, 'rank': 1, 'decoded_token': ' the'}}, {'2204': {'logprob': -0.5902820229530334, 'rank': 1,               
+    'decoded_token': ' string'}}, {'308': {'logprob': -0.01932951621711254, 'rank': 1, 'decoded_token': ' to'}}, {'10487': {'logprob': -0.20544278621673584, 'rank':  
+    1, 'decoded_token': ' insert'}}, {'5046': {'logprob': -1.2765412330627441, 'rank': 2, 'decoded_token': '."'}}, {'3589': {'logprob': -0.13325843214988708, 'rank': 
+    1, 'decoded_token': '},'}}, {'414': {'logprob': -0.0033945576287806034, 'rank': 1, 'decoded_token': ' "'}}, {'9344': {'logprob': -0.501676082611084, 'rank': 1,   
+    'decoded_token': 'insert'}}, {'12647': {'logprob': -1.1387012004852295, 'rank': 2, 'decoded_token': '_line'}}, {'1289': {'logprob': -0.004872235003858805, 'rank':
+    1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.5551221966743469, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.004034000914543867, 'rank': 1, 
+    'decoded_token': 'type'}}, {'1289': {'logprob': -8.22540732769994e-06, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0033835088834166527, 'rank': 1, 
+    'decoded_token': ' "'}}, {'28641': {'logprob': -3.6248159408569336, 'rank': 4, 'decoded_token': 'integer'}}, {'665': {'logprob': -0.001583989942446351, 'rank': 1,
+    'decoded_token': '",'}}, {'414': {'logprob': -0.02876056358218193, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -0.0298417117446661, 'rank': 1,      
+    'decoded_token': 'description'}}, {'1289': {'logprob': -5.245195097813848e-06, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0010214593494310975,    
+    'rank': 1, 'decoded_token': ' "'}}, {'11594': {'logprob': -1.1947635412216187, 'rank': 2, 'decoded_token': 'Required'}}, {'8630': {'logprob':                     
+    -0.0016495682066306472, 'rank': 1, 'decoded_token': ' parameter'}}, {'318': {'logprob': -0.05061133950948715, 'rank': 1, 'decoded_token': ' of'}}, {'1268':       
+    {'logprob': -0.006129988469183445, 'rank': 1, 'decoded_token': ' `'}}, {'9344': {'logprob': -8.77341881277971e-05, 'rank': 1, 'decoded_token': 'insert'}}, {'63': 
+    {'logprob': -0.00022504181833937764, 'rank': 1, 'decoded_token': '`'}}, {'5850': {'logprob': -0.00048792376765049994, 'rank': 1, 'decoded_token': ' command'}},   
+    {'13': {'logprob': -2.4260244369506836, 'rank': 5, 'decoded_token': '.'}}, {'646': {'logprob': -1.3640716075897217, 'rank': 2, 'decoded_token': ' The'}}, {'1268':
+    {'logprob': -9.65936279296875, 'rank': 37, 'decoded_token': ' `'}}, {'3514': {'logprob': -5.80189323425293, 'rank': 4, 'decoded_token': 'new'}}, {'6111':         
+    {'logprob': -0.0010518262861296535, 'rank': 1, 'decoded_token': '_str'}}, {'63': {'logprob': -0.00012242044613230973, 'rank': 1, 'decoded_token': '`'}}, {'748':  
+    {'logprob': -4.327113628387451, 'rank': 3, 'decoded_token': ' will'}}, {'413': {'logprob': -0.0036303584929555655, 'rank': 1, 'decoded_token': ' be'}}, {'31464': 
+    {'logprob': -0.02455906569957733, 'rank': 1, 'decoded_token': ' inserted'}}, {'92905': {'logprob': -4.269716262817383, 'rank': 6, 'decoded_token': ' AFTER'}},    
+    {'276': {'logprob': -1.821446180343628, 'rank': 2, 'decoded_token': ' the'}}, {'2470': {'logprob': -0.3765888214111328, 'rank': 1, 'decoded_token': ' line'}},    
+    {'1268': {'logprob': -0.5375669598579407, 'rank': 1, 'decoded_token': ' `'}}, {'9344': {'logprob': -0.0025378421414643526, 'rank': 1, 'decoded_token': 'insert'}},
+    {'12647': {'logprob': -4.625213477993384e-05, 'rank': 1, 'decoded_token': '_line'}}, {'63': {'logprob': -0.11388541013002396, 'rank': 1, 'decoded_token': '`'}},  
+    {'318': {'logprob': -4.168923854827881, 'rank': 4, 'decoded_token': ' of'}}, {'1268': {'logprob': -1.7146868705749512, 'rank': 2, 'decoded_token': ' `'}},        
+    {'4953': {'logprob': -0.01752873696386814, 'rank': 1, 'decoded_token': 'path'}}, {'63': {'logprob': -0.11393572390079498, 'rank': 1, 'decoded_token': '`'}},      
+    {'5046': {'logprob': -0.05552135780453682, 'rank': 1, 'decoded_token': '."'}}, {'3589': {'logprob': -0.7999904155731201, 'rank': 2, 'decoded_token': '},'}},      
+    {'414': {'logprob': -0.011298955418169498, 'rank': 1, 'decoded_token': ' "'}}, {'2006': {'logprob': -3.792872190475464, 'rank': 10, 'decoded_token': 'view'}},    
+    {'15430': {'logprob': -9.890198707580566, 'rank': 171, 'decoded_token': '_range'}}, {'1289': {'logprob': -0.00015507926582358778, 'rank': 1, 'decoded_token':     
+    '":'}}, {'9392': {'logprob': -0.0010746901389211416, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.0024780300445854664, 'rank': 1, 'decoded_token':
+    'type'}}, {'1289': {'logprob': -1.764281842042692e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.00392583291977644, 'rank': 1, 'decoded_token': '
+    "'}}, {'4392': {'logprob': -6.267460823059082, 'rank': 3, 'decoded_token': 'array'}}, {'665': {'logprob': -0.0005974177038297057, 'rank': 1, 'decoded_token':     
+    '",'}}, {'414': {'logprob': -0.0017146660247817636, 'rank': 1, 'decoded_token': ' "'}}, {'11031': {'logprob': -8.149126052856445, 'rank': 23, 'decoded_token':    
+    'description'}}, {'1289': {'logprob': -0.00011622230522334576, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0052288915030658245, 'rank': 1,         
+    'decoded_token': ' "'}}, {'16940': {'logprob': -0.07952355593442917, 'rank': 1, 'decoded_token': 'Optional'}}, {'8630': {'logprob': -0.02038983441889286, 'rank': 
+    1, 'decoded_token': ' parameter'}}, {'318': {'logprob': -0.21584156155586243, 'rank': 1, 'decoded_token': ' of'}}, {'1268': {'logprob': -0.008870599791407585,    
+    'rank': 1, 'decoded_token': ' `'}}, {'2006': {'logprob': -0.0002674698771443218, 'rank': 1, 'decoded_token': 'view'}}, {'63': {'logprob': -0.0003133521240670234, 
+    'rank': 1, 'decoded_token': '`'}}, {'5850': {'logprob': -0.00376658677123487, 'rank': 1, 'decoded_token': ' command'}}, {'1322': {'logprob': -9.085739135742188,  
+    'rank': 31, 'decoded_token': ' when'}}, {'1268': {'logprob': -0.7632656097412109, 'rank': 1, 'decoded_token': ' `'}}, {'4953': {'logprob': -0.002117060124874115, 
+    'rank': 1, 'decoded_token': 'path'}}, {'63': {'logprob': -0.0008239926537498832, 'rank': 1, 'decoded_token': '`'}}, {'5906': {'logprob': -13.25130844116211,      
+    'rank': 39, 'decoded_token': ' points'}}, {'308': {'logprob': -0.0002315968304174021, 'rank': 1, 'decoded_token': ' to'}}, {'261': {'logprob':                    
+    -0.11576896905899048, 'rank': 1, 'decoded_token': ' a'}}, {'1650': {'logprob': -0.014668477699160576, 'rank': 1, 'decoded_token': ' file'}}, {'13': {'logprob':   
+    -0.053426358848810196, 'rank': 1, 'decoded_token': '.'}}, {'1892': {'logprob': -1.2006508111953735, 'rank': 1, 'decoded_token': ' If'}}, {'7810': {'logprob':     
+    -6.884372711181641, 'rank': 19, 'decoded_token': ' none'}}, {'387': {'logprob': -1.7688441276550293, 'rank': 3, 'decoded_token': ' is'}}, {'4075': {'logprob':    
+    -1.2749533653259277, 'rank': 2, 'decoded_token': ' given'}}, {'11': {'logprob': -0.07540053874254227, 'rank': 1, 'decoded_token': ','}}, {'276': {'logprob':      
+    -0.4169035255908966, 'rank': 1, 'decoded_token': ' the'}}, {'3376': {'logprob': -2.630554676055908, 'rank': 5, 'decoded_token': ' full'}}, {'1650': {'logprob':   
+    -0.039400048553943634, 'rank': 1, 'decoded_token': ' file'}}, {'387': {'logprob': -0.9555349349975586, 'rank': 2, 'decoded_token': ' is'}}, {'9699': {'logprob':  
+    -0.5316997766494751, 'rank': 1, 'decoded_token': ' shown'}}, {'13': {'logprob': -0.21436865627765656, 'rank': 1, 'decoded_token': '.'}}, {'1892': {'logprob':     
+    -2.7527623176574707, 'rank': 2, 'decoded_token': ' If'}}, {'5029': {'logprob': -4.732868194580078, 'rank': 10, 'decoded_token': ' provided'}}, {'11': {'logprob': 
+    -0.0446421280503273, 'rank': 1, 'decoded_token': ','}}, {'276': {'logprob': -1.6737871170043945, 'rank': 2, 'decoded_token': ' the'}}, {'1650': {'logprob':       
+    -3.250889539718628, 'rank': 3, 'decoded_token': ' file'}}, {'748': {'logprob': -1.5267090797424316, 'rank': 3, 'decoded_token': ' will'}}, {'413': {'logprob':    
+    -0.018864857032895088, 'rank': 1, 'decoded_token': ' be'}}, {'9699': {'logprob': -1.1872053146362305, 'rank': 1, 'decoded_token': ' shown'}}, {'306': {'logprob': 
+    -2.894155502319336, 'rank': 6, 'decoded_token': ' in'}}, {'276': {'logprob': -2.0634560585021973, 'rank': 2, 'decoded_token': ' the'}}, {'24577': {'logprob':     
+    -2.596820116043091, 'rank': 6, 'decoded_token': ' indicated'}}, {'2470': {'logprob': -6.695549964904785, 'rank': 13, 'decoded_token': ' line'}}, {'2343':         
+    {'logprob': -4.208952903747559, 'rank': 4, 'decoded_token': ' number'}}, {'3608': {'logprob': -0.005060957279056311, 'rank': 1, 'decoded_token': ' range'}},      
+    {'11': {'logprob': -3.5262644290924072, 'rank': 4, 'decoded_token': ','}}, {'350': {'logprob': -0.7802466750144958, 'rank': 1, 'decoded_token': ' e'}}, {'2399':  
+    {'logprob': -0.0001699779968475923, 'rank': 1, 'decoded_token': '.g'}}, {'13': {'logprob': -0.004486020188778639, 'rank': 1, 'decoded_token': '.'}}, {'793':      
+    {'logprob': -0.2010454386472702, 'rank': 1, 'decoded_token': ' ['}}, {'1228': {'logprob': -9.926884651184082, 'rank': 38, 'decoded_token': '11'}}, {'11':         
+    {'logprob': -0.005121089518070221, 'rank': 1, 'decoded_token': ','}}, {'220': {'logprob': -0.16830755770206451, 'rank': 1, 'decoded_token': ' '}}, {'1042':       
+    {'logprob': -7.629572868347168, 'rank': 34, 'decoded_token': '12'}}, {'60': {'logprob': -0.2639079988002777, 'rank': 1, 'decoded_token': ']'}}, {'748':           
+    {'logprob': -3.196723461151123, 'rank': 7, 'decoded_token': ' will'}}, {'2424': {'logprob': -0.5322265028953552, 'rank': 1, 'decoded_token': ' show'}}, {'8298':  
+    {'logprob': -0.2666225731372833, 'rank': 1, 'decoded_token': ' lines'}}, {'220': {'logprob': -0.022753238677978516, 'rank': 1, 'decoded_token': ' '}}, {'1228':   
+    {'logprob': -0.015590570867061615, 'rank': 1, 'decoded_token': '11'}}, {'316': {'logprob': -0.3550092279911041, 'rank': 1, 'decoded_token': ' and'}}, {'220':     
+    {'logprob': -0.0002079985715681687, 'rank': 1, 'decoded_token': ' '}}, {'1042': {'logprob': -0.0005617947317659855, 'rank': 1, 'decoded_token': '12'}}, {'13':    
+    {'logprob': -1.3637661933898926, 'rank': 2, 'decoded_token': '.'}}, {'14359': {'logprob': -10.471623420715332, 'rank': 749, 'decoded_token': ' Index'}}, {'288':  
+    {'logprob': -0.3896983563899994, 'rank': 1, 'decoded_token': 'ing'}}, {'623': {'logprob': -6.701906204223633, 'rank': 11, 'decoded_token': ' at'}}, {'220':       
+    {'logprob': -0.2836031913757324, 'rank': 1, 'decoded_token': ' '}}, {'16': {'logprob': -0.35191774368286133, 'rank': 1, 'decoded_token': '1'}}, {'308':           
+    {'logprob': -4.634091377258301, 'rank': 14, 'decoded_token': ' to'}}, {'1804': {'logprob': -5.617917060852051, 'rank': 30, 'decoded_token': ' start'}}, {'13':    
+    {'logprob': -5.586429119110107, 'rank': 8, 'decoded_token': '.'}}, {'33885': {'logprob': -8.994977951049805, 'rank': 430, 'decoded_token': ' Setting'}}, {'51795':
+    {'logprob': -4.316561698913574, 'rank': 10, 'decoded_token': ' `['}}, {'5402': {'logprob': -8.06899356842041, 'rank': 31, 'decoded_token': 'start'}}, {'12647':   
+    {'logprob': -4.267982006072998, 'rank': 2, 'decoded_token': '_line'}}, {'11': {'logprob': -0.027192624285817146, 'rank': 1, 'decoded_token': ','}}, {'635':       
+    {'logprob': -0.40220004320144653, 'rank': 1, 'decoded_token': ' -'}}, {'16': {'logprob': -5.6622808187967166e-05, 'rank': 1, 'decoded_token': '1'}}, {'51119':    
+    {'logprob': -0.004254457075148821, 'rank': 1, 'decoded_token': ']`'}}, {'7431': {'logprob': -1.655558466911316, 'rank': 2, 'decoded_token': ' shows'}}, {'799':   
+    {'logprob': -2.4320948123931885, 'rank': 3, 'decoded_token': ' all'}}, {'8298': {'logprob': -0.2698705494403839, 'rank': 1, 'decoded_token': ' lines'}}, {'658':  
+    {'logprob': -0.47126802802085876, 'rank': 1, 'decoded_token': ' from'}}, {'1268': {'logprob': -0.4487791955471039, 'rank': 1, 'decoded_token': ' `'}}, {'5402':   
+    {'logprob': -0.00082601752365008, 'rank': 1, 'decoded_token': 'start'}}, {'12647': {'logprob': -0.0006792622152715921, 'rank': 1, 'decoded_token': '_line'}},     
+    {'63': {'logprob': -0.049703411757946014, 'rank': 1, 'decoded_token': '`'}}, {'308': {'logprob': -0.2998998165130615, 'rank': 1, 'decoded_token': ' to'}}, {'276':
+    {'logprob': -0.45768165588378906, 'rank': 1, 'decoded_token': ' the'}}, {'1565': {'logprob': -0.09827541559934616, 'rank': 1, 'decoded_token': ' end'}}, {'318':  
+    {'logprob': -1.325937271118164, 'rank': 2, 'decoded_token': ' of'}}, {'276': {'logprob': -0.11997746676206589, 'rank': 1, 'decoded_token': ' the'}}, {'1650':     
+    {'logprob': -0.0011049362365156412, 'rank': 1, 'decoded_token': ' file'}}, {'21593': {'logprob': -1.6808714866638184, 'rank': 3, 'decoded_token': '.",'}}, {'414':
+    {'logprob': -0.0013452060520648956, 'rank': 1, 'decoded_token': ' "'}}, {'7989': {'logprob': -13.341426849365234, 'rank': 418, 'decoded_token': 'items'}},        
+    {'1289': {'logprob': -0.00015364897262770683, 'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.005239683203399181, 'rank': 1, 'decoded_token': ' {"'}},
+    {'2217': {'logprob': -0.1081792339682579, 'rank': 1, 'decoded_token': 'type'}}, {'1289': {'logprob': -2.372236667724792e-05, 'rank': 1, 'decoded_token': '":'}},  
+    {'414': {'logprob': -5.400034933700226e-05, 'rank': 1, 'decoded_token': ' "'}}, {'28641': {'logprob': -0.00481790117919445, 'rank': 1, 'decoded_token':           
+    'integer'}}, {'60336': {'logprob': -2.7716455459594727, 'rank': 4, 'decoded_token': '"}}'}}, {'3589': {'logprob': -0.18265414237976074, 'rank': 1,                
+    'decoded_token': '},'}}, {'414': {'logprob': -0.003099877154454589, 'rank': 1, 'decoded_token': ' "'}}, {'20331': {'logprob': -0.26946091651916504, 'rank': 1,    
+    'decoded_token': 'required'}}, {'1289': {'logprob': -3.6238969187252223e-05, 'rank': 1, 'decoded_token': '":'}}, {'8681': {'logprob': -0.00311354361474514,       
+    'rank': 1, 'decoded_token': ' ["'}}, {'9106': {'logprob': -0.08903935551643372, 'rank': 1, 'decoded_token': 'command'}}, {'665': {'logprob':                      
+    -0.011126614175736904, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -1.1920922133867862e-06, 'rank': 1, 'decoded_token': ' "'}}, {'4953': {'logprob':  
+    -1.7881377516459906e-06, 'rank': 1, 'decoded_token': 'path'}}, {'3956': {'logprob': -0.008853467181324959, 'rank': 1, 'decoded_token': '"]'}}, {'5375':           
+    {'logprob': -0.13200215995311737, 'rank': 1, 'decoded_token': '}}'}}, {'3589': {'logprob': -4.57049036026001, 'rank': 5, 'decoded_token': '},'}}, {'9392':        
+    {'logprob': -0.0024289172142744064, 'rank': 1, 'decoded_token': ' {"'}}, {'2217': {'logprob': -0.00561078917235136, 'rank': 1, 'decoded_token': 'type'}}, {'1289':
+    {'logprob': -1.2159273865108844e-05, 'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -2.6225699912174605e-05, 'rank': 1, 'decoded_token': ' "'}}, {'3879':
+    {'logprob': -0.00021491125517059118, 'rank': 1, 'decoded_token': 'function'}}, {'665': {'logprob': -0.0003632839070633054, 'rank': 1, 'decoded_token': '",'}},    
+    {'414': {'logprob': -0.005979032255709171, 'rank': 1, 'decoded_token': ' "'}}, {'3879': {'logprob': -0.0004094000905752182, 'rank': 1, 'decoded_token':           
+    'function'}}, {'1289': {'logprob': -2.0861407392658293e-05, 'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.0006017066189087927, 'rank': 1,           
+    'decoded_token': ' {"'}}, {'1152': {'logprob': -4.291525328881107e-06, 'rank': 1, 'decoded_token': 'name'}}, {'1289': {'logprob': -1.1920928244535389e-07, 'rank':
+    1, 'decoded_token': '":'}}, {'414': {'logprob': -3.0040289857424796e-05, 'rank': 1, 'decoded_token': ' "'}}, {'25119': {'logprob': -8.605125427246094, 'rank': 65,
+    'decoded_token': 'submit'}}, {'665': {'logprob': -0.12649409472942352, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -6.3774932641536e-05, 'rank': 1,   
+    'decoded_token': ' "'}}, {'11031': {'logprob': -0.005468172952532768, 'rank': 1, 'decoded_token': 'description'}}, {'1289': {'logprob': -2.098061486321967e-05,   
+    'rank': 1, 'decoded_token': '":'}}, {'414': {'logprob': -0.0009888288332149386, 'rank': 1, 'decoded_token': ' "'}}, {'4364': {'logprob': -1.527479648590088,      
+    'rank': 2, 'decoded_token': 'sub'}}, {'72783': {'logprob': -9.262132516596466e-05, 'rank': 1, 'decoded_token': 'mits'}}, {'276': {'logprob':                      
+    -0.026430370286107063, 'rank': 1, 'decoded_token': ' the'}}, {'2525': {'logprob': -2.311298370361328, 'rank': 3, 'decoded_token': ' current'}}, {'1650':          
+    {'logprob': -3.702261209487915, 'rank': 7, 'decoded_token': ' file'}}, {'665': {'logprob': -4.278973579406738, 'rank': 9, 'decoded_token': '",'}}, {'414':        
+    {'logprob': -0.0008451942121610045, 'rank': 1, 'decoded_token': ' "'}}, {'24453': {'logprob': -0.05234474688768387, 'rank': 1, 'decoded_token': 'parameters'}},   
+    {'1289': {'logprob': -3.3378044463461265e-05, 'rank': 1, 'decoded_token': '":'}}, {'9392': {'logprob': -0.05606532841920853, 'rank': 1, 'decoded_token': ' {"'}}, 
+    {'2217': {'logprob': -0.48965489864349365, 'rank': 1, 'decoded_token': 'type'}}, {'1289': {'logprob': -0.00010001159535022452, 'rank': 1, 'decoded_token': '":'}},
+    {'414': {'logprob': -0.006562112830579281, 'rank': 1, 'decoded_token': ' "'}}, {'3721': {'logprob': -0.004727258812636137, 'rank': 1, 'decoded_token': 'object'}},
+    {'665': {'logprob': -0.006638733670115471, 'rank': 1, 'decoded_token': '",'}}, {'414': {'logprob': -0.004153673071414232, 'rank': 1, 'decoded_token': ' "'}},     
+    {'27129': {'logprob': -8.749579137656838e-05, 'rank': 1, 'decoded_token': 'properties'}}, {'1289': {'logprob': -1.883488948806189e-05, 'rank': 1, 'decoded_token':
+    '":'}}, {'32754': {'logprob': -4.797342777252197, 'rank': 3, 'decoded_token': ' {},'}}, {'414': {'logprob': -0.00014876213390380144, 'rank': 1, 'decoded_token': '
+    "'}}, {'20331': {'logprob': -0.015262247063219547, 'rank': 1, 'decoded_token': 'required'}}, {'1289': {'logprob': -4.792098479811102e-05, 'rank': 1,              
+    'decoded_token': '":'}}, {'6306': {'logprob': -0.004760954063385725, 'rank': 1, 'decoded_token': ' []'}}, {'5375': {'logprob': -0.44875475764274597, 'rank': 1,   
+    'decoded_token': '}}'}}, {'41885': {'logprob': -0.7451817989349365, 'rank': 1, 'decoded_token': '}]'}}, {'163586': {'logprob': -0.46396154165267944, 'rank': 1,   
+    'decoded_token': '<|im_end|>'}}, {'163594': {'logprob': -16.2089786529541, 'rank': 16421, 'decoded_token': '<|im_system|>'}}, {'14062': {'logprob':               
+    -30.320499420166016, 'rank': 57285, 'decoded_token': 'system'}}, {'163601': {'logprob': -19.445581436157227, 'rank': 20297, 'decoded_token': '<|im_middle|>'}},   
+    {'3900': {'logprob': -1.478562831878662, 'rank': 2, 'decoded_token': 'You'}}, {'554': {'logprob': -0.006420105695724487, 'rank': 1, 'decoded_token': ' are'}},    
+    {'261': {'logprob': -0.023087501525878906, 'rank': 1, 'decoded_token': ' a'}}, {'13205': {'logprob': -2.783768892288208, 'rank': 3, 'decoded_token': ' helpful'}},
+    {'26626': {'logprob': -0.16483649611473083, 'rank': 1, 'decoded_token': ' assistant'}}, {'473': {'logprob': -0.7753005623817444, 'rank': 1, 'decoded_token': '    
+    that'}}, {'691': {'logprob': -0.3090166747570038, 'rank': 1, 'decoded_token': ' can'}}, {'20728': {'logprob': -3.9974989891052246, 'rank': 5, 'decoded_token': '  
+    interact'}}, {'472': {'logprob': -0.003776918863877654, 'rank': 1, 'decoded_token': ' with'}}, {'261': {'logprob': -0.0766613557934761, 'rank': 1,                
+    'decoded_token': ' a'}}, {'7859': {'logprob': -4.112314224243164, 'rank': 8, 'decoded_token': ' computer'}}, {'308': {'logprob': -0.17275653779506683, 'rank': 1, 
+    'decoded_token': ' to'}}, {'17392': {'logprob': -0.19561439752578735, 'rank': 1, 'decoded_token': ' solve'}}, {'12757': {'logprob': -0.30210328102111816, 'rank': 
+    1, 'decoded_token': ' tasks'}}, {'13': {'logprob': -0.13569973409175873, 'rank': 1, 'decoded_token': '.'}}, {'163586': {'logprob': -3.377800226211548, 'rank': 3, 
+    'decoded_token': '<|im_end|>'}}, {'163587': {'logprob': -16.827104568481445, 'rank': 24712, 'decoded_token': '<|im_user|>'}}, {'2482': {'logprob':                
+    -15.43759536743164, 'rank': 22, 'decoded_token': 'user'}}, {'163601': {'logprob': -18.38637351989746, 'rank': 32782, 'decoded_token': '<|im_middle|>'}}, {'27':   
+    {'logprob': -7.914370059967041, 'rank': 20, 'decoded_token': '<'}}, {'20097': {'logprob': -1.5003886222839355, 'rank': 2, 'decoded_token': 'upload'}}, {'295':    
+    {'logprob': -0.012255837209522724, 'rank': 1, 'decoded_token': 'ed'}}, {'20350': {'logprob': -2.0968141555786133, 'rank': 3, 'decoded_token': '_files'}}, {'719': 
+    {'logprob': -2.4550414085388184, 'rank': 2, 'decoded_token': '>\n'}}, {'15161': {'logprob': -0.030846677720546722, 'rank': 1, 'decoded_token': '/test'}}, {'6343':
+    {'logprob': -4.5060096454108134e-05, 'rank': 1, 'decoded_token': 'bed'}}, {'198': {'logprob': -0.012976368889212608, 'rank': 1, 'decoded_token': '\n'}}, {'993':  
+    {'logprob': -0.0057401107624173164, 'rank': 1, 'decoded_token': '</'}}, {'20097': {'logprob': -3.099436753473128e-06, 'rank': 1, 'decoded_token': 'upload'}},     
+    {'295': {'logprob': -0.0020626953337341547, 'rank': 1, 'decoded_token': 'ed'}}, {'20350': {'logprob': -0.020457811653614044, 'rank': 1, 'decoded_token':          
+    '_files'}}, {'719': {'logprob': -0.5765202641487122, 'rank': 1, 'decoded_token': '>\n'}}, {'28906': {'logprob': -1.6958379745483398, 'rank': 3, 'decoded_token':  
+    "I've"}}, {'33424': {'logprob': -3.670048952102661, 'rank': 2, 'decoded_token': ' uploaded'}}, {'261': {'logprob': -0.13132528960704803, 'rank': 1,               
+    'decoded_token': ' a'}}, {'17150': {'logprob': -1.7853411436080933, 'rank': 3, 'decoded_token': ' python'}}, {'3253': {'logprob': -3.6820638179779053, 'rank': 5, 
+    'decoded_token': ' code'}}, {'16880': {'logprob': -1.64251708984375, 'rank': 3, 'decoded_token': ' repository'}}, {'306': {'logprob': -0.12308105081319809,       
+    'rank': 1, 'decoded_token': ' in'}}, {'276': {'logprob': -0.0006129055400379002, 'rank': 1, 'decoded_token': ' the'}}, {'9003': {'logprob': -0.03678906336426735, 
+    'rank': 1, 'decoded_token': ' directory'}}, {'926': {'logprob': -0.2364642471075058, 'rank': 1, 'decoded_token': ' /'}}, {'3078': {'logprob':                     
+    -1.9073468138230965e-06, 'rank': 1, 'decoded_token': 'test'}}, {'6343': {'logprob': -1.311301275563892e-06, 'rank': 1, 'decoded_token': 'bed'}}, {'13':           
+    {'logprob': -0.010385045781731606, 'rank': 1, 'decoded_token': '.'}}, {'29919': {'logprob': -7.181416988372803, 'rank': 12, 'decoded_token': ' Consider'}},       
+    {'276': {'logprob': -0.030095534399151802, 'rank': 1, 'decoded_token': ' the'}}, {'4111': {'logprob': -6.401333666872233e-05, 'rank': 1, 'decoded_token': '       
+    following'}}, {'12302': {'logprob': -5.637810707092285, 'rank': 21, 'decoded_token': ' PR'}}, {'6008': {'logprob': -0.035253580659627914, 'rank': 1,              
+    'decoded_token': ' description'}}, {'5292': {'logprob': -0.0026265429332852364, 'rank': 1, 'decoded_token': ':\n\n'}}, {'27': {'logprob': -7.607180595397949,     
+    'rank': 16, 'decoded_token': '<'}}, {'1093': {'logprob': -0.14841032028198242, 'rank': 1, 'decoded_token': 'pr'}}, {'28081': {'logprob': -0.05546767637133598,    
+    'rank': 1, 'decoded_token': '_description'}}, {'719': {'logprob': -0.000998832518234849, 'rank': 1, 'decoded_token': '>\n'}}, {'11569': {'logprob':               
+    -9.224895477294922, 'rank': 798, 'decoded_token': 'delete'}}, {'539': {'logprob': -2.2817249298095703, 'rank': 1, 'decoded_token': '()'}}, {'418': {'logprob':    
+    -4.675475597381592, 'rank': 7, 'decoded_token': ' on'}}, {'17492': {'logprob': -7.5303168296813965, 'rank': 117, 'decoded_token': ' instances'}}, {'318':         
+    {'logprob': -0.2242053747177124, 'rank': 1, 'decoded_token': ' of'}}, {'8669': {'logprob': -6.5274858474731445, 'rank': 29, 'decoded_token': ' models'}}, {'2932':
+    {'logprob': -4.86473274230957, 'rank': 5, 'decoded_token': ' without'}}, {'1178': {'logprob': -0.13971371948719025, 'rank': 1, 'decoded_token': ' any'}},         
+    {'12947': {'logprob': -1.6955775022506714, 'rank': 2, 'decoded_token': ' dependencies'}}, {'8370': {'logprob': -1.9348268508911133, 'rank': 2, 'decoded_token': " 
+    doesn't"}}, {'4522': {'logprob': -4.171096324920654, 'rank': 12, 'decoded_token': ' clear'}}, {'41579': {'logprob': -0.30057454109191895, 'rank': 1,              
+    'decoded_token': ' PK'}}, {'82': {'logprob': -1.6502413749694824, 'rank': 2, 'decoded_token': 's'}}, {'341': {'logprob': -6.0164995193481445, 'rank': 13,         
+    'decoded_token': '.\n'}}, {'9047': {'logprob': -6.9885663986206055, 'rank': 43, 'decoded_token': 'Description'}}, {'42877': {'logprob': -11.999503135681152,      
+    'rank': 380, 'decoded_token': '\n\t\n'}}, {'113738': {'logprob': -5.863495826721191, 'rank': 29, 'decoded_token': 'Deleting'}}, {'1178': {'logprob':              
+    -5.771946907043457, 'rank': 8, 'decoded_token': ' any'}}, {'3125': {'logprob': -0.08800269663333893, 'rank': 1, 'decoded_token': ' model'}}, {'472': {'logprob':  
+    -3.115356922149658, 'rank': 3, 'decoded_token': ' with'}}, {'1495': {'logprob': -0.3222888112068176, 'rank': 1, 'decoded_token': ' no'}}, {'12947': {'logprob':   
+    -0.024684680625796318, 'rank': 1, 'decoded_token': ' dependencies'}}, {'667': {'logprob': -6.845158576965332, 'rank': 36, 'decoded_token': ' not'}}, {'12887':    
+    {'logprob': -7.714249134063721, 'rank': 39, 'decoded_token': ' updates'}}, {'276': {'logprob': -0.9822712540626526, 'rank': 2, 'decoded_token': ' the'}},         
+    {'41579': {'logprob': -0.21557831764221191, 'rank': 1, 'decoded_token': ' PK'}}, {'418': {'logprob': -0.9986833930015564, 'rank': 1, 'decoded_token': ' on'}},    
+    {'276': {'logprob': -0.005647418089210987, 'rank': 1, 'decoded_token': ' the'}}, {'3125': {'logprob': -2.0139312744140625, 'rank': 2, 'decoded_token': ' model'}},
+    {'13': {'logprob': -2.026885509490967, 'rank': 2, 'decoded_token': '.'}}, {'1344': {'logprob': -5.406673431396484, 'rank': 13, 'decoded_token': ' It'}}, {'1765': 
+    {'logprob': -1.9136669635772705, 'rank': 2, 'decoded_token': ' should'}}, {'413': {'logprob': -2.281038761138916, 'rank': 4, 'decoded_token': ' be'}}, {'1179':   
+    {'logprob': -2.171205759048462, 'rank': 2, 'decoded_token': ' set'}}, {'308': {'logprob': -0.023091811686754227, 'rank': 1, 'decoded_token': ' to'}}, {'4238':    
+    {'logprob': -0.020659497007727623, 'rank': 1, 'decoded_token': ' None'}}, {'2171': {'logprob': -2.9121341705322266, 'rank': 6, 'decoded_token': ' after'}},       
+    {'1121': {'logprob': -3.202711820602417, 'rank': 7, 'decoded_token': ' .'}}, {'11569': {'logprob': -0.002485997276380658, 'rank': 1, 'decoded_token': 'delete'}}, 
+    {'539': {'logprob': -0.07415661960840225, 'rank': 1, 'decoded_token': '()'}}, {'2390': {'logprob': -3.6486518383026123, 'rank': 3, 'decoded_token': ' call'}},    
+    {'341': {'logprob': -1.7391304969787598, 'rank': 2, 'decoded_token': '.\n'}}, {'16843': {'logprob': -5.641657829284668, 'rank': 32, 'decoded_token': 'See'}},     
+    {'99629': {'logprob': -6.904485702514648, 'rank': 42, 'decoded_token': ' Django'}}, {'19313': {'logprob': -6.688454627990723, 'rank': 26, 'decoded_token':        
+    '.db'}}, {'19572': {'logprob': -0.0008425738196820021, 'rank': 1, 'decoded_token': '.models'}}, {'5480': {'logprob': -0.14552909135818481, 'rank': 1,             
+    'decoded_token': '.de'}}, {'33679': {'logprob': -0.005206359550356865, 'rank': 1, 'decoded_token': 'letion'}}, {'25': {'logprob': -2.541820526123047, 'rank': 3,  
+    'decoded_token': ':'}}, {'32231': {'logprob': -5.010590076446533, 'rank': 19, 'decoded_token': '276'}}, {'12': {'logprob': -3.5748698711395264, 'rank': 5,        
+    'decoded_token': '-'}}, {'26801': {'logprob': -2.3270652294158936, 'rank': 6, 'decoded_token': '281'}}, {'13': {'logprob': -3.212794303894043, 'rank': 5,         
+    'decoded_token': '.'}}, {'17674': {'logprob': -4.293431282043457, 'rank': 15, 'decoded_token': ' Should'}}, {'4695': {'logprob': -5.396031856536865, 'rank': 25,  
+    'decoded_token': ' update'}}, {'276': {'logprob': -0.7373035550117493, 'rank': 1, 'decoded_token': ' the'}}, {'3125': {'logprob': -3.5009512901306152, 'rank': 2, 
+    'decoded_token': ' model'}}, {'2470': {'logprob': -6.263921737670898, 'rank': 37, 'decoded_token': ' line'}}, {'220': {'logprob': -0.045912813395261765, 'rank':  
+    1, 'decoded_token': ' '}}, {'17798': {'logprob': -1.2830959558486938, 'rank': 2, 'decoded_token': '280'}}, {'1481': {'logprob': -1.4223942756652832, 'rank': 1,   
+    'decoded_token': '.\n\n'}}, {'993': {'logprob': -7.86894416809082, 'rank': 239, 'decoded_token': '</'}}, {'1093': {'logprob': -0.0019803689792752266, 'rank': 1,  
+    'decoded_token': 'pr'}}, {'28081': {'logprob': -6.185444355010986, 'rank': 20, 'decoded_token': '_description'}}, {'4051': {'logprob': -0.009004579856991768,     
+    'rank': 1, 'decoded_token': '>\n\n'}}, {'8672': {'logprob': -3.1388845443725586, 'rank': 6, 'decoded_token': 'Can'}}, {'398': {'logprob': -0.0010508735431358218, 
+    'rank': 1, 'decoded_token': ' you'}}, {'1833': {'logprob': -1.9602947235107422, 'rank': 3, 'decoded_token': ' help'}}, {'1019': {'logprob': -0.008365707471966743,
+    'rank': 1, 'decoded_token': ' me'}}, {'5661': {'logprob': -3.1974353790283203, 'rank': 8, 'decoded_token': ' implement'}}, {'276': {'logprob':                    
+    -0.1359199434518814, 'rank': 1, 'decoded_token': ' the'}}, {'7239': {'logprob': -0.14848585426807404, 'rank': 1, 'decoded_token': ' necessary'}}, {'5772':        
+    {'logprob': -0.0882321372628212, 'rank': 1, 'decoded_token': ' changes'}}, {'308': {'logprob': -0.006923376116901636, 'rank': 1, 'decoded_token': ' to'}}, {'276':
+    {'logprob': -0.3982057571411133, 'rank': 1, 'decoded_token': ' the'}}, {'16880': {'logprob': -4.034363746643066, 'rank': 6, 'decoded_token': ' repository'}},     
+    {'971': {'logprob': -0.5440629124641418, 'rank': 1, 'decoded_token': ' so'}}, {'473': {'logprob': -0.11452177166938782, 'rank': 1, 'decoded_token': ' that'}},    
+    {'276': {'logprob': -0.16395334899425507, 'rank': 1, 'decoded_token': ' the'}}, {'8555': {'logprob': -0.43057626485824585, 'rank': 1, 'decoded_token': '          
+    requirements'}}, {'7767': {'logprob': -2.9276740550994873, 'rank': 4, 'decoded_token': ' specified'}}, {'306': {'logprob': -6.246371776796877e-05, 'rank': 1,     
+    'decoded_token': ' in'}}, {'276': {'logprob': -8.225102646974847e-05, 'rank': 1, 'decoded_token': ' the'}}, {'555': {'logprob': -11.375990867614746, 'rank': 6,   
+    'decoded_token': ' <'}}, {'1093': {'logprob': -0.018610037863254547, 'rank': 1, 'decoded_token': 'pr'}}, {'28081': {'logprob': -0.02251327969133854, 'rank': 1,   
+    'decoded_token': '_description'}}, {'29': {'logprob': -0.000120751719805412, 'rank': 1, 'decoded_token': '>'}}, {'554': {'logprob': -0.00015758226800244302,      
+    'rank': 1, 'decoded_token': ' are'}}, {'2998': {'logprob': -0.0006837890832684934, 'rank': 1, 'decoded_token': ' met'}}, {'1820': {'logprob': -4.151852130889893, 
+    'rank': 3, 'decoded_token': '?\n'}}, {'28906': {'logprob': -0.261102557182312, 'rank': 1, 'decoded_token': "I've"}}, {'4169': {'logprob': -0.053950466215610504,  
+    'rank': 1, 'decoded_token': ' already'}}, {'6801': {'logprob': -0.0045465431176126, 'rank': 1, 'decoded_token': ' taken'}}, {'2978': {'logprob':                  
+    -0.0014861501986160874, 'rank': 1, 'decoded_token': ' care'}}, {'318': {'logprob': -5.960462772236497e-07, 'rank': 1, 'decoded_token': ' of'}}, {'799':           
+    {'logprob': -0.0013990148436278105, 'rank': 1, 'decoded_token': ' all'}}, {'5772': {'logprob': -0.0006921279709786177, 'rank': 1, 'decoded_token': ' changes'}},  
+    {'308': {'logprob': -6.318072337307967e-06, 'rank': 1, 'decoded_token': ' to'}}, {'1178': {'logprob': -0.004094670061022043, 'rank': 1, 'decoded_token': ' any'}},
+    {'318': {'logprob': -0.23617953062057495, 'rank': 1, 'decoded_token': ' of'}}, {'276': {'logprob': -0.000583597575314343, 'rank': 1, 'decoded_token': ' the'}},   
+    {'1812': {'logprob': -5.457435131072998, 'rank': 24, 'decoded_token': ' test'}}, {'5395': {'logprob': -0.0035683547612279654, 'rank': 1, 'decoded_token': '       
+    files'}}, {'11880': {'logprob': -10.041413307189941, 'rank': 55, 'decoded_token': ' described'}}, {'306': {'logprob': -0.006771355867385864, 'rank': 1,           
+    'decoded_token': ' in'}}, {'276': {'logprob': -0.0047486149705946445, 'rank': 1, 'decoded_token': ' the'}}, {'555': {'logprob': -0.051008809357881546, 'rank': 1, 
+    'decoded_token': ' <'}}, {'1093': {'logprob': -0.003087993012741208, 'rank': 1, 'decoded_token': 'pr'}}, {'28081': {'logprob': -0.036068934947252274, 'rank': 1,  
+    'decoded_token': '_description'}}, {'13757': {'logprob': -0.00816306471824646, 'rank': 1, 'decoded_token': '>.'}}, {'1379': {'logprob': -0.14778971672058105,     
+    'rank': 1, 'decoded_token': ' This'}}, {'4592': {'logprob': -2.5693957805633545, 'rank': 3, 'decoded_token': ' means'}}, {'398': {'logprob': -6.004434108734131,  
+    'rank': 2, 'decoded_token': ' you'}}, {'92629': {'logprob': -3.803884744644165, 'rank': 7, 'decoded_token': ' DON'}}, {'64833': {'logprob': -0.001755721983499825,
+    'rank': 1, 'decoded_token': "'T"}}, {'714': {'logprob': -0.6326584815979004, 'rank': 1, 'decoded_token': ' have'}}, {'308': {'logprob': -0.015351000241935253,    
+    'rank': 1, 'decoded_token': ' to'}}, {'8813': {'logprob': -4.025705814361572, 'rank': 4, 'decoded_token': ' modify'}}, {'276': {'logprob': -0.03688959777355194,  
+    'rank': 1, 'decoded_token': ' the'}}, {'10298': {'logprob': -12.500655174255371, 'rank': 12, 'decoded_token': ' testing'}}, {'19166': {'logprob':                 
+    -1.0762016773223877, 'rank': 2, 'decoded_token': ' logic'}}, {'528': {'logprob': -2.169778347015381, 'rank': 4, 'decoded_token': ' or'}}, {'1178': {'logprob':    
+    -3.3837060928344727, 'rank': 7, 'decoded_token': ' any'}}, {'318': {'logprob': -2.366870164871216, 'rank': 2, 'decoded_token': ' of'}}, {'276': {'logprob':       
+    -0.3116198182106018, 'rank': 1, 'decoded_token': ' the'}}, {'9473': {'logprob': -3.6971452236175537, 'rank': 2, 'decoded_token': ' tests'}}, {'306': {'logprob':  
+    -3.0959599018096924, 'rank': 7, 'decoded_token': ' in'}}, {'1178': {'logprob': -5.081113815307617, 'rank': 4, 'decoded_token': ' any'}}, {'2189': {'logprob':     
+    -0.048200368881225586, 'rank': 1, 'decoded_token': ' way'}}, {'1698': {'logprob': -9.83371639251709, 'rank': 44, 'decoded_token': '!\n'}}, {'12080': {'logprob':  
+    -0.7367591857910156, 'rank': 1, 'decoded_token': 'Your'}}, {'5177': {'logprob': -0.875095784664154, 'rank': 2, 'decoded_token': ' task'}}, {'387': {'logprob':    
+    -0.0027959563303738832, 'rank': 1, 'decoded_token': ' is'}}, {'308': {'logprob': -0.36588340997695923, 'rank': 1, 'decoded_token': ' to'}}, {'1628': {'logprob':  
+    -0.6969123482704163, 'rank': 1, 'decoded_token': ' make'}}, {'276': {'logprob': -0.02502736635506153, 'rank': 1, 'decoded_token': ' the'}}, {'20278': {'logprob': 
+    -1.191491723060608, 'rank': 1, 'decoded_token': ' minimal'}}, {'5772': {'logprob': -1.3578277826309204, 'rank': 3, 'decoded_token': ' changes'}}, {'308':         
+    {'logprob': -0.12614308297634125, 'rank': 1, 'decoded_token': ' to'}}, {'3669': {'logprob': -2.848588705062866, 'rank': 2, 'decoded_token': ' non'}}, {'56349':   
+    {'logprob': -11.655153274536133, 'rank': 13, 'decoded_token': '-tests'}}, {'5395': {'logprob': -0.49288856983184814, 'rank': 1, 'decoded_token': ' files'}},      
+    {'306': {'logprob': -2.3078126907348633, 'rank': 2, 'decoded_token': ' in'}}, {'276': {'logprob': -0.1552436798810959, 'rank': 1, 'decoded_token': ' the'}},      
+    {'926': {'logprob': -0.938708484172821, 'rank': 1, 'decoded_token': ' /'}}, {'3078': {'logprob': -6.6756979322235566e-06, 'rank': 1, 'decoded_token': 'test'}},   
+    {'6343': {'logprob': -2.169585604860913e-05, 'rank': 1, 'decoded_token': 'bed'}}, {'9003': {'logprob': -1.8240001201629639, 'rank': 3, 'decoded_token': '         
+    directory'}}, {'308': {'logprob': -0.040353212505578995, 'rank': 1, 'decoded_token': ' to'}}, {'5840': {'logprob': -2.5698301792144775, 'rank': 4,                
+    'decoded_token': ' ensure'}}, {'276': {'logprob': -0.5270103216171265, 'rank': 1, 'decoded_token': ' the'}}, {'555': {'logprob': -2.1030516624450684, 'rank': 3,  
+    'decoded_token': ' <'}}, {'1093': {'logprob': -0.046209145337343216, 'rank': 1, 'decoded_token': 'pr'}}, {'28081': {'logprob': -0.7685148119926453, 'rank': 2,    
+    'decoded_token': '_description'}}, {'29': {'logprob': -0.019947169348597527, 'rank': 1, 'decoded_token': '>'}}, {'387': {'logprob': -0.019845498725771904, 'rank':
+    1, 'decoded_token': ' is'}}, {'22803': {'logprob': -0.09011633694171906, 'rank': 1, 'decoded_token': ' satisfied'}}, {'341': {'logprob': -0.4994657039642334,     
+    'rank': 1, 'decoded_token': '.\n'}}, {'31376': {'logprob': -0.3030760884284973, 'rank': 1, 'decoded_token': 'Follow'}}, {'1946': {'logprob': -3.1055850982666016, 
+    'rank': 5, 'decoded_token': ' these'}}, {'9125': {'logprob': -0.34072235226631165, 'rank': 1, 'decoded_token': ' steps'}}, {'308': {'logprob': -2.331418037414551,
+    'rank': 2, 'decoded_token': ' to'}}, {'14363': {'logprob': -4.19677734375, 'rank': 3, 'decoded_token': ' resolve'}}, {'276': {'logprob': -0.04317472502589226,    
+    'rank': 1, 'decoded_token': ' the'}}, {'6442': {'logprob': -0.00227656913921237, 'rank': 1, 'decoded_token': ' issue'}}, {'777': {'logprob': -0.8401147127151489, 
+    'rank': 2, 'decoded_token': ':\n'}}, {'16': {'logprob': -5.9126061387360096e-05, 'rank': 1, 'decoded_token': '1'}}, {'13': {'logprob': -2.729855441430118e-05,    
+    'rank': 1, 'decoded_token': '.'}}, {'3032': {'logprob': -6.1754913330078125, 'rank': 16, 'decoded_token': ' As'}}, {'261': {'logprob': -0.1381552517414093,       
+    'rank': 1, 'decoded_token': ' a'}}, {'1701': {'logprob': -0.0013004426145926118, 'rank': 1, 'decoded_token': ' first'}}, {'5367': {'logprob':                     
+    -0.00010835537250386551, 'rank': 1, 'decoded_token': ' step'}}, {'11': {'logprob': -0.0008860476082190871, 'rank': 1, 'decoded_token': ','}}, {'483': {'logprob': 
+    -0.5964416861534119, 'rank': 1, 'decoded_token': ' it'}}, {'3684': {'logprob': -5.823083877563477, 'rank': 2, 'decoded_token': ' might'}}, {'413': {'logprob':    
+    -0.0031726048327982426, 'rank': 1, 'decoded_token': ' be'}}, {'261': {'logprob': -1.0523183345794678, 'rank': 2, 'decoded_token': ' a'}}, {'2206': {'logprob':    
+    -0.00444044778123498, 'rank': 1, 'decoded_token': ' good'}}, {'6215': {'logprob': -0.0021081382874399424, 'rank': 1, 'decoded_token': ' idea'}}, {'308':          
+    {'logprob': -3.373566141817719e-05, 'rank': 1, 'decoded_token': ' to'}}, {'2086': {'logprob': -0.40539756417274475, 'rank': 1, 'decoded_token': ' find'}}, {'316':
+    {'logprob': -1.6312081813812256, 'rank': 2, 'decoded_token': ' and'}}, {'2032': {'logprob': -1.360964059829712, 'rank': 3, 'decoded_token': ' read'}}, {'3253':   
+    {'logprob': -10.276700973510742, 'rank': 22, 'decoded_token': ' code'}}, {'11894': {'logprob': -1.7906630039215088, 'rank': 3, 'decoded_token': ' relevant'}},    
+    {'308': {'logprob': -0.02533518336713314, 'rank': 1, 'decoded_token': ' to'}}, {'276': {'logprob': -0.13764314353466034, 'rank': 1, 'decoded_token': ' the'}},    
+    {'555': {'logprob': -4.3241777420043945, 'rank': 7, 'decoded_token': ' <'}}, {'1093': {'logprob': -0.0008306628442369401, 'rank': 1, 'decoded_token': 'pr'}},     
+    {'28081': {'logprob': -0.022914033383131027, 'rank': 1, 'decoded_token': '_description'}}, {'719': {'logprob': -3.8011221885681152, 'rank': 5, 'decoded_token':   
+    '>\n'}}, {'17': {'logprob': -0.0009056995622813702, 'rank': 1, 'decoded_token': '2'}}, {'13': {'logprob': -4.100715523236431e-05, 'rank': 1, 'decoded_token':     
+    '.'}}, {'7319': {'logprob': -5.433656215667725, 'rank': 20, 'decoded_token': ' Create'}}, {'261': {'logprob': -0.018265381455421448, 'rank': 1, 'decoded_token': '
+    a'}}, {'8368': {'logprob': -3.390585422515869, 'rank': 4, 'decoded_token': ' script'}}, {'308': {'logprob': -0.15618164837360382, 'rank': 1, 'decoded_token': '   
+    to'}}, {'31571': {'logprob': -0.051011186093091965, 'rank': 1, 'decoded_token': ' reproduce'}}, {'276': {'logprob': -0.010464795865118504, 'rank': 1,             
+    'decoded_token': ' the'}}, {'3181': {'logprob': -7.504833698272705, 'rank': 12, 'decoded_token': ' error'}}, {'316': {'logprob': -1.3117895126342773, 'rank': 2,  
+    'decoded_token': ' and'}}, {'14793': {'logprob': -11.774800300598145, 'rank': 126, 'decoded_token': ' execute'}}, {'483': {'logprob': -0.1306532919406891, 'rank':
+    1, 'decoded_token': ' it'}}, {'472': {'logprob': -1.1901075839996338, 'rank': 2, 'decoded_token': ' with'}}, {'1268': {'logprob': -0.3111639618873596, 'rank': 1, 
+    'decoded_token': ' `'}}, {'12644': {'logprob': -0.06215325742959976, 'rank': 1, 'decoded_token': 'python'}}, {'555': {'logprob': -5.563069820404053, 'rank': 5,   
+    'decoded_token': ' <'}}, {'18904': {'logprob': -2.415085554122925, 'rank': 3, 'decoded_token': 'filename'}}, {'11519': {'logprob': -0.9545201063156128, 'rank': 2,
+    'decoded_token': '.py'}}, {'20632': {'logprob': -0.03005412220954895, 'rank': 1, 'decoded_token': '>`'}}, {'2389': {'logprob': -12.27529239654541, 'rank': 127,   
+    'decoded_token': ' using'}}, {'276': {'logprob': -0.08857958763837814, 'rank': 1, 'decoded_token': ' the'}}, {'38178': {'logprob': -0.6684365272521973, 'rank': 1,
+    'decoded_token': ' bash'}}, {'4453': {'logprob': -0.6584488153457642, 'rank': 1, 'decoded_token': ' tool'}}, {'11': {'logprob': -1.9394420385360718, 'rank': 3,   
+    'decoded_token': ','}}, {'308': {'logprob': -1.7677278518676758, 'rank': 2, 'decoded_token': ' to'}}, {'13533': {'logprob': -0.3151279389858246, 'rank': 1,       
+    'decoded_token': ' confirm'}}, {'276': {'logprob': -0.0945676863193512, 'rank': 1, 'decoded_token': ' the'}}, {'3181': {'logprob': -3.3102405071258545, 'rank': 4,
+    'decoded_token': ' error'}}, {'198': {'logprob': -1.7724268436431885, 'rank': 2, 'decoded_token': '\n'}}, {'18': {'logprob': -3.0278701160568744e-05, 'rank': 1,  
+    'decoded_token': '3'}}, {'13': {'logprob': -4.851700214203447e-05, 'rank': 1, 'decoded_token': '.'}}, {'29598': {'logprob': -3.9584712982177734, 'rank': 3,       
+    'decoded_token': ' Edit'}}, {'276': {'logprob': -0.010089822113513947, 'rank': 1, 'decoded_token': ' the'}}, {'3896': {'logprob': -0.15136565268039703, 'rank': 1,
+    'decoded_token': ' source'}}, {'2431': {'logprob': -7.503130912780762, 'rank': 3, 'decoded_token': 'code'}}, {'318': {'logprob': -10.697793960571289, 'rank': 12, 
+    'decoded_token': ' of'}}, {'276': {'logprob': -0.1926732212305069, 'rank': 1, 'decoded_token': ' the'}}, {'24736': {'logprob': -3.7372210025787354, 'rank': 4,    
+    'decoded_token': ' repo'}}, {'308': {'logprob': -0.23423607647418976, 'rank': 1, 'decoded_token': ' to'}}, {'14363': {'logprob': -2.76578426361084, 'rank': 2,    
+    'decoded_token': ' resolve'}}, {'276': {'logprob': -0.0003779412363655865, 'rank': 1, 'decoded_token': ' the'}}, {'6442': {'logprob': -0.5312803387641907, 'rank':
+    1, 'decoded_token': ' issue'}}, {'198': {'logprob': -0.25720274448394775, 'rank': 1, 'decoded_token': '\n'}}, {'19': {'logprob': -0.0002585315378382802, 'rank':  
+    1, 'decoded_token': '4'}}, {'13': {'logprob': -3.659658250398934e-05, 'rank': 1, 'decoded_token': '.'}}, {'541': {'logprob': -0.2286456823348999, 'rank': 1,      
+    'decoded_token': ' R'}}, {'147728': {'logprob': -4.053033626405522e-05, 'rank': 1, 'decoded_token': 'erun'}}, {'651': {'logprob': -1.407772183418274, 'rank': 2,  
+    'decoded_token': ' your'}}, {'31571': {'logprob': -0.5520082116127014, 'rank': 1, 'decoded_token': ' reproduce'}}, {'8368': {'logprob': -0.5776392221450806,      
+    'rank': 1, 'decoded_token': ' script'}}, {'316': {'logprob': -1.1732290983200073, 'rank': 2, 'decoded_token': ' and'}}, {'13533': {'logprob':                     
+    -0.06551263481378555, 'rank': 1, 'decoded_token': ' confirm'}}, {'473': {'logprob': -3.005486249923706, 'rank': 3, 'decoded_token': ' that'}}, {'276': {'logprob':
+    -0.160826176404953, 'rank': 1, 'decoded_token': ' the'}}, {'3181': {'logprob': -1.8088871240615845, 'rank': 2, 'decoded_token': ' error'}}, {'387': {'logprob':   
+    -0.14602923393249512, 'rank': 1, 'decoded_token': ' is'}}, {'11162': {'logprob': -1.7759158611297607, 'rank': 2, 'decoded_token': ' fixed'}}, {'1698': {'logprob':
+    -4.726377487182617, 'rank': 6, 'decoded_token': '!\n'}}, {'20': {'logprob': -0.03531065583229065, 'rank': 1, 'decoded_token': '5'}}, {'13': {'logprob':           
+    -0.00012003655137959868, 'rank': 1, 'decoded_token': '.'}}, {'25264': {'logprob': -2.9435417652130127, 'rank': 3, 'decoded_token': ' Think'}}, {'1215':           
+    {'logprob': -0.053426019847393036, 'rank': 1, 'decoded_token': ' about'}}, {'10049': {'logprob': -0.47934073209762573, 'rank': 1, 'decoded_token': ' edge'}},     
+    {'56804': {'logprob': -1.7836463451385498, 'rank': 3, 'decoded_token': 'cases'}}, {'316': {'logprob': -2.128153085708618, 'rank': 2, 'decoded_token': ' and'}},   
+    {'1628': {'logprob': -1.737412691116333, 'rank': 2, 'decoded_token': ' make'}}, {'3287': {'logprob': -0.002502050483599305, 'rank': 1, 'decoded_token': ' sure'}},
+    {'651': {'logprob': -0.625450849533081, 'rank': 1, 'decoded_token': ' your'}}, {'7546': {'logprob': -0.17603884637355804, 'rank': 1, 'decoded_token': ' fix'}},   
+    {'22064': {'logprob': -2.5435900688171387, 'rank': 5, 'decoded_token': ' handles'}}, {'1397': {'logprob': -0.43229106068611145, 'rank': 1, 'decoded_token': '     
+    them'}}, {'559': {'logprob': -0.5330074429512024, 'rank': 1, 'decoded_token': ' as'}}, {'1916': {'logprob': -0.6979517936706543, 'rank': 2, 'decoded_token': '    
+    well'}}, {'198': {'logprob': -1.7341961860656738, 'rank': 3, 'decoded_token': '\n'}}, {'12080': {'logprob': -11.285809516906738, 'rank': 20, 'decoded_token':     
+    'Your'}}, {'9545': {'logprob': -3.453603744506836, 'rank': 5, 'decoded_token': ' thinking'}}, {'1765': {'logprob': -0.5935026407241821, 'rank': 1,                
+    'decoded_token': ' should'}}, {'413': {'logprob': -0.0022480234038084745, 'rank': 1, 'decoded_token': ' be'}}, {'18621': {'logprob': -2.973116636276245, 'rank':  
+    4, 'decoded_token': ' thorough'}}, {'316': {'logprob': -2.211181402206421, 'rank': 3, 'decoded_token': ' and'}}, {'971': {'logprob': -7.092787742614746, 'rank':  
+    25, 'decoded_token': ' so'}}, {'4643': {'logprob': -2.330817222595215, 'rank': 3, 'decoded_token': " it's"}}, {'8201': {'logprob': -6.433865070343018, 'rank': 19,
+    'decoded_token': ' fine'}}, {'581': {'logprob': -0.2587037682533264, 'rank': 1, 'decoded_token': ' if'}}, {'4643': {'logprob': -0.007193025201559067, 'rank': 1,  
+    'decoded_token': " it's"}}, {'2098': {'logprob': -0.8224483132362366, 'rank': 1, 'decoded_token': ' very'}}, {'2021': {'logprob': -0.8611863255500793, 'rank': 1, 
+    'decoded_token': ' long'}}, {'13': {'logprob': -0.16525958478450775, 'rank': 1, 'decoded_token': '.'}}, {'163586': {'logprob': -3.816152572631836, 'rank': 2,     
+    'decoded_token': '<|im_end|>'}}, {'163588': {'logprob': -20.62568473815918, 'rank': 113396, 'decoded_token': '<|im_assistant|>'}}, {'69702': {'logprob':          
+    -13.531693458557129, 'rank': 9047, 'decoded_token': 'assistant'}}, {'163601': {'logprob': -17.413101196289062, 'rank': 9259, 'decoded_token': '<|im_middle|>'}}]

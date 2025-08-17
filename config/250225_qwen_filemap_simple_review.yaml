@@ -70,7 +70,7 @@ agent:
     api_base: http://ceres-cs-aus-443.reviz.ai2.in:12193/v1
     api_key: not-needed
     per_instance_cost_limit: 0
-    per_instance_call_limit: 150
+    per_instance_call_limit: 115
     total_cost_limit: 0
     temperature: 0.0
     delay: 0.0

@@ -119,6 +119,7 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     """
     Subtask of finding function name based on description
     """
+    runs_per_instance: int = 1
     # pydantic config
     model_config = SettingsConfigDict(extra="forbid", env_prefix="SWE_AGENT_")
 
@@ -192,6 +193,7 @@ class RunBatchConfig(BaseSettings, cli_implicit_flags=False):
     """
     Subtask of finding function name based on description
     """
+    runs_per_instance: int = 1
     ### Changes
 
     # pydantic config
@@ -231,6 +233,16 @@ class _BreakLoop(Exception):
     """Used for internal control flow"""
 
 
+def replicate_instances(instances: list[BatchInstance], count: int):
+    new_instances = []
+    for instance in instances:
+        instance_id = instance.problem_statement.id
+        for i in range(count):
+            new_instance = copy.deepcopy(instance)
+            new_instance.problem_statement.id = f"{instance_id}_run{i}"
+            new_instances.append(new_instance)
+    return new_instances
+
 class RunBatch:
     def __init__(
         self,
@@ -252,6 +264,7 @@ class RunBatch:
         overthink_tool_config: AgentToolConfig | None = None,
         keep_id: str = "",
         skip_id: str = "",
+        runs_per_instance: int = 1,
         connect_fns: bool = False,
         get_call_paths: bool = False,
         reprod_module: bool = False
@@ -279,6 +292,8 @@ class RunBatch:
             id_="progress",
             filter=lambda name: "swea-run" in name or "config" in name,
         )
+        if runs_per_instance > 1:
+            instances = replicate_instances(instances=instances, count=runs_per_instance)
         self.instances = instances
         ### Changes
         self.agent_config = agent_config
@@ -354,6 +369,7 @@ class RunBatch:
                 connect_fns=config.connect_fns,
                 get_call_paths=config.get_call_paths,
                 reprod_module=config.reprod_module,
+                runs_per_instance=config.runs_per_instance,
                 ### Changes
             )
         else:
@@ -377,6 +393,7 @@ class RunBatch:
                 connect_fns=config.connect_fns, # From here down is unused for now
                 get_call_paths=config.get_call_paths,
                 reprod_module=config.reprod_module,
+                runs_per_instance=config.runs_per_instance,
                 ### Changes
             )
         ### Changes

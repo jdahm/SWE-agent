@@ -51,6 +51,13 @@ if [[ "$MODEL_NAME" == *"stral"* ]]; then
 elif [[ "$MODEL_NAME" == *"SWE-agent-LM"* ]]; then
     echo "server_start_swesmith.yaml"
     cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_swesmith.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -
+elif [[ "$MODEL_NAME" == *"Kimi"* ]]; then
+    echo "server_start_multinode.yaml"
+    cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_multinode.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${SEED}' | beaker experiment create --workspace $workspace -
+elif [[ "$MODEL_NAME" == *"Qwen3-Coder"* ]]; then
+    echo "server_start_multinode_qwencoder.yaml"
+    cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_multinode_qwencoder.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${SEED}' | beaker experiment create --workspace $workspace -
+
 else
     echo "server_start_cluster.yaml"
     cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_cluster.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -

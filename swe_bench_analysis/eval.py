@@ -407,10 +407,10 @@ def main_patch_recall() -> None:
     # print(f"Total Instances with Trace:", len([instance for instance in predictions if instance in trace_ids]))
     # print(f'Trace Recall: {sum([res["recall"] for instance, res in predictions.items() if instance in trace_ids]) / len([instance for instance in predictions if instance in trace_ids])}')
 
-### Check function connecting
-import networkx as nx
-# from swe_bench_rabbit.eval import make_graph
-from extract import clean_call_path
+# ### Check function connecting
+# import networkx as nx
+# # from swe_bench_rabbit.eval import make_graph
+# from extract import clean_call_path
 
 def eval_connect(graph, view_sequence, gold_dict):
     start_fn_found = False
@@ -636,5 +636,5 @@ def main_eval_hunk_limit():
 if __name__ == "__main__":
     # main_locate_path()
     # main_find()
-    # main_patch_recall()
-    main_eval_hunk_limit()
+    main_patch_recall()
+    # main_eval_hunk_limit()

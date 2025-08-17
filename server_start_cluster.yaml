@@ -32,4 +32,4 @@ tasks:
       gpuCount: $TPS
     context:
       priority: urgent
-      preemptible: false
+      preemptible: true

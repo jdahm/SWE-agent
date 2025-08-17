@@ -1,3 +1,5 @@
+import time
+import re
 from litellm import completion
 
 def test_server(model_name, api_base):
@@ -9,10 +11,21 @@ def test_server(model_name, api_base):
                 messages=[{"role": "user", "content": "What’s something cool about corgis?"}, ],
                 api_base=api_base,
                 api_key="sk-no-key-needed",  # fake key, but required by litellm)
+                temperature=0.6
             )
+            print(response.choices[0].message.content)
             print("Verified!")
             break
-        except APIError as e:
+        except Exception as e:
+            print(e)
             time.sleep(30)
 
-test_server("openai/Qwen3-32B-sbv2-dist-e5", "http://jupiter-cs-aus-147.reviz.ai2.in:27720/v1")
+test_server("openai/Qwen3-32B", "http://ceres-cs-aus-441.reviz.ai2.in:21193/v1")
+
+# with open("testprompt.json", "r") as f:
+#     text = f.read()
+
+# pattern = r"'decoded_token':\s*'((?:\\'|[^'])*)'"
+# tokens = re.findall(pattern, text)
+
+# print("".join(tokens))
