@@ -29,7 +29,8 @@ sweagent run-batch \
     --instances.shuffle=False \
     --output_dir="trajectories/debug/$RUN_ID" \
     --agent.model.api_base $API_BASE \
-    --agent.model.name $MODEL_NAME
+    --agent.model.name $MODEL_NAME \
+    --skip_id pydata__xarray-6721,django__django-15280
     # --keep_id django__django-13658 # django__django-16873,matplotlib__matplotlib-24149,sympy__sympy-15609,sphinx-doc__sphinx-8721,django__django-11099,scikit-learn__scikit-learn-13496,pylint-dev__pylint-5859,psf__requests-1963,scikit-learn__scikit-learn-13584,sympy__sympy-24066,django__django-13658,sympy__sympy-14774,sympy__sympy-18621,django__django-12453,sympy__sympy-20154,scikit-learn__scikit-learn-13241,sympy__sympy-24213,psf__requests-3362,django__django-11133,sympy__sympy-13971,django__django-12983,pytest-dev__pytest-7373,django__django-13757,django__django-16527,scikit-learn__scikit-learn-13439,sympy__sympy-24152,sphinx-doc__sphinx-8595,matplotlib__matplotlib-23314,scikit-learn__scikit-learn-12471,django__django-10914,scikit-learn__scikit-learn-13779,scikit-learn__scikit-learn-25570                                                 
     # --output_dir="/weka/oe-adapt-default/debug/swe-agent/call_paths/"
 # 32: django__django-16873,matplotlib__matplotlib-24149,sympy__sympy-15609,sphinx-doc__sphinx-8721,django__django-11099,scikit-learn__scikit-learn-13496,pylint-dev__pylint-5859,psf__requests-1963,scikit-learn__scikit-learn-13584,sympy__sympy-24066,django__django-13658,sympy__sympy-14774,sympy__sympy-18621,django__django-12453,sympy__sympy-20154,scikit-learn__scikit-learn-13241,sympy__sympy-24213,psf__requests-3362,django__django-11133,sympy__sympy-13971,django__django-12983,pytest-dev__pytest-7373,django__django-13757,django__django-16527,scikit-learn__scikit-learn-13439,sympy__sympy-24152,sphinx-doc__sphinx-8595,matplotlib__matplotlib-23314,scikit-learn__scikit-learn-12471,django__django-10914,scikit-learn__scikit-learn-13779,scikit-learn__scikit-learn-25570

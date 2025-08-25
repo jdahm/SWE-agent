@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "Qwen3-32B-search-dist-e2",
+                "name": "Qwen3.2-8B-nothink",
                 "gpu_count": 4,
-                "port": 25940,
-                "seed": 42,
+                "port": 29172,
+                "seed": 16,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-32B-ss-bugtype-e5",
+                "name": "Qwen3-8B-sbv2-sb3v2-sweb-all-e3",
                 "gpu_count": 4,
-                "port": 24848,
-                "seed": 42,
+                "port": 24368,
+                "seed": 21,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "32b-search-e2_32b-ss-bugtype-e5_run1",
+                "expt_name": "8b-search-nothink_8b-sbv2-sbev2-sweb-all-e3_run3",
                 "extra_commands": ""
             }
     }

@@ -6,6 +6,7 @@ else
     mode=verified
 fi
 
+echo "RUNNING: swebench-custom-open-at"
 echo "Directory: $1"
 echo "Search Model API: $2"
 echo "Search Model name: $3"
@@ -31,9 +32,9 @@ sweagent run-batch custom \
     --edit_agent.model.per_instance_cost_limit 0.0 \
     --edit_agent.model.per_instance_call_limit 100 \
     --edit_agent.model.total_cost_limit 0.0
+    # --skip_id astropy__astropy-14096,django__django-16661,sympy__sympy-15349
 
-export SWEBENCH_API_KEY=swb_769JDwTHMYtK1PgvqSUSdbgGJf9s_ZOrH10qPVQ34ZU_689fcb7f
-
+export SWEBENCH_API_KEY=swb_4hSLZPfp2031dTLxtoKEC8dlUB08CU7Se5B8HsQg3wQ_68ab78e7
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 
 echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1"

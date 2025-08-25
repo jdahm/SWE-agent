@@ -7,14 +7,14 @@ if [ "$#" -eq 6 ]; then
     echo "Edit Seed: $6"
     echo "Extra Params (separate by ::): $7"
 
-    if [[ "$3" == *"32"*  ||  "$3" == *"Devstral"* ]]; then
-        SEARCH_GPU_COUNT=4
+    if [[ "$3" == *"Devstral"* ]]; then
+        SEARCH_GPU_COUNT=8
     else
         SEARCH_GPU_COUNT=4
     fi
 
-    if [[ "$5" == *"32b"* ||  "$5" == *"32B"*  ||  "$5" == *"Devstral"* ]]; then
-        EDIT_GPU_COUNT=4
+    if [[ "$5" == *"Devstral"* ]]; then
+        EDIT_GPU_COUNT=8
     else
         EDIT_GPU_COUNT=4
     fi
