@@ -681,6 +681,34 @@ class LiteLLMModel(AbstractModel):
                 **extra_args,
                 n=n,
             )
+            import re
+            from openai.types.chat.chat_completion_message import FunctionCall as Function, ChatCompletionMessage as ChatCompletionMessageToolCall
+            content = response.choices[0].message.content
+            tool_call = response.choices[0].message.tool_calls
+            if tool_call is None:
+                print("content", content)
+                content_list = re.findall(r"<think>.*?</think>", content, re.DOTALL)
+                # print(content_list)
+                if len(content_list) > 0:
+                    extracted_content = content_list[0]
+                    tool_remaining = content[len(extracted_content):].strip()
+                    print("removed content", tool_remaining)
+                    if "<tool_call>" not in tool_remaining and tool_remaining.endswith("</tool_call>"):
+                        parsed_tool_call = tool_remaining[:-len("</tool_call>")]
+                        print("parsed tool call", parsed_tool_call)
+                        try:
+                            json_tool_call = json.loads(parsed_tool_call)
+                            fn = Function(arguments=json.dumps(json_tool_call["arguments"]), name=json_tool_call["name"])
+                            tc = ChatCompletionMessageToolCall(function=fn, role='assistant')
+                            response.choices[0].message.content = extracted_content
+                            response.choices[0].message.tool_calls = [tc]
+                            tc.id = "na"
+                            tc.type = "function"
+                            print("new response", response)
+                        except Exception as e:
+                            print(e)
+                            pass
+
             # if nff > 0:
             #     print(response)
         # NOTE: This is where LiteLLM errors are translated to sweagent exceptions that can be

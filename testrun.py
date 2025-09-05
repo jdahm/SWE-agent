@@ -11,7 +11,7 @@ def test_server(model_name, api_base):
                 messages=[{"role": "user", "content": "What’s something cool about corgis?"}, ],
                 api_base=api_base,
                 api_key="sk-no-key-needed",  # fake key, but required by litellm)
-                temperature=0.6
+                temperature=0.0
             )
             print(response.choices[0].message.content)
             print("Verified!")
@@ -20,7 +20,7 @@ def test_server(model_name, api_base):
             print(e)
             time.sleep(30)
 
-test_server("openai/Qwen3-32B", "http://ceres-cs-aus-441.reviz.ai2.in:21193/v1")
+test_server("openai/Qwen3-32B", "http://jupiter-cs-aus-202.reviz.ai2.in:31000/v1")
 
 # with open("testprompt.json", "r") as f:
 #     text = f.read()

@@ -9,12 +9,16 @@ if [ "$#" -eq 6 ]; then
 
     if [[ "$3" == *"Devstral"* ]]; then
         SEARCH_GPU_COUNT=8
+    elif [[ "$3" == *"8B"* ]]; then
+        SEARCH_GPU_COUNT=2
     else
         SEARCH_GPU_COUNT=4
     fi
 
     if [[ "$5" == *"Devstral"* ]]; then
         EDIT_GPU_COUNT=8
+    elif [[ "$5" == *"8B"* ]]; then
+        EDIT_GPU_COUNT=2
     else
         EDIT_GPU_COUNT=4
     fi
@@ -60,7 +64,7 @@ elif [ "$#" -eq 4 ]; then
     if [[ "$3" == *"32B"* || "$3" == *"27"* ]]; then
         GPU_COUNT=4
     else
-        GPU_COUNT=4
+        GPU_COUNT=2
     fi
 
     min=23000
