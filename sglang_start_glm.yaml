@@ -11,7 +11,7 @@ tasks:
       [
         "pip install \"sglang[all]>=0.5.2rc1\" && python3 -m sglang.launch_server \
         --model-path /weka/oe-adapt-default/ethans/llm-weights/$MODEL_NAME \
-        --tp-size $TPS \
+        --tp-size 8 \
         --tool-call-parser glm45  \
         --mem-fraction-static 0.9 \
         --disable-shared-experts-fusion \
@@ -29,7 +29,7 @@ tasks:
         - ai2/jupiter-cirrascale-2
         - ai2/ceres-cirrascale
     resources:
-      gpuCount: $TPS
+      gpuCount: 8
     context:
       priority: urgent
-      preemptible: false
+      preemptible: true

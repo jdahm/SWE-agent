@@ -3,22 +3,22 @@
             {
                 "name": "Qwen3-32B-search-dist-e2",
                 "gpu_count": 4,
-                "port": 28918,
-                "seed": 41,
+                "port": 24601,
+                "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-32B-sweb-all-e3",
+                "name": "Qwen3-32B-repo-2122",
                 "gpu_count": 4,
-                "port": 29162,
-                "seed": 43,
+                "port": 28703,
+                "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "testtcfix_sweb_run2",
+                "expt_name": "32b-search-e2_32b-repo-2122_run1",
                 "extra_commands": ""
             }
     }

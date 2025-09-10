@@ -35,6 +35,7 @@ import json
 import logging
 import os
 import random
+import re
 import sys
 import time
 import traceback
@@ -120,6 +121,8 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     Subtask of finding function name based on description
     """
     runs_per_instance: int = 1
+
+    substitute_prompt: str = ""
     # pydantic config
     model_config = SettingsConfigDict(extra="forbid", env_prefix="SWE_AGENT_")
 
@@ -194,6 +197,7 @@ class RunBatchConfig(BaseSettings, cli_implicit_flags=False):
     Subtask of finding function name based on description
     """
     runs_per_instance: int = 1
+    substitute_prompt: str = ""
     ### Changes
 
     # pydantic config
@@ -257,6 +261,7 @@ class RunBatch:
         progress_bar: bool = True,
         random_delay_multiplier: float = 0.3,
         ### Changes
+        substitute_prompt: str = "",
         search_agent_config: AgentConfig | None = None,
         edit_agent_config: AgentConfig | None = None,
         compress_tool_config: AgentToolConfig | None = None,
@@ -323,6 +328,7 @@ class RunBatch:
         self._connect_fns = connect_fns
         self._get_call_paths = get_call_paths
         self._reprod_module = reprod_module
+        self._substitute_prompt = substitute_prompt
         if self._reprod_module:
             print("Passing in reproduction script as an input to the run")
         ### Changes
@@ -364,6 +370,7 @@ class RunBatch:
                 progress_bar=config.progress_bar,
                 random_delay_multiplier=config.random_delay_multiplier,
                 ### Changes
+                substitute_prompt=config.substitute_prompt,
                 keep_id=config.keep_id,
                 skip_id=config.skip_id,
                 connect_fns=config.connect_fns,
@@ -388,6 +395,7 @@ class RunBatch:
                 progress_bar=config.progress_bar,
                 random_delay_multiplier=config.random_delay_multiplier,
                 ### Changes
+                substitute_prompt=config.substitute_prompt,
                 keep_id=config.keep_id,
                 skip_id=config.skip_id,
                 connect_fns=config.connect_fns, # From here down is unused for now
@@ -484,6 +492,18 @@ class RunBatch:
         # over the instances
         run_on_this = (self._skip_id[0] == "" or not any(id in instance.problem_statement.id for id in self._skip_id)) and \
                 (self._keep_id[0] == "" or any(id in instance.problem_statement.id for id in self._keep_id))
+        # ### REMOVE
+        # self._substitute_prompt = False
+        if self._substitute_prompt:
+            print(f"Substituting prompts from {self._substitute_prompt}")
+            with open(self._substitute_prompt, "r") as f:
+                synthetic_swebench_yaml = yaml.safe_load(f)
+            synthetic_inst_info = synthetic_swebench_yaml.get(instance.problem_statement.id, "")
+            if synthetic_inst_info == "":
+                run_on_this = False
+            else:
+                instance.problem_statement.text = re.findall(r"<pr_description>(.*?)</pr_description", synthetic_inst_info["prompt"], re.DOTALL)[0].strip()
+        # ### REMOVE
         try:
             ### Changes
             if run_on_this:
