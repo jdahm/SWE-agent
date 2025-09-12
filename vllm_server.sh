@@ -19,7 +19,7 @@ echo "PORT=$PORT, should be >20000, note will be served in 8000 externally"
 export MODEL_NAME=$MODEL_NAME
 export SERVING_PORT=$PORT
 
-workspace="ai2/open-coding-agent"
+workspace="ai2/open-coding-agent-dev"
 
 if [[ -n "$DO_SAMPLE" ]]; then
     export DO_SAMPLE=$DO_SAMPLE

@@ -73,7 +73,11 @@ from sweagent.utils.log import (
     register_thread_name,
     remove_file_handler,
     set_stream_handler_levels,
+    
 )
+
+from requests.exceptions import ConnectionError
+from subprocess import CalledProcessError
 
 class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
@@ -504,46 +508,57 @@ class RunBatch:
             else:
                 instance.problem_statement.text = re.findall(r"<pr_description>(.*?)</pr_description", synthetic_inst_info["prompt"], re.DOTALL)[0].strip()
         # ### REMOVE
-        try:
-            ### Changes
-            if run_on_this:
-                if self._get_call_paths:
-                    result = self._run_instance_call_path(instance)
-                elif self._connect_fns:
-                    result = self._run_instance_connect(instance)
-                elif self._reprod_module:
-                    result = self._custom_run_instance_rp(instance)
-                elif self.agent_config is None:
-                    result = self._custom_run_instance(instance)
-                else:
-                    result = self._run_instance(instance)
-            ### Changes
-        except KeyboardInterrupt:
-            raise _BreakLoop
-        except (SystemExit, ModelConfigurationError, TotalCostLimitExceededError) as e:
-            if self._raise_exceptions:
-                raise
-            self.logger.critical(f"❌ Exiting because {e.__class__.__name__} was called")
-            raise _BreakLoop
-        except Exception as e:
-            self.logger.error(traceback.format_exc())
-            self.logger.error(f"❌ Failed on {instance.problem_statement.id}: {e}")
-            self._progress_manager.on_uncaught_exception(instance.problem_statement.id, e)
-            if self._raise_exceptions:
-                raise
-        else:
-            if self._get_call_paths or not run_on_this:
-                self._progress_manager.on_instance_end(
-                    instance.problem_statement.id, exit_status=None
-                )
+        try_idx = 0
+        max_tries = 3
+        while True:
+            retrying = False
+            try:
+                ### Changes
+                if run_on_this:
+                    try_idx += 1 # Add before running so it updates even if there is an error
+                    if self._get_call_paths:
+                        result = self._run_instance_call_path(instance)
+                    elif self._connect_fns:
+                        result = self._run_instance_connect(instance)
+                    elif self._reprod_module:
+                        result = self._custom_run_instance_rp(instance)
+                    elif self.agent_config is None:
+                        result = self._custom_run_instance(instance)
+                    else:
+                        result = self._run_instance(instance)
+                ### Changes
+            except KeyboardInterrupt:
+                raise _BreakLoop
+            except (SystemExit, ModelConfigurationError, TotalCostLimitExceededError) as e:
+                if self._raise_exceptions:
+                    raise
+                self.logger.critical(f"❌ Exiting because {e.__class__.__name__} was called")
+                raise _BreakLoop
+            except (CalledProcessError, ConnectionError) as e:
+                self.logger.error(f"❌ Failed on {instance.problem_statement.id}: {e} TRY {try_idx}/{max_tries}")
+                if try_idx < max_tries:
+                    retrying = True # Signal we want to retry otherwise we do not retry and break out of the while loop
+            except Exception as e:
+                self.logger.error(traceback.format_exc())
+                self.logger.error(f"❌ Failed on {instance.problem_statement.id}: {e}")
+                self._progress_manager.on_uncaught_exception(instance.problem_statement.id, e)
+                if self._raise_exceptions:
+                    raise
             else:
-                self._progress_manager.on_instance_end(
-                    instance.problem_statement.id, exit_status=result.info.get("exit_status", "unknown_exit")
-                )        
-      
-        finally:
-            self._progress_manager.update_exit_status_table()
-            self._remove_instance_log_file_handlers(instance.problem_statement.id)
+                if self._get_call_paths or not run_on_this:
+                    self._progress_manager.on_instance_end(
+                        instance.problem_statement.id, exit_status=None
+                    )
+                else:
+                    self._progress_manager.on_instance_end(
+                        instance.problem_statement.id, exit_status=result.info.get("exit_status", "unknown_exit")
+                    )        
+        
+            finally:
+                if not retrying:
+                    self._progress_manager.update_exit_status_table()
+                    self._remove_instance_log_file_handlers(instance.problem_statement.id)
+                    break
 
     ### Changes
 
@@ -889,6 +904,15 @@ class RunBatch:
         save_predictions(self.output_dir, instance.problem_statement.id, result)
         self._chooks.on_instance_completed(result=result)
         return result
+    
+    def delete_attempt(self, instance: BatchInstance):
+        self.logger.error(f"{instance.problem_statement.id}: deleting attempt")
+        log_path = self.output_dir / instance.problem_statement.id / (instance.problem_statement.id + ".traj")
+        search_agent_path = self.output_dir / instance.problem_statement.id / "search_agent.traj"
+        edit_agent_path = self.output_dir / instance.problem_statement.id / "edit_agent.traj"
+        for pth in [log_path, search_agent_path, edit_agent_path]:
+            if pth.exists():
+                pth.unlink()
 
     def should_skip(self, instance: BatchInstance) -> bool:
         """Check if we should skip this instance"""

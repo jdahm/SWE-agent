@@ -31,5 +31,5 @@ tasks:
     resources:
       gpuCount: $TPS
     context:
-      priority: high
+      priority: urgent
       preemptible: true
