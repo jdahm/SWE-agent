@@ -6,6 +6,7 @@ import os
 import random
 import re
 from openai.types.chat.chat_completion_message import FunctionCall as Function, ChatCompletionMessage as ChatCompletionMessageToolCall
+from openai import APITimeoutError
 
 import shlex
 import threading
@@ -807,6 +808,7 @@ class LiteLLMModel(AbstractModel):
                     litellm.exceptions.AuthenticationError,
                     ContentPolicyViolationError,
                     ModelConfigurationError,
+                    APITimeoutError
                 )
             ),
             before_sleep=retry_warning,

@@ -9,7 +9,7 @@ tasks:
     command: ["/bin/sh", "-c"]
     arguments:
       [
-        "pip install \"sglang[all]>=0.5.2rc1\" && python3 -m sglang.launch_server \
+        "pip install \"sglang[all]==0.5.2rc2\" && python3 -m sglang.launch_server \
         --model-path /weka/oe-adapt-default/ethans/llm-weights/$MODEL_NAME \
         --tp-size 8 \
         --tool-call-parser glm45  \
@@ -32,4 +32,4 @@ tasks:
       gpuCount: 8
     context:
       priority: urgent
-      preemptible: true
+      preemptible: false

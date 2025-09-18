@@ -12,6 +12,7 @@ from typing import Annotated, Any, Literal, Optional
 
 import yaml
 from jinja2 import Template
+from openai import APITimeoutError
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from simple_parsing.helpers.fields import field
 from swerex.exceptions import BashIncorrectSyntaxError, CommandTimeoutError, SwerexException
@@ -1245,6 +1246,8 @@ class DefaultAgent(AbstractAgent):
                     "exit_error",
                     f"Exit due to runtime error: {e}",
                 )
+            except APITimeoutError as e:
+                raise
             except Exception as e:
                 if "must be at least 1, got" in str(e):
                     n_format_fails += 1
@@ -1508,6 +1511,8 @@ class DefaultAgent(AbstractAgent):
                     "exit_error",
                     f"Exit due to runtime error: {e}",
                 )
+            except APITimeoutError as e:
+                raise
             except Exception as e:
                 # Devstral seems to throw a different error for context window issues. So handle it like one.
                 # https://github.com/vllm-project/vllm/issues/4667

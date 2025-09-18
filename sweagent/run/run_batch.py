@@ -34,12 +34,13 @@ import getpass
 import json
 import logging
 import os
+import queue
 import random
 import re
 import sys
 import time
 import traceback
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, wait, FIRST_COMPLETED
 from contextlib import ExitStack
 from pathlib import Path
 from typing import Self, Optional
@@ -47,7 +48,7 @@ from typing import Self, Optional
 import yaml
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from openai import APIConnectionError
+from openai import APIConnectionError, APITimeoutError
 from rich.live import Live
 from swerex.deployment.hooks.status import SetStatusDeploymentHook
 
@@ -78,6 +79,7 @@ from sweagent.utils.log import (
 
 from requests.exceptions import ConnectionError
 from subprocess import CalledProcessError
+from urllib.error import HTTPError
 
 class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
@@ -463,10 +465,26 @@ class RunBatch:
 
         with Live(self._progress_manager.render_group):
             with ThreadPoolExecutor(max_workers=self._num_workers) as executor:
-                futures = [executor.submit(self.run_instance, instance) for instance in self.instances]
+                tasks_to_process = {executor.submit(self.run_instance, instance) for instance in self.instances}
+
                 try:
-                    for future in as_completed(futures):
-                        future.result()
+                    while tasks_to_process:
+                        # Wait for at least one task in our set to finish.
+                        # 'wait' returns two new sets without affecting the running tasks.
+                        completed_tasks, pending_tasks = wait(tasks_to_process, return_when=FIRST_COMPLETED)
+
+                        # 1. Process the results of the tasks that just finished.
+                        for future in completed_tasks:
+                            result = future.result()
+                            if result is not None:
+                                # If we get a new task, submit it and add the new future
+                                # to the set of pending tasks.
+                                print(f"Adding {result.problem_statement.id} to retry...")
+                                new_future = executor.submit(self.run_instance, result)
+                                pending_tasks.add(new_future)
+                        # 2. For the next loop, our set of tasks to process is now the
+                        #    set of tasks that were already pending plus any new ones we just added.
+                        tasks_to_process = pending_tasks
                 except (KeyboardInterrupt, _BreakLoop):
                     msg = (
                         "Received keyboard interrupt, waiting for running instances "
@@ -478,7 +496,7 @@ class RunBatch:
                     self._progress_manager.print_report()
 
     def run_instance(self, instance: BatchInstance) -> None:
-        self.logger.info("Running on instance %s", instance.problem_statement.id)
+        self.logger.error("Running on instance %s", instance.problem_statement.id)
         register_thread_name(instance.problem_statement.id)
         self._add_instance_log_file_handlers(instance.problem_statement.id, multi_worker=self._num_workers > 1)
         # Let's add some randomness to avoid any potential race conditions or thundering herd
@@ -508,58 +526,57 @@ class RunBatch:
             else:
                 instance.problem_statement.text = re.findall(r"<pr_description>(.*?)</pr_description", synthetic_inst_info["prompt"], re.DOTALL)[0].strip()
         # ### REMOVE
-        try_idx = 0
-        max_tries = 3
-        while True:
-            retrying = False
-            try:
-                ### Changes
-                if run_on_this:
-                    try_idx += 1 # Add before running so it updates even if there is an error
-                    if self._get_call_paths:
-                        result = self._run_instance_call_path(instance)
-                    elif self._connect_fns:
-                        result = self._run_instance_connect(instance)
-                    elif self._reprod_module:
-                        result = self._custom_run_instance_rp(instance)
-                    elif self.agent_config is None:
-                        result = self._custom_run_instance(instance)
-                    else:
-                        result = self._run_instance(instance)
-                ### Changes
-            except KeyboardInterrupt:
-                raise _BreakLoop
-            except (SystemExit, ModelConfigurationError, TotalCostLimitExceededError) as e:
-                if self._raise_exceptions:
-                    raise
-                self.logger.critical(f"❌ Exiting because {e.__class__.__name__} was called")
-                raise _BreakLoop
-            except (CalledProcessError, ConnectionError) as e:
-                self.logger.error(f"❌ Failed on {instance.problem_statement.id}: {e} TRY {try_idx}/{max_tries}")
-                if try_idx < max_tries:
-                    retrying = True # Signal we want to retry otherwise we do not retry and break out of the while loop
-            except Exception as e:
-                self.logger.error(traceback.format_exc())
-                self.logger.error(f"❌ Failed on {instance.problem_statement.id}: {e}")
-                self._progress_manager.on_uncaught_exception(instance.problem_statement.id, e)
-                if self._raise_exceptions:
-                    raise
-            else:
-                if self._get_call_paths or not run_on_this:
-                    self._progress_manager.on_instance_end(
-                        instance.problem_statement.id, exit_status=None
-                    )
+        return_instance_for_retry = False
+        try:
+            ### Changes
+            if run_on_this:
+                if self._get_call_paths:
+                    result = self._run_instance_call_path(instance)
+                elif self._connect_fns:
+                    result = self._run_instance_connect(instance)
+                elif self._reprod_module:
+                    result = self._custom_run_instance_rp(instance)
+                elif self.agent_config is None:
+                    result = self._custom_run_instance(instance)
                 else:
-                    self._progress_manager.on_instance_end(
-                        instance.problem_statement.id, exit_status=result.info.get("exit_status", "unknown_exit")
-                    )        
-        
-            finally:
-                if not retrying:
-                    self._progress_manager.update_exit_status_table()
-                    self._remove_instance_log_file_handlers(instance.problem_statement.id)
-                    break
-
+                    result = self._run_instance(instance)
+            ### Changes
+        except KeyboardInterrupt:
+            raise _BreakLoop
+        except (SystemExit, ModelConfigurationError, TotalCostLimitExceededError) as e:
+            if self._raise_exceptions:
+                raise
+            self.logger.critical(f"❌ Exiting because {e.__class__.__name__} was called")
+            raise _BreakLoop
+        except Exception as e:
+            self.logger.error(traceback.format_exc())
+            self.logger.error(f"❌ Failed on {instance.problem_statement.id}: {e}")
+            self._progress_manager.on_uncaught_exception(instance.problem_statement.id, e)
+            if self._raise_exceptions:
+                raise
+            if (isinstance(e, CalledProcessError) 
+                or isinstance(e, ConnectionError) 
+                or isinstance(e, HTTPError)
+                or isinstance (e, APITimeoutError)):
+                self.logger.error(f"Signalling to retry {instance.problem_statement.id}...")
+                return_instance_for_retry = True
+        else:
+            if self._get_call_paths or not run_on_this:
+                self._progress_manager.on_instance_end(
+                    instance.problem_statement.id, exit_status=None
+                )
+            else:
+                self._progress_manager.on_instance_end(
+                    instance.problem_statement.id, exit_status=result.info.get("exit_status", "unknown_exit")
+                )        
+    
+        finally:
+            self._progress_manager.update_exit_status_table()
+            self._remove_instance_log_file_handlers(instance.problem_statement.id)
+        if return_instance_for_retry:
+            return instance
+        else:
+            return
     ### Changes
 
     def _initialize_agent(self, instance, agent_name, agent_config):
