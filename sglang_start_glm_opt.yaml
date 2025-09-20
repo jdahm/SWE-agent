@@ -1,0 +1,70 @@
+version: v2
+budget: ai2/oe-adapt
+description: "$MODEL_NAME  $SERVING_PORT  $SEED"
+tasks:
+  - name: "vllm-job"
+    replicas: 2
+    leaderSelection: true
+    hostNetworking: true
+    propagateFailure: true
+    propagatePreemption: true
+    synchronizedStartTimeout: 15m
+    image:
+      beaker: ethans/sglang_pd
+    command: ["/bin/sh", "-c"]
+    arguments:
+      [
+        "pip install mooncake-transfer-engine --upgrade && pip install \"sglang[all]==0.5.2rc2\" && \
+        if [ \"$BEAKER_REPLICA_RANK\" = \"0\" ]; then \
+          python3 -m sglang.launch_server \
+          --model-path /weka/oe-adapt-default/ethans/llm-weights/GLM-4.5-Air \
+          --tool-call-parser glm45  \
+          --served-model-name GLM-4.5-Air \
+          --random-seed 42 \
+          --disaggregation-ib-device mlx5_0,mlx5_3,mlx5_4,mlx5_5 \
+          --disaggregation-mode prefill \
+          --host 0.0.0.0 \
+          --port 30000 \
+          --trust-remote-code \
+          --dist-init-addr ${BEAKER_LEADER_REPLICA_HOSTNAME}:30000 \
+          --nnodes 1 \
+          --node-rank \"$BEAKER_REPLICA_RANK\" \
+          --tp-size 4 \
+          --dp-size 2 \
+          --enable-dp-attention \
+          --mem-fraction-static 0.8; \
+        else \
+          python3 -m sglang.launch_server \
+          --model-path /weka/oe-adapt-default/ethans/llm-weights/GLM-4.5-Air \
+          --tool-call-parser glm45  \
+          --served-model-name GLM-4.5-Air \
+          --random-seed 42 \
+          --disaggregation-ib-device mlx5_0,mlx5_3,mlx5_4,mlx5_5 \
+          --disaggregation-mode decode \
+          --host 0.0.0.0 \
+          --port 30000 \
+          --trust-remote-code \
+          --dist-init-addr ${BEAKER_LEADER_REPLICA_HOSTNAME}:30000 \
+          --nnodes 1 \
+          --node-rank \"$BEAKER_REPLICA_RANK\" \
+          --tp-size 4 \
+          --dp-size 2 \
+          --enable-dp-attention \
+          --mem-fraction-static 0.8; \
+        fi"
+      ]
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    constraints:
+      cluster:
+        # - ai2/saturn-cirrascale
+        - ai2/jupiter-cirrascale-2
+        # - ai2/ceres-cirrascale
+    resources:
+      gpuCount: 8
+      sharedMemory: 12 GiB
+    context:
+      priority: urgent
+      preemptible: false

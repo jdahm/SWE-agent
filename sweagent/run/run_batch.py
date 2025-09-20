@@ -682,6 +682,10 @@ class RunBatch:
                 env=env,
                 output_dir=output_dir,
             )
+            # Remove .traj after search because not done
+            # saved_traj = output_dir / f"{instance.problem_statement.id}.traj"
+            # saved_traj.unlink()
+
             search_agent_save = output_dir / "search_agent.traj"
             search_agent_save.write_text(json.dumps(search_agent.get_trajectory_data(), indent=2))
             if "litellm.APIError" in search_agent.get_trajectory_data()["trajectory"][0]["response"]:
@@ -967,6 +971,11 @@ class RunBatch:
         if search_agent_path.exists() and not edit_agent_path.exists():
             self.logger.warning("Found search but no edit")
             return False
+        elif search_agent_path.exists() and edit_agent_path.exists():
+            search_json = json.loads(search_agent_path.read_text())
+            edit_json = json.loads(edit_agent_path.read_text())
+            if "exit_error" in search_json["info"]["exit_status"] or "exit_error" in edit_json["info"]["exit_status"]:
+                return False
 
         self.logger.info(f"⏭️ Skipping existing trajectory: {log_path}")
         return True
