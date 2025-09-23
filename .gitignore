@@ -16,6 +16,8 @@ Qwen2.5-72B-Instruct
 Qwen3-8B
 azure.sh
 sglang-oai_0919*
+*.jsonl
+*.json
 # -------- automatically generated files --------
 
 # Byte-compiled / optimized / DLL files

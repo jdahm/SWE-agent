@@ -31,10 +31,15 @@ sweagent run-batch custom \
 
 # python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
 
-export SWEBENCH_API_KEY=swb_YQVYrNennut2L7qZgYdrVEFYjxvGbR5hEyxBo45P0EU_68bf1bbc
+export SWEBENCH_API_KEY=swb_6cU1Z6BiRDLn7toMv76DNSvREFb0rbSm68RnOouTXjk_68d0dac3
+
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 
 echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$1/preds.json --run_id $1"
+
+sb-cli submit swe-bench_$mode test \
+    --predictions_path trajectories/debug/$1/preds.json \
+    --run_id $1
 
 sb-cli submit swe-bench_$mode test \
     --predictions_path trajectories/debug/$1/preds.json \

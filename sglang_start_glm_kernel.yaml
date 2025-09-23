@@ -9,9 +9,12 @@ tasks:
     command: ["/bin/sh", "-c"]
     arguments:
       [
-        "python3 -m sglang.compile_deep_gemm --model /weka/oe-adapt-default/ethans/llm-weights/GLM-4.5-Air-FP8 --tp 8 --trust-remote-code \ 
+        "pip install ray && SGLANG_LOG_LEVEL=DEBUG \
+        && cd /stage/sglang \
+        && cp /weka/oe-adapt-default/ethans/sglang/E=128,N=176,device_name=NVIDIA_H100_80GB_HBM3.json python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_4_0/ \
+        && python3 -m sglang.compile_deep_gemm --model /weka/oe-adapt-default/ethans/llm-weights/GLM-4.5-Air --tp 8 --trust-remote-code \
         && python3 -m sglang.launch_server \
-        --model-path /weka/oe-adapt-default/ethans/llm-weights/GLM-4.5-Air-FP8 \
+        --model-path /weka/oe-adapt-default/ethans/llm-weights/GLM-4.5-Air \
         --tp-size 8 \
         --tool-call-parser glm45  \
         --mem-fraction-static 0.9 \
@@ -33,4 +36,4 @@ tasks:
       gpuCount: 8
     context:
       priority: urgent
-      preemptible: false
+      preemptible: true

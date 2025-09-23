@@ -1,0 +1,35 @@
+version: v2
+budget: ai2/oe-adapt
+description: "$MODEL_NAME  $SERVING_PORT  $SEED"
+tasks:
+  - name: "vllm-job"
+    hostNetworking: true
+    image:
+      beaker: ethans/sglang_pd
+    command: ["/bin/sh", "-c"]
+    arguments:
+      [
+        "pip install sglang-router \
+         && python -m sglang_router.launch_router \
+          --host 0.0.0.0 \
+          --port 23333 \
+          --pd-disaggregation \
+          --prefill http://jupiter-cs-aus-114.reviz.ai2.in:23333 9001 \   
+          --decode http://jupiter-cs-aus-148.reviz.ai2.in:23333 \
+          --prefill-policy cache_aware \
+          --decode-policy round_robin \
+        "
+      ]
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    constraints:
+      cluster:
+        - ai2/jupiter-cirrascale-2
+        - ai2/ceres-cirrascale
+    resources:
+      gpuCount: 1
+    context:
+      priority: high
+      preemptible: true
