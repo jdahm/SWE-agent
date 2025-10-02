@@ -26,7 +26,7 @@ tasks:
           --port 23333 \
           --trust-remote-code \
           --tp-size 8 \
-          --mem-fraction-static 0.8; \
+          --mem-fraction-static 0.9; \
         else \
           python3 -m sglang.launch_server \
           --model-path /weka/oe-adapt-default/ethans/llm-weights/GLM-4.5-Air \
@@ -39,7 +39,7 @@ tasks:
           --port 23333 \
           --trust-remote-code \
           --tp-size 8 \
-          --mem-fraction-static 0.8; \
+          --mem-fraction-static 0.9; \
         fi"
       ]
     datasets:

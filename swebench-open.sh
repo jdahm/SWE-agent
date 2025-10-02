@@ -22,7 +22,7 @@ echo "  Override API: $API_BASE"
 echo "  Override Model: $MODEL_NAME"
 sweagent run-batch \
     --config config/250225_qwen_filemap_simple_review.yaml \
-    --num_workers 32 \
+    --num_workers 64 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test \
@@ -37,10 +37,9 @@ sweagent run-batch \
 # 8: sympy__sympy-20590,django__django-14016,pytest-dev__pytest-7373,sympy__sympy-13647,scikit-learn__scikit-learn-13496,scikit-learn__scikit-learn-15512,scikit-learn__scikit-learn-13241,django__django-13658
 # python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$RUN_ID
 
-export SWEBENCH_API_KEY=swb_l2UIeCE4hh5FbrSwXmVP2szvNAMEd-9UM11Xf32tIyA_68ba98f7
+export SWEBENCH_API_KEY=swb_6cU1Z6BiRDLn7toMv76DNSvREFb0rbSm68RnOouTXjk_68d0dac3
 echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID"
 
-export SWEBENCH_API_KEY=swb_769JDwTHMYtK1PgvqSUSdbgGJf9s_ZOrH10qPVQ34ZU_689fcb7f
 
 sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID
 sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID

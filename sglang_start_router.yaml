@@ -15,7 +15,7 @@ tasks:
           --port 23333 \
           --pd-disaggregation \
           --prefill http://jupiter-cs-aus-114.reviz.ai2.in:23333 \   
-          --decode http://jupiter-cs-aus-148.reviz.ai2.in:23333 \
+          --decode http://jupiter-cs-aus-160.reviz.ai2.in:23333 \
           --prefill-policy cache_aware \
           --decode-policy round_robin \
         "

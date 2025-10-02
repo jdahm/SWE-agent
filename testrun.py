@@ -20,7 +20,7 @@ def test_server(model_name, api_base):
             print(e)
             time.sleep(30)
 
-test_server("openai/GLM-4.5-Air", "http://jupiter-cs-aus-165.reviz.ai2.in:23333/v1")
+test_server("openai/GLM-4.5-Air", "http://jupiter-cs-aus-170.reviz.ai2.in:23333/v1")
 
 # with open("testprompt.json", "r") as f:
 #     text = f.read()

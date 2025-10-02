@@ -31,7 +31,7 @@ sweagent run-batch custom \
 
 # python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$1
 
-export SWEBENCH_API_KEY=swb_6cU1Z6BiRDLn7toMv76DNSvREFb0rbSm68RnOouTXjk_68d0dac3
+export SWEBENCH_API_KEY=swb_mwjV-IJnWjtVhYDyOh5QI5Itqsxj91Jl2hLWqYQwE38_68dd89e7
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 
