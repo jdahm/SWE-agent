@@ -55,11 +55,20 @@ litellm.suppress_debug_info = True
 _THREADS_THAT_USED_API_KEYS = []
 """Keeps track of thread orders so that we can choose the same API key for the same thread."""
 
+class CustomFormatError(Exception):
+    def __init__(self):
+        super().__init__()
+
+def is_retry_format(response, messages):
+    # print(response.choices[0].tool_calls)
+    return ("Can you help me implement" in str(messages[-1])
+            and response.choices[0].message.tool_calls is None
+            and response.usage.total_tokens > 32000)
 
 class RetryConfig(PydanticBaseModel):
     """This configuration object specifies how many times to retry a failed LM API call."""
 
-    retries: int = 20
+    retries: int = 5
     """Number of retries"""
     min_wait: float = 10
     """Minimum wait time between retries (random exponential wait)"""
@@ -648,6 +657,7 @@ class LiteLLMModel(AbstractModel):
     ) -> list[dict]:
         self._sleep()
         input_tokens: int = litellm.utils.token_counter(messages=messages, model=self.config.name)
+
         if self.model_max_input_tokens is None:
             msg = (
                 f"No max input tokens found for model {self.config.name!r}. "
@@ -672,6 +682,7 @@ class LiteLLMModel(AbstractModel):
             # print(self.tools.tools)
             # t = self.config.temperature if temperature is None else temperature
             # print("Temperature:", t)
+            # print(self.model_max_input_tokens)
             response: litellm.types.utils.ModelResponse = litellm.completion(  # type: ignore
                 model=self.config.name,
                 messages=messages,
@@ -685,6 +696,13 @@ class LiteLLMModel(AbstractModel):
                 **extra_args,
                 n=n,
             )
+            if is_retry_format(response, messages):
+                self.logger.error("Caught format error, requerying...")
+                raise CustomFormatError
+            # print(response.usage.completion_tokens)
+            # print(response.usage.prompt_tokens)
+            # print(response.usage.total_tokens)
+            # print(messages[-1])
             # content = response.choices[0].message.content
             # tool_call = response.choices[0].message.tool_calls
             # try:
@@ -719,12 +737,27 @@ class LiteLLMModel(AbstractModel):
         # NOTE: This is where LiteLLM errors are translated to sweagent exceptions that can be
         # caught later in agents.py. Any error not one of these is raised, and caught in query().
         # Retries are then applied.
+        # If context window and dont expect one, then raise the error (can check the messages to see if its Can you help me implement)
         except litellm.exceptions.ContextWindowExceededError as e:
+            # if input_tokens < 30000: # comment check can you
+            #     raise CustomContextWindowError
+            # if is_retry_context(completion_tokens=response.usage.completion_tokens,
+            #                     total_tokens=response.usage.total_tokens,
+            #                     messages=messages):
+            # self.logger.error("Custom Context Error Handling...")
+            #   raise CustomContextWindowError
             raise ContextWindowExceededError from e
         except litellm.exceptions.ContentPolicyViolationError as e:
             raise ContentPolicyViolationError from e
         except litellm.exceptions.BadRequestError as e:
             if "is longer than the model's context length" in str(e):
+                # if input_tokens < 30000:
+                #     raise CustomContextWindowError
+                # if is_retry_context(completion_tokens=response.usage.completion_tokens,
+                #                     total_tokens=response.usage.total_tokens,
+                #                     messages=messages):
+                # self.logger.error("Custom Context Error Handling...")
+                #    raise CustomContextWindowError
                 raise ContextWindowExceededError from e
             raise
         self.logger.info(f"Response: {response}")

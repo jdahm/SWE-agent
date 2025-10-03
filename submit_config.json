@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "Qwen3-32B-search-dist-e2",
-                "gpu_count": 4,
-                "port": 29599,
+                "name": "Qwen3-8B-rlvr-100325",
+                "gpu_count": 2,
+                "port": 24817,
                 "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-32B-bug-24227-threshold-800",
-                "gpu_count": 4,
-                "port": 25585,
+                "name": "Qwen3-8B-sbv2-sbev2-sweb-scalingv1-e3",
+                "gpu_count": 2,
+                "port": 24473,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "32b-search-e2-fast_32b-bug-24227-threshold-800_run1",
+                "expt_name": "8b-search-rlvr-100325_8B-sbv2-sbev2-sweb-scalingv1-e3_run1",
                 "extra_commands": ""
             }
     }

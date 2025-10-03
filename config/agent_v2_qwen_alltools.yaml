@@ -15,7 +15,7 @@ search_agent:
       </pr_description>
 
       Can you help me find and read code relevant to <pr_description>?
-      Without making any edits, your job is to locate and identify the code/bug in the issue as fast as possible.
+      Be brief and precise.
       When you are done, submit immediately.
     next_step_template: |-
       OBSERVATION:
