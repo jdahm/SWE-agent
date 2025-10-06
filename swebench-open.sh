@@ -37,7 +37,8 @@ sweagent run-batch \
 # 8: sympy__sympy-20590,django__django-14016,pytest-dev__pytest-7373,sympy__sympy-13647,scikit-learn__scikit-learn-13496,scikit-learn__scikit-learn-15512,scikit-learn__scikit-learn-13241,django__django-13658
 # python /weka/oe-adapt-default/ethans/datagen/datagen/data/create_pred.py -d trajectories/debug/$RUN_ID
 
-export SWEBENCH_API_KEY=swb_6cU1Z6BiRDLn7toMv76DNSvREFb0rbSm68RnOouTXjk_68d0dac3
+export SWEBENCH_API_KEY=swb_oqtUIpKc9k9IxVjLwe8v_PBN0kzrqLky6fX1JzgzcZg_68e2f947
+
 echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID"
 
 

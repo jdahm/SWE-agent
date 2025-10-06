@@ -937,6 +937,7 @@ class RunBatch:
 
     def should_skip(self, instance: BatchInstance) -> bool:
         """Check if we should skip this instance"""
+        # return True
         if self._redo_existing:
             return False
 
