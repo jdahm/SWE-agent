@@ -629,6 +629,7 @@ class RunBatch:
                 last_view = i
         t_trajectory = trajectory[:last_view+1] # Trajectory steps do not differentiate action/observation so slice to +1
         return t_history, t_trajectory
+        # return history, trajectory
     
     def _prepare_env(self, env: SWEEnv, patch):
         GIT_APPLY_CMDS = [

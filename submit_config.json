@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "Qwen3-32B-search-dist-e2",
+                "name": "GLM-4.5-Air",
                 "gpu_count": 4,
-                "port": 24183,
-                "seed": 22,
+                "port": 23235,
+                "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-32B-sbv2-sbev2-sweb-glmair-all-e3-fixwarmup",
+                "name": "Qwen3-32B-sbv2-sbev2-sweb-scalingv1-e3",
                 "gpu_count": 4,
-                "port": 25181,
-                "seed": 81,
+                "port": 24526,
+                "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "fix-32b-search-e2_32b-sbv2-sbev2-sweb-glmair-all-e3-fixwarmup_s22e81_run6",
+                "expt_name": "glm_32b-sbv2-sbev2-sweb-scalingv1-e3_run1",
                 "extra_commands": ""
             }
     }

@@ -35,7 +35,7 @@ search_agent:
       USE_FILEMAP: 'true'
       SUBMIT_REVIEW_MESSAGES:
         - |
-          Thank you for your work.
+          Thank you for your work. Run the submit command again to confirm.
   history_processors:
     - type: cache_control
       last_n_messages: 2
