@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "GLM-4.5-Air",
+                "name": "Devstral-Small-2505",
                 "gpu_count": 4,
-                "port": 23235,
+                "port": 23548,
                 "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Qwen3-32B-sbv2-sbev2-sweb-scalingv1-e3",
+                "name": "Mistral-Small-3.1-24B-Instruct-2503-repo-2122",
                 "gpu_count": 4,
-                "port": 24526,
+                "port": 25809,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "glm_32b-sbv2-sbev2-sweb-scalingv1-e3_run1",
+                "script_name": "swebench-custom-mistral-at.sh",
+                "expt_name": "devstral_mistral-2122_run1",
                 "extra_commands": ""
             }
     }

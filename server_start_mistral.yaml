@@ -13,7 +13,6 @@ tasks:
           vllm serve $MODEL_NAME --port $SERVING_PORT \
             --tokenizer_mode mistral \
             --config_format mistral \
-            --load_format mistral \
             --tensor-parallel-size $TPS \
             --max-model-len 128000 \
             --trust-remote-code \

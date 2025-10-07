@@ -598,7 +598,6 @@ class LiteLLMModel(AbstractModel):
             self.model_max_output_tokens = litellm.model_cost.get(self.config.name, {}).get("max_output_tokens")
 
         self.lm_provider = litellm.model_cost.get(self.config.name, {}).get("litellm_provider")
-        
 
     @property
     def instance_cost_limit(self) -> float:
@@ -696,7 +695,7 @@ class LiteLLMModel(AbstractModel):
                 **extra_args,
                 n=n,
             )
-            if is_retry_format(response, messages):
+            if is_retry_format(response, messages) and "Qwen" in self.config.name:
                 self.logger.error("Caught format error, requerying...")
                 raise CustomFormatError
             # print(response.usage.completion_tokens)

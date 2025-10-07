@@ -32,7 +32,7 @@ sweagent run-batch custom \
     --edit_agent.model.per_instance_call_limit 100 \
     --edit_agent.model.total_cost_limit 0.0
 
-export SWEBENCH_API_KEY=swb_zOQsTPqDBLOFeeTcH10H4GvrP_c44kN7zRiMqLS3UrE_68847662
+export SWEBENCH_API_KEY=swb_oqtUIpKc9k9IxVjLwe8v_PBN0kzrqLky6fX1JzgzcZg_68e2f947
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 
