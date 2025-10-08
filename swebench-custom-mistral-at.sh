@@ -14,7 +14,7 @@ echo "Edit Model name: $5"
 
 sweagent run-batch custom \
     --config config/agent_v2_mistral_alltools.yaml \
-    --num_workers 32 \
+    --num_workers 64 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test  \

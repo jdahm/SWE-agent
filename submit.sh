@@ -16,7 +16,7 @@ if [ "$#" -eq 6 ]; then
     fi
 
     if [[ "$5" == *"stral"* ]]; then
-        EDIT_GPU_COUNT=4
+        EDIT_GPU_COUNT=8
     elif [[ "$5" == *"8B"* ]]; then
         EDIT_GPU_COUNT=2
     else

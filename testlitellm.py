@@ -4,7 +4,7 @@ from litellm import completion
 from litellm import APIError
 # from vllm import LLM, SamplingParams
 
-train_file = "/weka/oe-adapt-default/ethans/datagen/datagen/data/data_expts/test_bug/data/ft_hermes_anthropic_run3_swesmith_think_filtered_qwen3_tokenizer_1_toolcall.jsonl"
+train_file = "/weka/oe-adapt-default/ethans/tmp/scaling/repo_2122_xml_notrain.jsonl"
 # USE THIS AS INPUT BECAUSE 
 with open(train_file, "r") as f:
     train_instances = [json.loads(line) for line in f.readlines()]
@@ -19,17 +19,19 @@ for end_input_idx in range(2, len(train_instances[idx]["messages"]), 2):
     expected_response = input[end_input_idx]
     # print(input[:end_input_idx])
     response = completion(
-        model="openai/Qwen3-32B-sbv2-dist-e5",  # use the actual name your vLLM model exposes
+        model="openai/Mistral-Small-3.1-24B-Instruct-2503-repo-2122",  # use the actual name your vLLM model exposes
         messages=input[:end_input_idx],
-        api_base="http://ceres-cs-aus-449.reviz.ai2.in:25697/v1",
+        api_base="http://jupiter-cs-aus-186.reviz.ai2.in:28920/v1",
         api_key="sk-no-key-needed",
+        logprobs=True,
         temperature=0.0 # fake key, but required by litellm)
     )
     print("===== EXPECTED =====")
-    print(expected_response["content"])
+    # print(expected_response["content"])
     print("===== ACTUAL =====")
-    print(response.choices[0].message.content)
+    print(response.choices[0])
     print("----------")
+    break
 
 # try:
 #     response = completion(

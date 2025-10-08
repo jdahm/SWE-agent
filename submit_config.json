@@ -3,22 +3,22 @@
             {
                 "name": "Devstral-Small-2505",
                 "gpu_count": 4,
-                "port": 23548,
+                "port": 26449,
                 "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Mistral-Small-3.1-24B-Instruct-2503-repo-2122",
-                "gpu_count": 4,
-                "port": 25809,
+                "name": "Mistral-Small-3.1-24B-Instruct-2503-repo-9600",
+                "gpu_count": 8,
+                "port": 27547,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-custom-mistral-at.sh",
-                "expt_name": "devstral_mistral-2122_run1",
+                "script_name": "swebench-custom-open-at.sh",
+                "expt_name": "devstral_mistral-repo-9600_run1",
                 "extra_commands": ""
             }
     }
