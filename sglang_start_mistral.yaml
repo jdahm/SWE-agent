@@ -16,7 +16,8 @@ tasks:
         --served-model-name $MODEL_NAME \
         --host 0.0.0.0 \
         --port $SERVING_PORT \
-        --random-seed $SEED"
+        --random-seed $SEED \
+        --context-length 128000"
       ]
     datasets:
       - mountPath: /weka/oe-adapt-default

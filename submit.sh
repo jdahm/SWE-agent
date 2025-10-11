@@ -8,7 +8,7 @@ if [ "$#" -eq 6 ]; then
     echo "Extra Params (separate by ::): $7"
 
     if [[ "$3" == *"stral"* ]]; then
-        SEARCH_GPU_COUNT=4
+        SEARCH_GPU_COUNT=8
     elif [[ "$3" == *"8B"* ]]; then
         SEARCH_GPU_COUNT=2
     else

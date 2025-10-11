@@ -45,7 +45,7 @@ else
     echo "SEED=42"
 fi
 
-if [[ "$MODEL_NAME" == *"stral"* ]]; then
+if [[ "$MODEL_NAME" == *"Mistral"* ]]; then
     echo "sglang_start_mistral.yaml"
     cat /weka/oe-adapt-default/ethans/SWE-agent/sglang_start_mistral.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -
 elif [[ "$MODEL_NAME" == *"Devstral"* ]]; then

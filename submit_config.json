@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "Devstral-Small-2505",
+                "name": "Qwen3-32B-vanillaprompt-glm-searchall-e3",
                 "gpu_count": 4,
-                "port": 26449,
+                "port": 25798,
                 "seed": 42,
                 "sample": "false"
             },
         "edit_agent":
             {
-                "name": "Mistral-Small-3.1-24B-Instruct-2503-repo-9600",
-                "gpu_count": 8,
-                "port": 27547,
+                "name": "Qwen3-32B-sbv2-sbev2-sweb-scalingv1-e3",
+                "gpu_count": 4,
+                "port": 27951,
                 "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "devstral_mistral-repo-9600_run1",
+                "expt_name": "32b-vanillaprompt-glm-searchall-e3_32b-sbv2-sbev2-sweb-scalingv1-e3_run1",
                 "extra_commands": ""
             }
     }

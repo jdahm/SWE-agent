@@ -618,14 +618,17 @@ class RunBatch:
                         step['content'] = content
                         step['thought'] = content
             # Track latest view
-            if step['role'] == 'assistant' and 'str_replace_editor view' in step['action']:
+            # if step['role'] == 'assistant' and 'str_replace_editor view' in step['action']:
+            #     last_view = i
+            if step['role'] == 'assistant' and step['action'] != "" and not step['action'].startswith("submit"):
                 last_view = i
         # Return up to and including last view for clean transition, and then its output observation, so slice to +2
         t_history = history[:last_view+2]
 
         last_view = 0
         for i, step in enumerate(trajectory):
-            if 'str_replace_editor view' in step['action']:
+            # if 'str_replace_editor view' in step['action']:
+            if step['action'] != "" and not step['action'].startswith("submit"):
                 last_view = i
         t_trajectory = trajectory[:last_view+1] # Trajectory steps do not differentiate action/observation so slice to +1
         return t_history, t_trajectory
@@ -713,6 +716,10 @@ class RunBatch:
                 tools["overthink"] = overthink_tool
             # print(tools)
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
+            search_patch = search_result.info.get("submission")
+            if search_patch:
+                search_agent.logger.error("Search patch contained an edit")
+                instance.problem_statement.extra_fields["patch"] = search_patch
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,

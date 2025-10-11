@@ -32,4 +32,4 @@ tasks:
       gpuCount: 8
     context:
       priority: urgent
-      preemptible: true
+      preemptible: false
