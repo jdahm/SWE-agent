@@ -1,9 +1,9 @@
     {
         "search_agent": 
             {
-                "name": "Qwen3-32B-vanillaprompt-glm-searchall-e3",
+                "name": "Qwen3-32B-vanillaprompt-glm-search15-e3",
                 "gpu_count": 4,
-                "port": 25798,
+                "port": 24251,
                 "seed": 42,
                 "sample": "false"
             },
@@ -11,14 +11,14 @@
             {
                 "name": "Qwen3-32B-sbv2-sbev2-sweb-scalingv1-e3",
                 "gpu_count": 4,
-                "port": 27951,
-                "seed": 42,
+                "port": 23649,
+                "seed": 31,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "32b-vanillaprompt-glm-searchall-e3_32b-sbv2-sbev2-sweb-scalingv1-e3_run1",
+                "expt_name": "32b-vanillaprompt-glm-search15-e3_32b-sbv2-sbev2-sweb-scalingv1-e3_run2",
                 "extra_commands": ""
             }
     }

@@ -1600,13 +1600,13 @@ class DefaultAgent(AbstractAgent):
             patch_list = [patch]
         else:
             patch_list = patch
-        for patch in patch_list:
+        for patch_idx, cur_patch in enumerate(patch_list):
             GIT_APPLY_CMDS = [
                 "git apply --verbose",
                 "git apply --verbose --reject",
                 "patch --batch --fuzz=5 -p1 -i",
             ]
-            env.write_file("temp.diff", content=patch)
+            env.write_file("temp.diff", content=cur_patch)
             for i, cmd in enumerate(GIT_APPLY_CMDS):
                 try:
                     env.communicate(f"{cmd} temp.diff", check="raise_no_close")
@@ -1617,8 +1617,10 @@ class DefaultAgent(AbstractAgent):
                     else:
                         self.logger.log(level=logging.ERROR, msg=f"Failed to apply patch: {i+1}/{len(GIT_APPLY_CMDS)}")
             env.communicate("rm temp.diff")
-            env.communicate('git config user.name "Ethan" && git config user.email "ethan@email.com"')
-            env.communicate('git add -A && git commit -m "apply patch"')
+            if patch_idx == 0:
+                # Remove the first patch for a bug that we are applying, next patches are edits in the search
+                env.communicate('git config user.name "Ethan" && git config user.email "ethan@email.com"')
+                env.communicate('git add -A && git commit -m "apply patch"')
 
     def run(
         self,
@@ -1650,6 +1652,7 @@ class DefaultAgent(AbstractAgent):
         if problem_statement.get_extra_fields().get("patch", ""):
             self._prepare_env(self._env, problem_statement.get_extra_fields().get("patch"))
         elif metadata is not None and metadata.get("patch", ""):
+            self.logger.error
             self._prepare_env(self._env, metadata.get("patch"))
         while not step_output.done:
             step_output = self.step(tools=tools)
