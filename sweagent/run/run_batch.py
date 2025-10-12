@@ -719,7 +719,13 @@ class RunBatch:
             search_patch = search_result.info.get("submission")
             if search_patch:
                 search_agent.logger.error("Search patch contained an edit")
-                instance.problem_statement.extra_fields["patch"] = search_patch
+                if not instance.problem_statement.extra_fields.get("patch", ""):
+                    instance.problem_statement.extra_fields["patch"] = search_patch
+                else:
+                    patch_list = []
+                    patch_list.append(instance.problem_statement.extra_fields["patch"])
+                    patch_list.append(search_patch)
+                    instance.problem_statement.extra_fields["patch"] = patch_list
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,

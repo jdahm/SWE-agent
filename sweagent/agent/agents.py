@@ -1596,24 +1596,29 @@ class DefaultAgent(AbstractAgent):
         return step_output
 
     def _prepare_env(self, env: SWEEnv, patch):
-        GIT_APPLY_CMDS = [
-            "git apply --verbose",
-            "git apply --verbose --reject",
-            "patch --batch --fuzz=5 -p1 -i",
-        ]
-        env.write_file("temp.diff", content=patch)
-        for i, cmd in enumerate(GIT_APPLY_CMDS):
-            try:
-                env.communicate(f"{cmd} temp.diff", check="raise_no_close")
-                break
-            except Exception as e:
-                if i == len(GIT_APPLY_CMDS) - 1:
-                    raise
-                else:
-                    self.logger.log(level=logging.ERROR, msg=f"Failed to apply patch: {i+1}/{len(GIT_APPLY_CMDS)}")
-        env.communicate("rm temp.diff")
-        env.communicate('git config user.name "Ethan" && git config user.email "ethan@email.com"')
-        env.communicate('git add -A && git commit -m "apply patch"')
+        if not isinstance(patch, list):
+            patch_list = [patch]
+        else:
+            patch_list = patch
+        for patch in patch_list:
+            GIT_APPLY_CMDS = [
+                "git apply --verbose",
+                "git apply --verbose --reject",
+                "patch --batch --fuzz=5 -p1 -i",
+            ]
+            env.write_file("temp.diff", content=patch)
+            for i, cmd in enumerate(GIT_APPLY_CMDS):
+                try:
+                    env.communicate(f"{cmd} temp.diff", check="raise_no_close")
+                    break
+                except Exception as e:
+                    if i == len(GIT_APPLY_CMDS) - 1:
+                        raise
+                    else:
+                        self.logger.log(level=logging.ERROR, msg=f"Failed to apply patch: {i+1}/{len(GIT_APPLY_CMDS)}")
+            env.communicate("rm temp.diff")
+            env.communicate('git config user.name "Ethan" && git config user.email "ethan@email.com"')
+            env.communicate('git add -A && git commit -m "apply patch"')
 
     def run(
         self,
@@ -1641,10 +1646,10 @@ class DefaultAgent(AbstractAgent):
         # Run action/observation loop
         self._chook.on_run_start()
         step_output = StepOutput()
-        # print(tools)
-        if problem_statement.get_extra_fields().get("patch", "").strip() != "":
+
+        if problem_statement.get_extra_fields().get("patch", ""):
             self._prepare_env(self._env, problem_statement.get_extra_fields().get("patch"))
-        elif metadata is not None and metadata.get("patch", "").strip() != "":
+        elif metadata is not None and metadata.get("patch", ""):
             self._prepare_env(self._env, metadata.get("patch"))
         while not step_output.done:
             step_output = self.step(tools=tools)
