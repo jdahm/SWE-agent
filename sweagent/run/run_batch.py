@@ -633,6 +633,42 @@ class RunBatch:
         t_trajectory = trajectory[:last_view+1] # Trajectory steps do not differentiate action/observation so slice to +1
         return t_history, t_trajectory
         # return history, trajectory
+
+    def _old_process_search(self, history, trajectory):
+        last_view = 0
+        history = copy.deepcopy(history)
+        for i, step in enumerate(history):
+            # Add thinking tokens
+            if step['role'] == 'assistant': # and '<think>' in step['content']:
+                if hasattr(self, "search_agent_config"):
+                    if "Qwen3" not in self.search_agent_config.model.name and "Qwen3" in self.edit_agent_config.model.name:
+                        # Add in <think> tokens if Qwen3 is the editor but not the searcher
+                        # content = step['content'].strip()
+                        # content = "\n".join(["<think>", content, "</think>"])
+                        # step['content'] = content
+                        # step['thought'] = content
+                        pass
+                    elif "Qwen3" in self.search_agent_config.model.name and "Qwen3" not in self.edit_agent_config.model.name:
+                        # Remove <think> tokens if Qwen3 is the searcher but not editor
+                        content = step['content'].strip()
+                        if content.startswith("<think>\n"):
+                            content = content[len("<think>\n"):]
+                        if content.endswith("\n</think>"):
+                            content = content[:-len("\n</think>"):]
+                        step['content'] = content
+                        step['thought'] = content
+            # Track latest view
+            if step['role'] == 'assistant' and 'str_replace_editor view' in step['action']:
+                last_view = i
+        # Return up to and including last view for clean transition, and then its output observation, so slice to +2
+        t_history = history[:last_view+2]
+
+        last_view = 0
+        for i, step in enumerate(trajectory):
+            if 'str_replace_editor view' in step['action']:
+                last_view = i
+        t_trajectory = trajectory[:last_view+1] # Trajectory steps do not differentiate action/observation so slice to +1
+        return t_history, t_trajectory
     
     def _prepare_env(self, env: SWEEnv, patch):
         GIT_APPLY_CMDS = [
@@ -695,7 +731,9 @@ class RunBatch:
             if "litellm.APIError" in search_agent.get_trajectory_data()["trajectory"][0]["response"]:
                 raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
 
-            search_results = self._process_search(search_result.agent_history, search_result.trajectory)
+            # search_results = self._process_search(search_result.agent_history, search_result.trajectory)
+            search_results = self._old_process_search(search_result.agent_history, search_result.trajectory)
+
             # Manually set step count of next agent progress counter
 
             ## Edit agent
@@ -716,16 +754,16 @@ class RunBatch:
                 tools["overthink"] = overthink_tool
             # print(tools)
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
-            search_patch = search_result.info.get("submission")
-            if search_patch:
-                search_agent.logger.error("Search patch contained an edit")
-                if not instance.problem_statement.extra_fields.get("patch", ""):
-                    instance.problem_statement.extra_fields["patch"] = search_patch
-                else:
-                    patch_list = []
-                    patch_list.append(instance.problem_statement.extra_fields["patch"])
-                    patch_list.append(search_patch)
-                    instance.problem_statement.extra_fields["patch"] = patch_list
+            # search_patch = search_result.info.get("submission")
+            # if search_patch:
+            #     search_agent.logger.error("Search patch contained an edit")
+            #     if not instance.problem_statement.extra_fields.get("patch", ""):
+            #         instance.problem_statement.extra_fields["patch"] = search_patch
+            #     else:
+            #         patch_list = []
+            #         patch_list.append(instance.problem_statement.extra_fields["patch"])
+            #         patch_list.append(search_patch)
+            #         instance.problem_statement.extra_fields["patch"] = patch_list
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
