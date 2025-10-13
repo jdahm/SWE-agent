@@ -129,6 +129,10 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     runs_per_instance: int = 1
 
     substitute_prompt: str = ""
+
+    search_patch: bool = False
+
+    process_search: str = "old"
     # pydantic config
     model_config = SettingsConfigDict(extra="forbid", env_prefix="SWE_AGENT_")
 
@@ -278,7 +282,9 @@ class RunBatch:
         runs_per_instance: int = 1,
         connect_fns: bool = False,
         get_call_paths: bool = False,
-        reprod_module: bool = False
+        reprod_module: bool = False,
+        search_patch: bool = False,
+        process_search: str = "old"
         ### Changes
     ):
         """Note: When initializing this class, make sure to add the hooks that are required by your actions.
@@ -337,6 +343,8 @@ class RunBatch:
         self._substitute_prompt = substitute_prompt
         if self._reprod_module:
             print("Passing in reproduction script as an input to the run")
+        self._search_patch = search_patch
+        self._process_search = process_search
         ### Changes
 
     @property
@@ -408,6 +416,8 @@ class RunBatch:
                 get_call_paths=config.get_call_paths,
                 reprod_module=config.reprod_module,
                 runs_per_instance=config.runs_per_instance,
+                search_patch=config.search_patch,
+                process_search=config.process_search
                 ### Changes
             )
         ### Changes
@@ -731,8 +741,14 @@ class RunBatch:
             if "litellm.APIError" in search_agent.get_trajectory_data()["trajectory"][0]["response"]:
                 raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
 
-            # search_results = self._process_search(search_result.agent_history, search_result.trajectory)
-            search_results = self._old_process_search(search_result.agent_history, search_result.trajectory)
+            if self._process_search == "new":
+                print("new process search")
+                search_results = self._process_search(search_result.agent_history, search_result.trajectory)
+            elif self._process_search == "old":
+                print("old process search")
+                search_results = self._old_process_search(search_result.agent_history, search_result.trajectory)
+            else:
+                raise RuntimeError()
 
             # Manually set step count of next agent progress counter
 
@@ -754,9 +770,10 @@ class RunBatch:
                 tools["overthink"] = overthink_tool
             # print(tools)
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
-            # search_patch = search_result.info.get("submission")
-            # if search_patch:
-            #     instance.problem_statement.extra_fields["uncommit_patches"] = [search_patch]
+            if self._search_patch:
+                search_patch = search_result.info.get("submission")
+                if search_patch:
+                    instance.problem_statement.extra_fields["uncommit_patches"] = [search_patch]
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,
