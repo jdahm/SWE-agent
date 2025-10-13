@@ -756,14 +756,7 @@ class RunBatch:
             edit_agent.model.stats += search_agent.model.stats # Approximation because we truncate the search trajectory
             # search_patch = search_result.info.get("submission")
             # if search_patch:
-            #     search_agent.logger.error("Search patch contained an edit")
-            #     if not instance.problem_statement.extra_fields.get("patch", ""):
-            #         instance.problem_statement.extra_fields["patch"] = search_patch
-            #     else:
-            #         patch_list = []
-            #         patch_list.append(instance.problem_statement.extra_fields["patch"])
-            #         patch_list.append(search_patch)
-            #         instance.problem_statement.extra_fields["patch"] = patch_list
+            #     instance.problem_statement.extra_fields["uncommit_patches"] = [search_patch]
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,
                 env=env,

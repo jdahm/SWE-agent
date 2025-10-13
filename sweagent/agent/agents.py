@@ -1595,12 +1595,18 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_step_done(step=step_output, info=self.info)
         return step_output
 
-    def _prepare_env(self, env: SWEEnv, patch):
-        if not isinstance(patch, list):
-            patch_list = [patch]
-        else:
-            patch_list = patch
-        for patch_idx, cur_patch in enumerate(patch_list):
+    def _prepare_env(self, env: SWEEnv, patch, uncommit_patches=[]):
+        # if not isinstance(patch, list):
+        #     patch_list = [patch]
+        # else:
+        #     patch_list = patch
+        patch_list = []
+        if patch:
+            patch_list.append({"patch": patch, "commit": True})
+        for uc_patch in uncommit_patches:
+            patch_list.append({"patch": uc_patch, "commit": False})
+        for patch_idx, cur_patch_dict in enumerate(patch_list):
+            cur_patch = cur_patch_dict["patch"]
             GIT_APPLY_CMDS = [
                 "git apply --verbose",
                 "git apply --verbose --reject",
@@ -1617,7 +1623,7 @@ class DefaultAgent(AbstractAgent):
                     else:
                         self.logger.log(level=logging.ERROR, msg=f"Failed to apply patch: {i+1}/{len(GIT_APPLY_CMDS)}")
             env.communicate("rm temp.diff")
-            if patch_idx == 0:
+            if cur_patch_dict["commit"]: # TODO: do not commit if its swebench and not my own run
                 # Remove the first patch for a bug that we are applying, next patches are edits in the search
                 env.communicate('git config user.name "Ethan" && git config user.email "ethan@email.com"')
                 env.communicate('git add -A && git commit -m "apply patch"')
@@ -1650,7 +1656,8 @@ class DefaultAgent(AbstractAgent):
         step_output = StepOutput()
 
         if problem_statement.get_extra_fields().get("patch", ""):
-            self._prepare_env(self._env, problem_statement.get_extra_fields().get("patch"))
+            uncommit_patches = problem_statement.get_extra_fields().get("uncommit_patches", [])
+            self._prepare_env(self._env, problem_statement.get_extra_fields().get("patch"), uncommit_patches=uncommit_patches)
         elif metadata is not None and metadata.get("patch", ""):
             self.logger.error
             self._prepare_env(self._env, metadata.get("patch"))
