@@ -11,11 +11,11 @@ if [[ -n "$2" ]]; then
         --instances.subset lite \
         --instances.split test  \
         --instances.shuffle=False \
-        --output_dir="trajectories/ethans/$1" \
+        --output_dir="trajectories/debug/$1" \
         --get_call_paths False \
         --agent.model.api_key $ANTHROPIC_API_KEY:::$ANTHROPIC_API_KEY1:::$ANTHROPIC_API_KEY2:::$ANTHROPIC_API_KEY3:::$ANTHROPIC_API_KEY4 \
         --agent.model.name $2
-        # --output_dir="/weka/oe-adapt-default/ethans/swe-agent/call_paths/"
+        # --output_dir="/weka/oe-adapt-default/debug/swe-agent/call_paths/"
 else
     sweagent run-batch \
         --config config/250225_anthropic_filemap_simple_review.yaml \
@@ -24,18 +24,18 @@ else
         --instances.subset lite \
         --instances.split test  \
         --instances.shuffle=False \
-        --output_dir="trajectories/ethans/$1" \
+        --output_dir="trajectories/debug/$1" \
         --get_call_paths False \
         --agent.model.api_key $ANTHROPIC_API_KEY:::$ANTHROPIC_API_KEY1:::$ANTHROPIC_API_KEY2:::$ANTHROPIC_API_KEY3:::$ANTHROPIC_API_KEY4
 fi
 
 sb-cli submit swe-bench_lite test \
-    --predictions_path trajectories/ethans/$1/preds.json \
+    --predictions_path trajectories/debug/$1/preds.json \
     --run_id $1
 
 sb-cli submit swe-bench_lite test \
-    --predictions_path trajectories/ethans/$1/preds.json \
+    --predictions_path trajectories/debug/$1/preds.json \
     --run_id $1
 
-cd analysis && bash traj_runner.sh ../trajectories/ethans/$1
+cd analysis && bash traj_runner.sh ../trajectories/debug/$1
 cd ..

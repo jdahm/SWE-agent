@@ -21,7 +21,7 @@ MODEL_NAME=${2:-}
 echo "  Override API: $API_BASE"
 echo "  Override Model: $MODEL_NAME"
 sweagent run-batch \
-    --config config/swesmith.yaml \
+    --config config/swesmith_hermes.yaml \
     --num_workers 64 \
     --instances.type swe_bench \
     --instances.subset $mode \

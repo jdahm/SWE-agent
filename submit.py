@@ -1,4 +1,5 @@
 import argparse
+import copy
 import json
 import re
 import subprocess
@@ -23,7 +24,8 @@ def test_server(model_name, api_base):
             )
             print("Verified!")
             break
-        except APIError as e:
+        except Exception as e:
+            print(e)
             time.sleep(30)
 
 def parse_experiment_id(text):
@@ -68,36 +70,74 @@ def main():
     args = get_args()
     with open(args.config, "r") as f:
         config = json.load(f)
-    ids = {}
-    print("Creating experiments...")
-    for module_name, expt_config in config.items():
-        if module_name != "metadata":
-            ids[module_name] = {"id": create_experiment(expt_config), "ready": False}
-    print("Waiting for servers...")
-    while not all([item["ready"] for item in ids.values()]):
-        print("\tSleeping for 30s...")
-        time.sleep(30)
+    if not config["metadata"].get("all", False):
+        ids = {}
+        print("Creating experiments...")
+        for module_name, expt_config in config.items():
+            if module_name != "metadata":
+                ids[module_name] = {"id": create_experiment(expt_config), "ready": False}
+        print("Waiting for servers...")
+        while not all([item["ready"] for item in ids.values()]):
+            print("\tSleeping for 30s...")
+            time.sleep(30)
+            for module_name in ids:
+                if not ids[module_name]["ready"]:
+                    if check_is_running(ids[module_name]["id"]):
+                        print(module_name, "is ready...")
+                        ids[module_name]["ready"] = True
+                        ids[module_name]["hostname"] = get_hostname(ids[module_name]["id"])
+        command = f"bash {config['metadata']['script_name']} {config['metadata']['expt_name']}"
         for module_name in ids:
-            if not ids[module_name]["ready"]:
-                if check_is_running(ids[module_name]["id"]):
-                    print(module_name, "is ready...")
-                    ids[module_name]["ready"] = True
-                    ids[module_name]["hostname"] = get_hostname(ids[module_name]["id"])
-    command = f"bash {config['metadata']['script_name']} {config['metadata']['expt_name']}"
-    for module_name in ids:
-        command += " " + " ".join(get_command(module_name, config, ids))
-    if config['metadata']['extra_commands']:
-        command += " " + " ".join(split_extra_commands(config['metadata']['extra_commands']))
-    print(f"{config['metadata']['expt_name']}.sh:", command)
+            command += " " + " ".join(get_command(module_name, config, ids))
+        if config['metadata']['extra_commands']:
+            command += " " + " ".join(split_extra_commands(config['metadata']['extra_commands']))
+        print(f"{config['metadata']['expt_name']}.sh:", command)
 
-    # Verify things are up and running
-    time.sleep(120) # Wait for servers to be setup
-    print("Running test queries...")
-    for module_name in ids:
-        print(module_name + ":")
-        test_server(get_command(module_name, config, ids)[1], get_command(module_name, config, ids)[0])
-    with open(f"submit_cmds/{config['metadata']['expt_name']}.sh", "w") as f:
-        f.write(command)
-    
+        # Verify things are up and running
+        time.sleep(120) # Wait for servers to be setup
+        print("Running test queries...")
+        for module_name in ids:
+            print(module_name + ":")
+            test_server(get_command(module_name, config, ids)[1], get_command(module_name, config, ids)[0])
+        with open(f"submit_cmds/{config['metadata']['expt_name']}.sh", "w") as f:
+            f.write(command)
+    else:
+        config['metadata']['expt_name'] = f"{config['search_agent']['name'][6:].lower()}_{config['edit_agent']['name'][6:].lower()}"
+        edit_agent_config = config.pop("edit_agent")
+        ids = {}
+        for i, seed in enumerate([42, 31, 27]):
+            cur_config = copy.deepcopy(edit_agent_config)
+            cur_config["port"] = edit_agent_config["port"] + i
+            cur_config["seed"] = seed
+            config[f"edit_agent_{i+1}"] = cur_config
+        print("Creating experiments...")
+        for module_name, expt_config in config.items():
+            if module_name != "metadata":
+                ids[module_name] = {"id": create_experiment(expt_config), "ready": False}
+        print("Waiting for servers...")
+        while not all([item["ready"] for item in ids.values()]):
+            print("\tSleeping for 30s...")
+            time.sleep(30)
+            for module_name in ids:
+                if not ids[module_name]["ready"]:
+                    if check_is_running(ids[module_name]["id"]):
+                        print(module_name, "is ready...")
+                        ids[module_name]["ready"] = True
+                        ids[module_name]["hostname"] = get_hostname(ids[module_name]["id"])
+        search_commands = get_command("search_agent", config, ids)
+        test_server(search_commands[1], search_commands[0])
+        search_command = " ".join(search_commands)
+        ids.pop("search_agent")
+        print("===== COMMANDS =====")
+        for module_name in ids:
+            command = f"bash {config['metadata']['script_name']} {config['metadata']['expt_name']}_run{module_name[-1]}"
+            command += " " + search_command + " " + " ".join(get_command(module_name, config, ids))
+            print("-----")
+            print(command)
+        print("===== VERIFICATION =====")
+        for module_name in ids:
+            print(module_name + ":")
+            test_server(get_command(module_name, config, ids)[1], get_command(module_name, config, ids)[0])
+
 if __name__ == "__main__":
     main()

@@ -1,0 +1,29 @@
+version: v2
+description: Test sweagent-test image PLUS mirror... SUCCESS! Referenced in https://github.com/allenai/reconfig/issues/6294
+tasks:
+  - name: swe-with-mirror
+    image:
+      beaker: carolinew/base-podman-plus-entrypoint
+    command: [/usr/local/bin/entrypoint.sh, cd /weka/oe-adapt-default/ethans/SWE-agent/ && conda activate /weka/oe-adapt-default/ethans/pyenv/miniconda3-3.9-24.1.2-0/envs/sweagent && bash /weka/oe-adapt-default/ethans/SWE-agent/swebench-anthropic.sh]
+    envVars:
+      - name: BEAKER_ALLOW_SUBCONTAINERS
+        value: "1"
+      - name: ANTHROPIC_API_KEY
+        secret: ethans_ANTHROPIC_API_KEY
+      - name: MIRROR_URL
+        value: jupiter-cs-aus-123.reviz.ai2.in:5000
+    result:
+      path: ""
+    context:
+      priority: high
+      preemptible: true
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    constraints:
+      cluster:
+        # - ai2/saturn-cirrascale
+        - ai2/jupiter-cirrascale-2
+        - ai2/ceres-cirrascale
+        - ai2/neptune-cirrascale

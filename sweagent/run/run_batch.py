@@ -78,8 +78,10 @@ from sweagent.utils.log import (
 )
 
 from requests.exceptions import ConnectionError
+from aiohttp.client_exceptions import ClientConnectorError
 from subprocess import CalledProcessError
 from urllib.error import HTTPError
+from asyncio import TimeoutError
 
 class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
     instances: BatchInstanceSourceConfig = Field(description="Instances to run.")
@@ -132,7 +134,7 @@ class CustomRunBatchConfig(BaseSettings, cli_implicit_flags=False):
 
     search_patch: bool = False
 
-    process_search: str = "old"
+    process_search_mode: str = "old"
     # pydantic config
     model_config = SettingsConfigDict(extra="forbid", env_prefix="SWE_AGENT_")
 
@@ -284,7 +286,7 @@ class RunBatch:
         get_call_paths: bool = False,
         reprod_module: bool = False,
         search_patch: bool = False,
-        process_search: str = "old"
+        process_search_mode: str = "old"
         ### Changes
     ):
         """Note: When initializing this class, make sure to add the hooks that are required by your actions.
@@ -344,7 +346,7 @@ class RunBatch:
         if self._reprod_module:
             print("Passing in reproduction script as an input to the run")
         self._search_patch = search_patch
-        self._process_search = process_search
+        self._process_search_mode = process_search_mode
         ### Changes
 
     @property
@@ -417,7 +419,7 @@ class RunBatch:
                 reprod_module=config.reprod_module,
                 runs_per_instance=config.runs_per_instance,
                 search_patch=config.search_patch,
-                process_search=config.process_search
+                process_search_mode=config.process_search_mode
                 ### Changes
             )
         ### Changes
@@ -567,7 +569,9 @@ class RunBatch:
             if (isinstance(e, CalledProcessError) 
                 or isinstance(e, ConnectionError) 
                 or isinstance(e, HTTPError)
-                or isinstance (e, APITimeoutError)):
+                or isinstance(e, APITimeoutError)
+                or isinstance(e, ClientConnectorError)
+                or isinstance (e, TimeoutError)):
                 self.logger.error(f"Signalling to retry {instance.problem_statement.id}...")
                 return_instance_for_retry = True
         else:
@@ -741,10 +745,10 @@ class RunBatch:
             if "litellm.APIError" in search_agent.get_trajectory_data()["trajectory"][0]["response"]:
                 raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
 
-            if self._process_search == "new":
+            if self._process_search_mode == "new":
                 print("new process search")
                 search_results = self._process_search(search_result.agent_history, search_result.trajectory)
-            elif self._process_search == "old":
+            elif self._process_search_mode == "old":
                 print("old process search")
                 search_results = self._old_process_search(search_result.agent_history, search_result.trajectory)
             else:
@@ -773,6 +777,7 @@ class RunBatch:
             if self._search_patch:
                 search_patch = search_result.info.get("submission")
                 if search_patch:
+                    search_agent.logger.error("Search patch contained an edit")
                     instance.problem_statement.extra_fields["uncommit_patches"] = [search_patch]
             result = edit_agent.run(
                 problem_statement=instance.problem_statement,

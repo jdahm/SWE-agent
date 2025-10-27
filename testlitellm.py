@@ -19,9 +19,9 @@ for end_input_idx in range(2, len(train_instances[idx]["messages"]), 2):
     expected_response = input[end_input_idx]
     # print(input[:end_input_idx])
     response = completion(
-        model="openai/Mistral-Small-3.1-24B-Instruct-2503-repo-2122",  # use the actual name your vLLM model exposes
+        model="anthropic/glm-4.6",  # use the actual name your vLLM model exposes
         messages=input[:end_input_idx],
-        api_base="http://jupiter-cs-aus-186.reviz.ai2.in:28920/v1",
+        api_base="http://98.81.123.66:8080",
         api_key="sk-no-key-needed",
         logprobs=True,
         temperature=0.0 # fake key, but required by litellm)

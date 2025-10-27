@@ -676,12 +676,11 @@ class LiteLLMModel(AbstractModel):
         completion_kwargs = self.config.completion_kwargs
         if self.lm_provider == "anthropic":
             completion_kwargs["max_tokens"] = self.model_max_output_tokens
+        # if "glm-4" in self.config.name:
+        #     extra_args["thinking"] = {"type": "enabled"}
         try:
-            # print(temperature)
             # print(self.tools.tools)
-            # t = self.config.temperature if temperature is None else temperature
-            # print("Temperature:", t)
-            # print(self.model_max_input_tokens)
+            # print(messages)
             response: litellm.types.utils.ModelResponse = litellm.completion(  # type: ignore
                 model=self.config.name,
                 messages=messages,
@@ -690,11 +689,22 @@ class LiteLLMModel(AbstractModel):
                 api_version=self.config.api_version,
                 api_key=self.config.choose_api_key(),
                 fallbacks=self.config.fallbacks,
-                # extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+                # allowed_openai_params=['thinking'],
+                # extra_headers={"thinking": {"type": "enabled"}},
+                # reasoning_effort="low",
+                # drop_params=True,
+                # tools=self.tools.tools,
+                # api_base=self.config.api_base,
                 **completion_kwargs,
                 **extra_args,
                 n=n,
             )
+            if "glm-4" in self.config.name and hasattr(response.choices[0].message, "reasoning_content"):
+                new_thinking = response.choices[0].message.reasoning_content
+                response.choices[0].message.content = f"<think>{new_thinking}</think>"
+
+            # print(response)
+            # time.sleep(20)
             if is_retry_format(response, messages) and "Qwen" in self.config.name:
                 self.logger.error("Caught format error, requerying...")
                 raise CustomFormatError
@@ -737,7 +747,7 @@ class LiteLLMModel(AbstractModel):
         # caught later in agents.py. Any error not one of these is raised, and caught in query().
         # Retries are then applied.
         # If context window and dont expect one, then raise the error (can check the messages to see if its Can you help me implement)
-        except litellm.exceptions.ContextWindowExceededError as e:
+        except (litellm.exceptions.ContextWindowExceededError, litellm.exceptions.RateLimitError) as e:
             # if input_tokens < 30000: # comment check can you
             #     raise CustomContextWindowError
             # if is_retry_context(completion_tokens=response.usage.completion_tokens,

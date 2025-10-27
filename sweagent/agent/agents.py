@@ -31,6 +31,7 @@ from sweagent.agent.models import (
     InstanceStats,
     ModelConfig,
     get_model,
+    CustomFormatError
 )
 from sweagent.agent.problem_statement import ProblemStatement, ProblemStatementConfig
 from sweagent.agent.reviewer import (
@@ -1111,6 +1112,9 @@ class DefaultAgent(AbstractAgent):
                 step.thought = step.output
             # Attach the step object to the exception
             e.step = step  # type: ignore
+            if isinstance(e, CustomFormatError):
+                self.logger.error("Reached maximum CustomFormatErrors so exiting with context exception...")
+                raise ContextWindowExceededError # Handle CustomFormatError that propagates up as a contex tindow error
             raise
 
     def forward_with_handling(self, history: list[dict[str, str],]) -> StepOutput:
@@ -1655,11 +1659,11 @@ class DefaultAgent(AbstractAgent):
         self._chook.on_run_start()
         step_output = StepOutput()
 
-        if problem_statement.get_extra_fields().get("patch", ""):
+        if problem_statement.get_extra_fields().get("patch", "") or problem_statement.get_extra_fields().get("uncommit_patches", ""):
             uncommit_patches = problem_statement.get_extra_fields().get("uncommit_patches", [])
             self._prepare_env(self._env, problem_statement.get_extra_fields().get("patch"), uncommit_patches=uncommit_patches)
         elif metadata is not None and metadata.get("patch", ""):
-            self.logger.error
+            self.logger.error("metadata patch not up to date for handling")
             self._prepare_env(self._env, metadata.get("patch"))
         while not step_output.done:
             step_output = self.step(tools=tools)

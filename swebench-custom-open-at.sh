@@ -31,10 +31,12 @@ sweagent run-batch custom \
     --edit_agent.model.name $5 \
     --edit_agent.model.per_instance_cost_limit 0.0 \
     --edit_agent.model.per_instance_call_limit 100 \
-    --edit_agent.model.total_cost_limit 0.0
+    --edit_agent.model.total_cost_limit 0.0 \
+    --search_patch True \
+    --process_search_mode new
     # --skip_id astropy__astropy-14096,django__django-16661,sympy__sympy-15349
 
-export SWEBENCH_API_KEY=swb_Z6vbUgxFrkVZqRkxMD6W6V_apOPyKxkksl6obfaiiL8_68ec85df
+export SWEBENCH_API_KEY=swb_J18RYtCIjViZ5wx5nZ0dRLDzphm616WwbpGqgUUsY_Q_68f9421a
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 

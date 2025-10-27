@@ -1,24 +1,24 @@
     {
         "search_agent": 
             {
-                "name": "Qwen3-32B-search-proxy-allsteps-10500",
+                "name": "Qwen3-32B-search-synth-pr-20000",
                 "gpu_count": 4,
-                "port": 23780,
-                "seed": 42,
+                "port": 27093,
+                "seed": 5,
                 "sample": "false"
             },
         "edit_agent":
             {
                 "name": "Qwen3-32B-sbv2-sbev2-sweb-scalingv1-e3",
                 "gpu_count": 4,
-                "port": 28554,
-                "seed": 31,
+                "port": 29176,
+                "seed": 16,
                 "sample": "false"
             },
         "metadata":
             {
                 "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "32b-search-proxy-allsteps-10500_32b-sbv2-sbev2-sweb-scalingv1-e3_run2",
+                "expt_name": "32b-search-synth-pr-20000_32b-sbv2-sbev2-sweb-scalingv1-e3_s5e16_run4",
                 "extra_commands": ""
             }
     }
