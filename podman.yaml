@@ -1,0 +1,32 @@
+version: v2
+budget: ai2/oe-adapt
+description: Test Ethan's experiment
+tasks:
+  - name:
+    image:
+      beaker: johannd/podman-trixie-slim
+    envVars:
+      - name: BEAKER_ALLOW_SUBCONTAINERS
+        value: 1
+      - name: ANTHROPIC_API_KEY
+        secret: ethans_ANTHROPIC_API_KEY
+      - name: MIRROR_URL
+        value: "jupiter-cs-aus-123.reviz.ai2.in:5000"
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    command:
+      [
+        "bash",
+        "-c",
+        "setup_dockerio_mirror && cd /weka/oe-adapt-default/ethans/SWE-agent/ && source /weka/oe-adapt-default/ethans/pyenv/versions/miniconda3-3.9-24.1.2-0/etc/profile.d/conda.sh && conda activate /weka/oe-adapt-default/ethans/pyenv/versions/miniconda3-3.9-24.1.2-0/envs/sweagent && bash swebench-open.sh testpodman_standalone http://jupiter-cs-aus-169.reviz.ai2.in:25555/v1 openai/GLM-4.5-Air",
+      ]
+    context:
+      priority: high
+      preemptible: false
+    resources:
+      gpuCount: 0
+    constraints:
+      hostname:
+        - jupiter-cs-aus-106.reviz.ai2.in

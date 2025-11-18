@@ -531,14 +531,16 @@ class RunBatch:
         if self._substitute_prompt:
             print(f"Substituting prompts from {self._substitute_prompt}")
             with open(self._substitute_prompt, "r") as f:
-                synthetic_swebench_yaml = yaml.safe_load(f)
+                synthetic_swebench_yaml = json.load(f)
             synthetic_inst_info = synthetic_swebench_yaml.get(instance.problem_statement.id, "")
             if synthetic_inst_info == "":
                 run_on_this = False
             else:
-                instance.problem_statement.text = re.findall(r"<pr_description>(.*?)</pr_description", synthetic_inst_info["prompt"], re.DOTALL)[0].strip()
+                instance.problem_statement.text = synthetic_inst_info["converted_prompt"] # re.findall(r"<pr_description>(.*?)</pr_description", synthetic_inst_info["prompt"], re.DOTALL)[0].strip()
         # ### REMOVE
         return_instance_for_retry = False
+        if "repo" in instance.problem_statement.extra_fields:
+            instance.problem_statement.extra_fields.pop("repo")
         try:
             ### Changes
             if run_on_this:
@@ -948,39 +950,39 @@ class RunBatch:
         try:
             # We add handling to load a previous simulated trajectory in directly as context.
             extra_fields = instance.problem_statement.get_extra_fields()
-            prev_traj = None
-            if extra_fields.get("prev_traj_file", "").strip() != "":
-                with open(extra_fields.get("prev_traj_file"), "r") as f:
-                    prev_traj = json.load(f)
-                prev_traj_save = output_dir / "prev.traj"
-                prev_traj_save.write_text(json.dumps(prev_traj, indent=2))
-                if "litellm.APIError" in prev_traj["trajectory"][0]["response"]:
-                    raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
-                prev_steps = self._process_search(prev_traj.get("history"), prev_traj.get("trajectory")) # TODO: only works for search right now
-                # Manually set step count of next agent progress counter
-                next_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
-                next_status_hook._i_step = len(prev_steps[1])
-                agent.add_hook(next_status_hook)
+            # prev_traj = None
+            # if extra_fields.get("prev_traj_file", "").strip() != "":
+            #     with open(extra_fields.get("prev_traj_file"), "r") as f:
+            #         prev_traj = json.load(f)
+            #     prev_traj_save = output_dir / "prev.traj"
+            #     prev_traj_save.write_text(json.dumps(prev_traj, indent=2))
+            #     if "litellm.APIError" in prev_traj["trajectory"][0]["response"]:
+            #         raise RuntimeError("LiteLLM error was not caught so we manually catch it...")
+            #     prev_steps = self._process_search(prev_traj.get("history"), prev_traj.get("trajectory")) # TODO: only works for search right now
+            #     # Manually set step count of next agent progress counter
+            #     next_status_hook = SetStatusAgentHook(instance.problem_statement.id, self._progress_manager.update_instance_status)
+            #     next_status_hook._i_step = len(prev_steps[1])
+            #     agent.add_hook(next_status_hook)
             env.start()
             # if instance.problem_statement.get_extra_fields().get("patch", "").strip() != "":
             #     self._prepare_env(env, instance.problem_statement.get_extra_fields().get("patch"))
             self._chooks.on_instance_start(index=0, env=env, problem_statement=instance.problem_statement)
             ### Changes
-            if prev_traj is None:
-                result = agent.run(
-                    problem_statement=instance.problem_statement,
-                    env=env,
-                    output_dir=output_dir
-                )
-            else:
-                agent.logger.info(f"Loading previous trajectory {extra_fields.get('prev_traj_file', '')}...")
-                result = agent.run(
-                    problem_statement=instance.problem_statement,
-                    env=env,
-                    output_dir=output_dir,
-                    prev_history=prev_steps[0],
-                    prev_trajectory=prev_steps[1]
-                )
+            # if prev_traj is None:
+            result = agent.run(
+                problem_statement=instance.problem_statement,
+                env=env,
+                output_dir=output_dir
+            )
+            # else:
+            #     agent.logger.info(f"Loading previous trajectory {extra_fields.get('prev_traj_file', '')}...")
+            #     result = agent.run(
+            #         problem_statement=instance.problem_statement,
+            #         env=env,
+            #         output_dir=output_dir,
+            #         prev_history=prev_steps[0],
+            #         prev_trajectory=prev_steps[1]
+            #     )
             ### Changes
         except Exception:
             # The actual handling is happening in `run_instance`, but we need to make sure that

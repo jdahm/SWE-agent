@@ -1,0 +1,64 @@
+version: v2
+budget: ai2/oceo
+description: "$MODEL_NAME  $SERVING_PORT  $SEED"
+tasks:
+  - name: "vllm-job"
+    replicas: 4
+    leaderSelection: true
+    hostNetworking: true
+    propagateFailure: true
+    propagatePreemption: true
+    synchronizedStartTimeout: 15m
+    image:
+      beaker: ethans/sglang_pd
+    command: ["/bin/sh", "-c"]
+    arguments:
+      [
+        "pip install \"sglang==0.5.4\" && pip install sgl-kernel --force-reinstall && export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=256 && \
+        export SGLANG_DISAGGREGATION_WAITING_TIMEOUT=600 && export SGLANG_DISAGGREGATION_HEARTBEAT_INTERVAL=10 && \
+        export SGLANG_DISAGGREGATION_HEARTBEAT_MAX_FAILURE=5 && export SGLANG_DETOKENIZER_MAX_STATES=131072 && \
+        export SGLANG_HEALTH_CHECK_TIMEOUT=60 && \
+        python3 -m sglang.launch_server --model-path /weka/oe-adapt-default/ethans/llm-weights/GLM-4.6 \
+        --disaggregation-mode decode \
+        --dist-init-addr ${BEAKER_LEADER_REPLICA_HOSTNAME}:8000 \
+        --nnodes 4 \
+        --node-rank ${BEAKER_REPLICA_RANK} \
+        --tp-size 32 \
+        --dp-size 32 \
+        --enable-dp-attention \
+        --decode-log-interval 1 \
+        --page-size 256 \
+        --host 0.0.0.0 \
+        --port 21111 \
+        --context-length 131072 \
+        --trust-remote-code \
+        --moe-dense-tp-size 1 \
+        --enable-dp-lm-head \
+        --disable-radix-cache \
+        --disaggregation-ib-device mlx5_0,mlx5_3,mlx5_4,mlx5_5 \
+        --watchdog-timeout 1000000 \
+        --mem-fraction-static 0.88 \
+        --max-running-requests 8192 \
+        --ep-num-redundant-experts 0 \
+        --cuda-graph-bs 256 \
+        --chunked-prefill-size 8192 \
+        --prefill-round-robin-balance \
+        --random-seed 42 \
+        --tool-call-parser glm45 \
+        --chat-template /weka/oe-adapt-default/ethans/llm-weights/GLM-4.6/chat_template.jinja"
+      ]
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    constraints:
+      cluster:
+        # - ai2/saturn-cirrascale
+        - ai2/jupiter-cirrascale-2
+        # - ai2/ceres-cirrascale
+    resources:
+      gpuCount: 8
+      sharedMemory: 12 GiB
+    context:
+      priority: urgent
+      preemptible: false

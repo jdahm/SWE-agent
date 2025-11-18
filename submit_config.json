@@ -1,24 +1,16 @@
     {
-        "search_agent": 
+        "agent": 
             {
-                "name": "Qwen3-32B-search-synth-pr-20000",
+                "name": "Qwen3-32B-glm45air-universal-1500",
                 "gpu_count": 4,
-                "port": 27093,
-                "seed": 5,
-                "sample": "false"
-            },
-        "edit_agent":
-            {
-                "name": "Qwen3-32B-sbv2-sbev2-sweb-scalingv1-e3",
-                "gpu_count": 4,
-                "port": 29176,
-                "seed": 16,
+                "port": 25598,
+                "seed": 42,
                 "sample": "false"
             },
         "metadata":
             {
-                "script_name": "swebench-custom-open-at.sh",
-                "expt_name": "32b-search-synth-pr-20000_32b-sbv2-sbev2-sweb-scalingv1-e3_s5e16_run4",
+                "script_name": "swebench-open-universal-prompt.sh",
+                "expt_name": "32b-glm45air-universal-1500-glm45airmap_run1",
                 "extra_commands": ""
             }
     }

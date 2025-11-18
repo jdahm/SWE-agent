@@ -36,7 +36,7 @@ sweagent run-batch custom \
     --process_search_mode new
     # --skip_id astropy__astropy-14096,django__django-16661,sympy__sympy-15349
 
-export SWEBENCH_API_KEY=swb_J18RYtCIjViZ5wx5nZ0dRLDzphm616WwbpGqgUUsY_Q_68f9421a
+export SWEBENCH_API_KEY=swb_hk7Enyxx9Wy16Ep54oA9pKm7eY69Ijny3JUExzfzTNc_69137ad6
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$1
 

@@ -60,7 +60,11 @@ elif [[ "$MODEL_NAME" == *"Kimi"* ]]; then
 elif [[ "$MODEL_NAME" == *"Qwen3-Coder"* ]]; then
     echo "server_start_multinode_qwencoder.yaml"
     cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_multinode_qwencoder.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${SEED}' | beaker experiment create --workspace $workspace -
-elif [[ "$MODEL_NAME" == *"GLM"* ]]; then
+elif [[ "$MODEL_NAME" == "GLM-4.5" ]]; then
+    echo "server_start_multinode_sglang.yaml"
+    # cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_glm.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -
+    cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_multinode_sglang.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -
+elif [[ "$MODEL_NAME" == "GLM-4"* ]]; then
     echo "sglang_start_glm.yaml"
     # cat /weka/oe-adapt-default/ethans/SWE-agent/server_start_glm.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -
     cat /weka/oe-adapt-default/ethans/SWE-agent/sglang_start_glm.yaml | envsubst '${MODEL_NAME} ${SERVING_PORT} ${DO_SAMPLE} ${TPS} ${SEED}' | beaker experiment create --workspace $workspace -

@@ -18,6 +18,8 @@ azure.sh
 sglang-oai_0919*
 *.jsonl
 *.json
+testrun.py
+testserver.py
 # -------- automatically generated files --------
 
 # Byte-compiled / optimized / DLL files

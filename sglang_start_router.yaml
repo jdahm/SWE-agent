@@ -1,5 +1,5 @@
 version: v2
-budget: ai2/oe-adapt
+budget: ai2/oceo
 description: "$MODEL_NAME  $SERVING_PORT  $SEED"
 tasks:
   - name: "vllm-job"
@@ -9,13 +9,13 @@ tasks:
     command: ["/bin/sh", "-c"]
     arguments:
       [
-        "pip install sglang-router \
+        "pip install \"sglang-router==0.2.1\" \
          && python -m sglang_router.launch_router \
           --host 0.0.0.0 \
           --port 23333 \
           --pd-disaggregation \
-          --prefill http://jupiter-cs-aus-114.reviz.ai2.in:23333 \   
-          --decode http://jupiter-cs-aus-160.reviz.ai2.in:23333 \
+          --prefill http://jupiter-cs-aus-148.reviz.ai2.in:21111 \   
+          --decode http://jupiter-cs-aus-137.reviz.ai2.in:21111 \
           --prefill-policy cache_aware \
           --decode-policy round_robin \
         "
@@ -28,6 +28,7 @@ tasks:
       cluster:
         - ai2/jupiter-cirrascale-2
         - ai2/ceres-cirrascale
+        - ai2/saturn
     resources:
       gpuCount: 1
     context:

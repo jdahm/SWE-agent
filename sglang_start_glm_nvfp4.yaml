@@ -1,0 +1,37 @@
+version: v2
+budget: ai2/oceo
+description: "$MODEL_NAME  $SERVING_PORT  $SEED"
+tasks:
+  - name: "vllm-job"
+    hostNetworking: true
+    image:
+      beaker: ethans/sglang_pd
+    command: ["/bin/sh", "-c"]
+    arguments:
+      [
+        "python3 -m sglang.launch_server \
+        --model-path /weka/oe-adapt-default/ethans/llm-weights/GLM-4.6-NVFP4 \
+        --tp-size 8 \
+        --tool-call-parser glm45  \
+        --mem-fraction-static 0.9 \
+        --disable-shared-experts-fusion \
+        --served-model-name $MODEL_NAME \
+        --host 0.0.0.0 \
+        --port $SERVING_PORT \
+        --quantization modelopt_fp4 \
+        --random-seed $SEED \
+        --attention-backend trtllm_mla"
+      ]
+    datasets:
+      - mountPath: /weka/oe-adapt-default
+        source:
+          weka: oe-adapt-default
+    constraints:
+      cluster:
+        - ai2/jupiter-cirrascale-2
+        - ai2/ceres-cirrascale
+    resources:
+      gpuCount: 8
+    context:
+      priority: urgent
+      preemptible: false

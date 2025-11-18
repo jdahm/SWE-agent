@@ -22,7 +22,7 @@ echo "  Override API: $API_BASE"
 echo "  Override Model: $MODEL_NAME"
 sweagent run-batch \
     --config config/swesmith_hermes.yaml \
-    --num_workers 64 \
+    --num_workers 32 \
     --instances.type swe_bench \
     --instances.subset $mode \
     --instances.split test \
@@ -34,13 +34,18 @@ sweagent run-batch \
 
 python /weka/oe-adapt-default/ethans/SWE-agent/swe_bench_analysis/examine_tools.py -d trajectories/debug/$RUN_ID
 
-export SWEBENCH_API_KEY=swb_NR07Mj65sdEvorkopLOXhOkjUJxBlqqXR_1H9BpGZH8_68886ff6
+export SWEBENCH_API_KEY=swb_AY65KhkmEqu7s5fQxqFJR5BHM_TArBI12bcsCad2ehU_6835ef2e
+
+
 echo "sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID"
 
 
 sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID
 
 sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID
+
+sb-cli submit swe-bench_$mode test --predictions_path trajectories/debug/$RUN_ID/preds.json --run_id $RUN_ID
+
 
 # sb-cli submit swe-bench_$mode test \    
 #     --predictions_path trajectories/debug/$RUN_ID/preds.json \

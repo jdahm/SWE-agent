@@ -676,11 +676,15 @@ class LiteLLMModel(AbstractModel):
         completion_kwargs = self.config.completion_kwargs
         if self.lm_provider == "anthropic":
             completion_kwargs["max_tokens"] = self.model_max_output_tokens
-        # if "glm-4" in self.config.name:
+        # if "glm-4" in self.config.name.lower():
         #     extra_args["thinking"] = {"type": "enabled"}
         try:
             # print(self.tools.tools)
             # print(messages)
+            # print(messages)
+            # for message in messages:
+            #     if message["role"] == "tool":
+            #         message["role"] = "user"
             response: litellm.types.utils.ModelResponse = litellm.completion(  # type: ignore
                 model=self.config.name,
                 messages=messages,
@@ -689,19 +693,16 @@ class LiteLLMModel(AbstractModel):
                 api_version=self.config.api_version,
                 api_key=self.config.choose_api_key(),
                 fallbacks=self.config.fallbacks,
-                # allowed_openai_params=['thinking'],
-                # extra_headers={"thinking": {"type": "enabled"}},
-                # reasoning_effort="low",
-                # drop_params=True,
-                # tools=self.tools.tools,
-                # api_base=self.config.api_base,
+                # allowed_openai_params=['reasoning_effort', 'thinking'],
+                # thinking={"type": "enabled", "budget_tokens": 4096},
+                # reasoning_effort="high",
                 **completion_kwargs,
                 **extra_args,
                 n=n,
             )
-            if "glm-4" in self.config.name and hasattr(response.choices[0].message, "reasoning_content"):
-                new_thinking = response.choices[0].message.reasoning_content
-                response.choices[0].message.content = f"<think>{new_thinking}</think>"
+            # if "glm-4" in self.config.name.lower() and hasattr(response.choices[0].message, "reasoning_content"):
+            #     new_thinking = response.choices[0].message.reasoning_content
+            #     response.choices[0].message.content = f"<think>{new_thinking}</think>"
 
             # print(response)
             # time.sleep(20)
@@ -755,6 +756,9 @@ class LiteLLMModel(AbstractModel):
             #                     messages=messages):
             # self.logger.error("Custom Context Error Handling...")
             #   raise CustomContextWindowError
+            if isinstance(e, litellm.exceptions.RateLimitError) and ("glm-4." in self.config.name.lower() or "claude" in self.config.name.lower()) and "Qwen" not in self.config.name.lower():
+                print(e)
+                raise # forces a retry because its an exit_error
             raise ContextWindowExceededError from e
         except litellm.exceptions.ContentPolicyViolationError as e:
             raise ContentPolicyViolationError from e
